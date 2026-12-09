@@ -1,0 +1,316 @@
+/*
+  GOmotions design tokens. The single source for colour, type, space,
+  shape and motion. Components use these variables only: no hard-coded
+  colours, sizes or fonts anywhere else (see AGENTS.md).
+
+  Structure
+  1. Brand palette: the six brand colours from the 2027 colour reference,
+     each with a tint ramp (500 = brand colour, 400..50 = mixed with white).
+     Primitives. Do not use them in components directly; use the semantic
+     tokens in section 2.
+  2. Semantic colours, defined once with light-dark(<light>, <dark>).
+     A `light` / `dark` class on <html> pins the scheme; without a class
+     the visitor's system preference applies (EmDash convention).
+  3. Typography, 4. Space and layout, 5. Shape and depth, 6. Motion.
+  7. Aliases for the variable names the EmDash marketing template's
+     layout and blocks use, so they render on-brand until they are rebuilt.
+
+  Contrast: every text/background pair is checked on /styleguide, which
+  reads this file and computes WCAG 2.2 ratios for both themes.
+*/
+
+@layer base {
+	:root {
+		color-scheme: light dark;
+
+		/* 1. Brand palette ------------------------------------------------ */
+
+		/* Navy: the brand anchor, light-mode text */
+		--gm-navy-500: #244b70;
+		--gm-navy-400: #506f8d;
+		--gm-navy-300: #7c93a9;
+		--gm-navy-200: #a7b7c6;
+		--gm-navy-100: #d3dbe2;
+		--gm-navy-50: #e9edf1;
+		--gm-navy-900: #17324a; /* dark-mode background */
+
+		/* Blue (cornflower) */
+		--gm-blue-500: #5297e6;
+		--gm-blue-400: #75aceb;
+		--gm-blue-300: #97c1f0;
+		--gm-blue-200: #bad5f5;
+		--gm-blue-100: #dceafa;
+		--gm-blue-50: #eef5fc;
+
+		/* Aqua (turquoise): second accent */
+		--gm-aqua-500: #05e3ee;
+		--gm-aqua-400: #37e9f1;
+		--gm-aqua-300: #69eef5;
+		--gm-aqua-200: #9bf4f8;
+		--gm-aqua-100: #cdf9fc;
+		--gm-aqua-50: #e6fcfd;
+
+		/* Sand: warm surfaces */
+		--gm-sand-500: #e6d4c5;
+		--gm-sand-400: #ebddd1;
+		--gm-sand-300: #f0e5dc;
+		--gm-sand-200: #f5eee8;
+		--gm-sand-100: #faf6f3;
+		--gm-sand-50: #fcfbf9;
+
+		/* Rose */
+		--gm-rose-500: #f677ab;
+		--gm-rose-400: #f892bc;
+		--gm-rose-300: #faadcd;
+		--gm-rose-200: #fbc9dd;
+		--gm-rose-100: #fde4ee;
+		--gm-rose-50: #fef1f7;
+
+		/* Coral (orange-red): main accent */
+		--gm-coral-500: #fe5839;
+		--gm-coral-400: #fe7961;
+		--gm-coral-300: #fe9b88;
+		--gm-coral-200: #ffbcb0;
+		--gm-coral-100: #ffded7;
+		--gm-coral-50: #ffeeeb;
+		/* Refined for contrast (not in the reference): coral deep enough to carry
+		   white text and to be read as text on the light background. */
+		--gm-coral-700: #c4391f;
+		--gm-coral-800: #a7301a; /* hover */
+		--gm-coral-dark: #ff806b; /* dark-mode accent from the brief */
+		--gm-coral-dark-hover: #ff9381;
+
+		--gm-paper: #f4f1f2; /* light-mode background, dark-mode text */
+		--gm-white: #ffffff;
+
+		/* 2. Semantic colours ------------------------------------------- */
+
+		/* Canvas and surfaces */
+		--color-bg: light-dark(#f4f1f2, #17324a);
+		--color-surface: light-dark(#e6d4c5, #1e3e5d); /* sand panels; lighter navy in dark */
+		--color-surface-soft: light-dark(#faf6f3, #1a3854); /* cards on the canvas */
+
+		/* Text */
+		--color-text: light-dark(#244b70, #f4f1f2);
+		--color-text-muted: light-dark(#3d5f80, #c8cbd0); /* captions, meta */
+		--color-heading: var(--color-text);
+
+		/* Main accent (coral). --color-accent is decorative only on light
+		   (rules, large marks): it is below 3:1 on the light canvas.
+		   --color-accent-strong carries text and fills buttons. */
+		--color-accent: light-dark(#fe5839, #ff806b);
+		--color-accent-strong: light-dark(#c4391f, #ff806b);
+		--color-accent-hover: light-dark(#a7301a, #ff9381);
+		--color-on-accent: light-dark(#ffffff, #17324a);
+
+		/* Second accent (aqua). A fill with dark text in both themes; never
+		   text on the light canvas. In dark mode it may be used as text. */
+		--color-accent-2: #05e3ee;
+		--color-on-accent-2: light-dark(#244b70, #17324a);
+
+		/* Links: text colour with a coral underline, so the link is told
+		   apart by more than colour (WCAG 1.4.1). */
+		--color-link: var(--color-text);
+		--color-link-underline: var(--color-accent);
+		--color-link-hover: var(--color-accent-strong);
+
+		/* Lines and focus */
+		--color-border: light-dark(#c0c8d2, #43586c); /* dividers, card outlines */
+		--color-border-strong: light-dark(#6d859e, #7a8896); /* form controls, >= 3:1 */
+		--color-focus: light-dark(#244b70, #05e3ee);
+
+		/* Pastel tints for sections and supporting UI. Text on them is
+		   --color-text in both themes. */
+		--color-tint-navy: light-dark(#e9edf1, #193650);
+		--color-tint-blue: light-dark(#dceafa, #204263);
+		--color-tint-aqua: light-dark(#cdf9fc, #144e64);
+		--color-tint-sand: light-dark(#f0e5dc, #384c5e);
+		--color-tint-rose: light-dark(#fde4ee, #3b3d5a);
+		--color-tint-coral: light-dark(#ffded7, #3c3847);
+
+		/* Feedback */
+		--color-success: light-dark(#1d6b45, #6fdca4);
+		--color-danger: light-dark(#b3261e, #ffb4a9);
+
+		/* Inverse panel: the CTA footer and closing calls to action */
+		--color-inverse: light-dark(#244b70, #0f2436);
+		--color-on-inverse: #f4f1f2;
+		--color-on-inverse-muted: #c8cbd0;
+
+		/* 3. Typography -------------------------------------------------- */
+
+		/* --font-body (Montserrat) and --font-display (Cormorant Garamond) are
+		   set by the font pipeline in astro.config.mjs (self-hosted). */
+		--font-heading: var(--font-display);
+
+		/* Editorial scale, ratio 1.333 (perfect fourth) on an 18px base.
+		   The two largest steps scale down on small screens. */
+		--step--1: 0.875rem; /* 14px: captions, labels (floored from 13.5) */
+		--step-0: 1.125rem; /* 18px: body */
+		--step-1: 1.5rem; /* 24px: lead, h4 */
+		--step-2: 2rem; /* 32px: h3 */
+		--step-3: clamp(2.125rem, 1.75rem + 1.6vw, 2.666rem); /* 43px: h2 */
+		--step-4: clamp(2.5rem, 1.9rem + 2.6vw, 3.553rem); /* 57px: h1 */
+		--step-5: clamp(2.875rem, 2rem + 4vw, 4.736rem); /* 76px: display */
+
+		--font-weight-body: 400;
+		--font-weight-strong: 600;
+		--font-weight-heading: 500;
+		--font-weight-display: 400;
+		--font-weight-label: 600;
+
+		--leading-display: 1.05;
+		--leading-heading: 1.15;
+		--leading-body: 1.7;
+		--leading-ui: 1.3;
+
+		--tracking-display: -0.01em;
+		--tracking-label: 0.12em; /* uppercase eyebrows and labels */
+
+		--measure: 66ch; /* body line length */
+
+		/* 4. Space and layout (8px grid) -------------------------------- */
+		--space-1: 0.5rem; /* 8 */
+		--space-2: 1rem; /* 16 */
+		--space-3: 1.5rem; /* 24 */
+		--space-4: 2rem; /* 32 */
+		--space-5: 3rem; /* 48 */
+		--space-6: 4rem; /* 64 */
+		--space-7: 6rem; /* 96 */
+		--space-8: 8rem; /* 128 */
+
+		--section-space: clamp(4rem, 2rem + 8vw, 8rem); /* between blocks */
+		--max-width: 1200px; /* content container */
+		--gutter: clamp(1rem, 4vw, 2rem); /* container edge */
+
+		/* 5. Shape and depth (flat, borders only) ------------------------ */
+		--radius: 8px;
+		--radius-sm: 4px;
+		--radius-full: 9999px; /* toggles and chips only */
+		--border-width: 1px;
+		--border-width-strong: 2px; /* buttons, focus rings */
+		--focus-ring: var(--border-width-strong) solid var(--color-focus);
+		--focus-offset: 3px;
+
+		/* 6. Motion (subtle fades and reveals) --------------------------- */
+		--ease-out: cubic-bezier(0.2, 0, 0, 1);
+		--duration-fast: 150ms;
+		--duration-base: 250ms;
+		--duration-reveal: 600ms;
+		--reveal-distance: 12px;
+		--transition-fast: var(--duration-fast) var(--ease-out);
+		--transition-base: var(--duration-base) var(--ease-out);
+
+		/* 7. Template aliases -------------------------------------------- */
+		/* Names the marketing template's Base layout and blocks read. Remove
+		   each one when the component that uses it is rebuilt. */
+		--color-sunken: var(--color-surface);
+		--color-text-secondary: var(--color-text-muted);
+		--color-muted: var(--color-text-muted);
+		--color-border-subtle: var(--color-border);
+		--color-brand: var(--color-accent-strong);
+		--color-brand-strong: var(--color-accent-hover);
+		--color-brand-soft: var(--color-text-muted);
+		--color-on-brand: var(--color-on-accent);
+		--color-brand-ring: color-mix(in srgb, var(--color-accent-strong) 20%, transparent);
+		--color-accent-soft: var(--color-tint-coral);
+		--color-night: var(--color-inverse);
+		--color-on-night: var(--color-on-inverse);
+		--color-on-night-muted: var(--color-on-inverse-muted);
+		--glass-bg: var(--color-bg);
+		--chip-bg: var(--color-bg);
+		--chip-text: var(--color-text);
+		--glow-daylight: none;
+		--glow-dusk: none;
+		--font-size-xs: var(--step--1);
+		--font-size-sm: var(--step--1);
+		--font-size-base: var(--step-0);
+		--font-size-lg: var(--step-0);
+		--font-size-xl: var(--step-1);
+		--font-size-2xl: var(--step-1);
+		--font-size-3xl: var(--step-2);
+		--font-size-4xl: var(--step-3);
+		--font-size-5xl: var(--step-4);
+		--font-size-6xl: var(--step-5);
+		--font-size-h2: var(--step-3);
+		--font-size-display: var(--step-5);
+		--leading-tight: var(--leading-display);
+		--leading-snug: var(--leading-heading);
+		--leading-normal: var(--leading-body);
+		--leading-relaxed: var(--leading-body);
+		--tracking-tight: var(--tracking-display);
+		--tracking-snug: var(--tracking-display);
+		--spacing-xs: 0.25rem;
+		--spacing-sm: var(--space-1);
+		--spacing-md: var(--space-2);
+		--spacing-lg: var(--space-3);
+		--spacing-xl: var(--space-4);
+		--spacing-2xl: var(--space-5);
+		--spacing-3xl: var(--space-6);
+		--spacing-4xl: var(--space-7);
+		--spacing-5xl: var(--space-8);
+		--wide-width: var(--max-width);
+		--sheet-inset: 0px;
+		--sheet-max: 100%;
+		--radius-lg: var(--radius);
+		--radius-xl: var(--radius);
+		--radius-media: var(--radius);
+		--radius-sheet: 0px;
+		--transition-slow: var(--duration-reveal) var(--ease-out);
+		--shadow-card: 0 0 0 var(--border-width) var(--color-border);
+		--shadow-card-hover: 0 0 0 var(--border-width) var(--color-border-strong);
+		--shadow-glass: 0 0 0 var(--border-width) var(--color-border);
+		--shadow-sm: none;
+		--shadow: var(--shadow-card);
+		--shadow-lg: var(--shadow-card-hover);
+		--shadow-xl: var(--shadow-card-hover);
+	}
+
+	:root.light {
+		color-scheme: light;
+	}
+	:root.dark {
+		color-scheme: dark;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:root {
+			--duration-fast: 0ms;
+			--duration-base: 0ms;
+			--duration-reveal: 0ms;
+			--reveal-distance: 0px;
+		}
+	}
+
+	/*
+	  Light values for browsers without light-dark() (Safari < 17.5,
+	  Chrome < 123). Must mirror the light values above.
+	*/
+	@supports not (color: light-dark(#000, #fff)) {
+		:root {
+			color-scheme: light;
+			--color-bg: #f4f1f2;
+			--color-surface: #e6d4c5;
+			--color-surface-soft: #faf6f3;
+			--color-text: #244b70;
+			--color-text-muted: #3d5f80;
+			--color-accent: #fe5839;
+			--color-accent-strong: #c4391f;
+			--color-accent-hover: #a7301a;
+			--color-on-accent: #ffffff;
+			--color-on-accent-2: #244b70;
+			--color-border: #c0c8d2;
+			--color-border-strong: #6d859e;
+			--color-focus: #244b70;
+			--color-tint-navy: #e9edf1;
+			--color-tint-blue: #dceafa;
+			--color-tint-aqua: #cdf9fc;
+			--color-tint-sand: #f0e5dc;
+			--color-tint-rose: #fde4ee;
+			--color-tint-coral: #ffded7;
+			--color-success: #1d6b45;
+			--color-danger: #b3261e;
+			--color-inverse: #244b70;
+		}
+	}
+}
