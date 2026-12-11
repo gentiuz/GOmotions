@@ -1,4 +1,20 @@
 export const CSS = `
+.gs-dot{width:40px;height:40px;border-radius:50%!important;box-shadow:inset 0 0 0 1px var(--line);transition:transform .25s}
+.gs-dot:hover{transform:scale(1.08)}
+.gs-colours code{font:11px ui-monospace,monospace;color:var(--quiet)}
+.gs-picker{grid-column:1/-1;display:grid;gap:10px;padding:12px 0 4px}
+.gs-sv{position:relative;height:150px;border-radius:12px;cursor:crosshair;touch-action:none;box-shadow:inset 0 0 0 1px var(--line)}
+.gs-sv i{position:absolute;width:18px;height:18px;margin:-9px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px rgb(0 0 0/.4),0 2px 6px rgb(0 0 0/.35);pointer-events:none}
+.gs-hue{-webkit-appearance:none;appearance:none;height:14px;border-radius:99px;background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);outline-offset:3px}
+.gs-hue::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #fff;box-shadow:0 0 0 1px rgb(0 0 0/.4),0 2px 6px rgb(0 0 0/.3)}
+.gs-hue::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #fff;box-shadow:0 0 0 1px rgb(0 0 0/.4)}
+.gs-row button{height:36px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font-weight:600;white-space:nowrap}
+.gs-hint{font-size:11px}
+.gs-chips i{min-width:0}
+.gs-tones{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.gs-tones li{display:grid;gap:4px;padding:10px;border-radius:12px}
+.gs-tones i{font-style:normal;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:600;justify-self:start}
+
 .gs{--ink:#1d2430;--paper:#f6f2ee;--card:#fff;--line:rgb(20 22 17/.12);--quiet:#666857;--neon:#ffb3a3;
   display:flex;flex-direction:column;gap:16px;height:calc(100vh - 112px);min-height:640px;padding:20px;
   border-radius:22px;background:var(--paper);color:var(--ink);color-scheme:light;
@@ -33,7 +49,7 @@ export const CSS = `
 .gs-presets b{display:block;margin-top:10px;font:600 22px/1.1 "Cormorant Garamond Variable",Garamond,serif}
 .gs-chips{display:flex;height:44px;overflow:hidden;border-radius:10px}
 .gs-chips i{flex:1}
-.gs-colours li{display:grid;grid-template-columns:40px minmax(0,1fr) 92px 32px;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.gs-colours li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .gs-colours b{display:block;font-weight:600}
 .gs-colours input[type=color]{width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:50%;overflow:hidden;background:none;cursor:pointer}
 .gs-colours input[type=color]::-webkit-color-swatch-wrapper{padding:0}

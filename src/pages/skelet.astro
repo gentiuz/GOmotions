@@ -19,14 +19,14 @@ const top = [
   block('story', { headline: 'Zo ga je *op weg*', tone: 'Soft', chapters: ['Kennismaken', 'Zichtbaar maken', 'Kiezen'].map((title) => ({ title, text: lorem, image })) }),
   block('steps', { headline: 'De **drie** stappen', tone: 'Support 1', steps: ['Gesprek', 'Opstelling', 'Verankeren'].map((title) => ({ title, text: lorem })) }),
   block('banner', { image, caption: 'Breed beeld met diepte tijdens het scrollen' }),
-  block('quotes', { headline: 'Wat anderen *zeggen*', tone: 'Support 3', quotes: [1, 2, 3].map((i) => ({ quote: 'Voorbeeld van een aanbeveling. De echte tekst volgt na toestemming.', name: `Naam ${i}` })) }),
+  block('quotes', { headline: 'Wat anderen *zeggen*', tone: 'Tint 3', quotes: [1, 2, 3].map((i) => ({ quote: 'Voorbeeld van een aanbeveling. De echte tekst volgt na toestemming.', name: `Naam ${i}` })) }),
 ];
 const rest = [
   block('gallery', { headline: 'Momenten', images: [1, 2, 3, 4].map(() => ({ image })) }),
   block('faq', { headline: 'Veelgestelde *vragen*', tone: 'Soft', items: [1, 2, 3].map((i) => ({ question: `Vraag ${i}: wat gebeurt er in een eerste gesprek?`, answer: lorem })) }),
   block('contact', { anchor_id: 'contact', headline: 'Zullen we *kennismaken?*', intro: lorem, phone: '+31610890370', email: 'info@gomotions.nl', tone: 'Main' }),
   block('hero', { layout: 'Cover', image, headline: 'Een beeld dat *ademt*', intro: lorem, button_label: 'Plan een kennismaking', button_url: '#contact' }),
-  block('cta', { headline: 'Klaar voor de *volgende* stap?', intro: lorem, button_label: 'Neem contact op', button_url: '#contact' }),
+  block('cta', { tone: 'Tint Main', headline: 'Klaar voor de *volgende* stap?', intro: lorem, button_label: 'Neem contact op', button_url: '#contact' }),
 ];
 const type = [
   line('Kop twee in Cormorant', 'h2'), line('Kop drie in Cormorant', 'h3'),

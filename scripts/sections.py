@@ -1,4 +1,4 @@
-TONES = ["Paper", "Soft", "Main", "Support 1", "Support 2", "Support 3"]
+TONES = ["Paper", "Soft", "Main", "Support 1", "Support 2", "Support 3", "Support 4", "Support 5", "Tint Main", "Tint 2", "Tint 3", "Tint 5"]
 
 def f(slug, label, type="string", **extra):
     return {"slug": slug, "label": label, "type": type, **extra}
@@ -6,7 +6,10 @@ def f(slug, label, type="string", **extra):
 def select(slug, label, options):
     return f(slug, label, "select", validation={"options": options})
 
-EXTRA = {"hero": [select("layout", "Layout", ["Split", "Centered", "Cover"])], "split": [select("image_side", "Photo side", ["Left", "Right"])]}
+ACT = f("action", "Action button (slug from Acties, replaces the button text and link)")
+ACT2 = f("action_2", "Second action button (slug from Acties)")
+EXTRA = {"hero": [select("layout", "Layout", ["Split", "Centered", "Cover"]), ACT, ACT2], "split": [select("image_side", "Photo side", ["Left", "Right"]), ACT],
+         "cta": [ACT, ACT2], "contact": [ACT, ACT2]}
 exec(open('scripts/model.py').read())
 NEW = [
     ("statement", "Large sentence", "quotes", [f("statement", "Sentence (*words* in italic)", "text")]),

@@ -10,14 +10,14 @@ const layout = value.layout || 'Split';
 {layout === 'Cover' && value.image ? (
   <section id={value.anchor_id || undefined} class="cover-hero">
     <Image image={value.image} priority />
-    <div class="container"><Title as="h1" text={value.headline} />{value.intro && <p class="lead">{value.intro}</p>}<Button label={value.button_label} url={value.button_url} /></div>
+    <div class="container"><Title as="h1" text={value.headline} />{value.intro && <p class="lead">{value.intro}</p>}<p class="actions"><Button action={value.action} label={value.button_label} url={value.button_url} /><Button action={value.action_2} style="outline" /></p></div>
   </section>
 ) : (
   <Section value={value} class={value.image && layout === 'Split' ? 'two hero' : 'hero center'} reveal={false}>
     <div>
       <Title as="h1" text={value.headline} />
       {value.intro && <p class="lead">{value.intro}</p>}
-      <Button label={value.button_label} url={value.button_url} />
+      <p class="actions"><Button action={value.action} label={value.button_label} url={value.button_url} /><Button action={value.action_2} style="outline" /></p>
     </div>
     {value.image && <Image image={value.image} priority />}
   </Section>

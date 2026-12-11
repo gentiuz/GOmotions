@@ -8,5 +8,5 @@ const { value } = Astro.props as { value: Record<string, any> };
 <Section value={{ ...value, tone: value.tone || 'Support 1' }} class="center">
   <Title as="h2" text={value.headline} />
   {value.intro && <p class="lead">{value.intro}</p>}
-  <Button label={value.button_label} url={value.button_url} />
+  <p class="actions"><Button action={value.action} label={value.button_label} url={value.button_url} /><Button action={value.action_2} style="outline" /></p>
 </Section>
