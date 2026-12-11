@@ -1,0 +1,27 @@
+---
+import { Image, PortableText } from 'emdash/ui';
+import EditionList from './EditionList.astro';
+import ReviewList from './ReviewList.astro';
+import { editions, euro, reviews } from '../site/content';
+
+const { service } = Astro.props as { service: any };
+const d = service.data;
+const [dates, quotes] = await Promise.all([editions(service.id), reviews({ service: service.id })]);
+const facts = [['Locatie', d.locatie], ['Duur', d.duur], ['Investering', euro(d.prijs, d.prijs_eenheid)]].filter(([, v]) => v);
+---
+<section class:list={['section', 'hero', d.foto ? 'two' : 'center']}>
+  <div class:list={{ container: !d.foto }}>
+    <span class="eyebrow">{d.categorie}</span>
+    <h1 {...service.edit.title}>{d.title}</h1>
+    {d.samenvatting && <p class="lead">{d.samenvatting}</p>}
+    <a class="button" href="/contact/">{d.knoptekst || 'Plan een kennismaking'}</a>
+  </div>
+  {d.foto && <Image image={d.foto} priority />}
+</section>
+<section class="section tone-paper"><div class="container prose">
+  {d.voor_wie && <><h2>Voor wie</h2><p class="lines">{d.voor_wie}</p></>}
+  {d.inhoud && <div {...service.edit.inhoud}><PortableText value={d.inhoud} /></div>}
+  <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+</div></section>
+{dates.length > 0 && <section class="section tone-soft"><div class="container"><h2>Data</h2><EditionList list={dates} /></div></section>}
+{quotes.length > 0 && <section class="section tone-paper"><div class="container"><h2>Reviews</h2><ReviewList list={quotes} /></div></section>}

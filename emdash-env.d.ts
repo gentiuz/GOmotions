@@ -3,7 +3,86 @@
 
 /// <reference types="emdash/locals" />
 
-import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
+import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock, ReferencePage } from "emdash";
+
+export interface Bedrijfsgegeven {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  persoon?: string;
+  rol?: string;
+  omschrijving?: string;
+  telefoon?: string;
+  email?: string;
+  straat?: string;
+  postcode?: string;
+  plaats?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Diensten {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  categorie: "Coaching" | "Familieopstellingen" | "Relaties" | "Opleidingen & Workshops";
+  volgorde?: number;
+  samenvatting?: string;
+  inhoud?: PortableTextBlock[];
+  foto?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  voor_wie?: string;
+  locatie?: "Praktijk Amsterdam" | "Online via Zoom" | "Amsterdam of Zoom" | "Groep op locatie";
+  duur?: string;
+  prijs?: number;
+  prijs_eenheid?: "per sessie" | "per traject" | "per dag" | "per deelnemer";
+  knoptekst?: string;
+  path?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Edity {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  startdatum: string;
+  einddatum?: string;
+  plaats?: string;
+  plekken?: number;
+  beschikbaarheid?: "Open" | "Vol" | "Afgelast";
+  prijs?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Handleiding {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  inhoud?: PortableTextBlock[];
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
 
 export interface PageContentHeroV1Block {
   _type: "hero";
@@ -127,6 +206,29 @@ export interface PageContentContactV1Block {
 
 export type PageContentContactBlock = PageContentContactV1Block;
 
+export interface PageContentStatementV1Block {
+  _type: "statement";
+  _version: 1;
+  _key: string;
+  "statement"?: string | null;
+  "anchor_id"?: string | null;
+  "tone"?: "Paper" | "Soft" | "Main" | "Support 1" | "Support 2" | "Support 3" | null;
+}
+
+export type PageContentStatementBlock = PageContentStatementV1Block;
+
+export interface PageContentStoryV1Block {
+  _type: "story";
+  _version: 1;
+  _key: string;
+  "headline"?: string | null;
+  "chapters"?: { "title"?: string | null; "text"?: string | null; "image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null }[] | null;
+  "anchor_id"?: string | null;
+  "tone"?: "Paper" | "Soft" | "Main" | "Support 1" | "Support 2" | "Support 3" | null;
+}
+
+export type PageContentStoryBlock = PageContentStoryV1Block;
+
 export interface PageContentBannerV1Block {
   _type: "banner";
   _version: 1;
@@ -163,7 +265,53 @@ export interface PageContentVideoV1Block {
 
 export type PageContentVideoBlock = PageContentVideoV1Block;
 
-export type PageContentBlock = PageContentHeroBlock | PageContentTextBlock | PageContentSplitBlock | PageContentCardsBlock | PageContentStepsBlock | PageContentQuotesBlock | PageContentFaqBlock | PageContentCtaBlock | PageContentContactBlock | PageContentBannerBlock | PageContentGalleryBlock | PageContentVideoBlock;
+export interface PageContentServicesV1Block {
+  _type: "services";
+  _version: 1;
+  _key: string;
+  "headline"?: string | null;
+  "category"?: "Coaching" | "Familieopstellingen" | "Relaties" | "Opleidingen & Workshops" | null;
+  "anchor_id"?: string | null;
+  "tone"?: "Paper" | "Soft" | "Main" | "Support 1" | "Support 2" | "Support 3" | null;
+}
+
+export type PageContentServicesBlock = PageContentServicesV1Block;
+
+export interface PageContentReviewsV1Block {
+  _type: "reviews";
+  _version: 1;
+  _key: string;
+  "headline"?: string | null;
+  "only_home"?: boolean | null;
+  "anchor_id"?: string | null;
+  "tone"?: "Paper" | "Soft" | "Main" | "Support 1" | "Support 2" | "Support 3" | null;
+}
+
+export type PageContentReviewsBlock = PageContentReviewsV1Block;
+
+export interface PageContentAgendaV1Block {
+  _type: "agenda";
+  _version: 1;
+  _key: string;
+  "headline"?: string | null;
+  "anchor_id"?: string | null;
+  "tone"?: "Paper" | "Soft" | "Main" | "Support 1" | "Support 2" | "Support 3" | null;
+}
+
+export type PageContentAgendaBlock = PageContentAgendaV1Block;
+
+export interface PageContentProductsV1Block {
+  _type: "products";
+  _version: 1;
+  _key: string;
+  "headline"?: string | null;
+  "anchor_id"?: string | null;
+  "tone"?: "Paper" | "Soft" | "Main" | "Support 1" | "Support 2" | "Support 3" | null;
+}
+
+export type PageContentProductsBlock = PageContentProductsV1Block;
+
+export type PageContentBlock = PageContentHeroBlock | PageContentTextBlock | PageContentSplitBlock | PageContentCardsBlock | PageContentStepsBlock | PageContentQuotesBlock | PageContentFaqBlock | PageContentCtaBlock | PageContentContactBlock | PageContentStatementBlock | PageContentStoryBlock | PageContentBannerBlock | PageContentGalleryBlock | PageContentVideoBlock | PageContentServicesBlock | PageContentReviewsBlock | PageContentAgendaBlock | PageContentProductsBlock;
 
 export interface Page {
   id: string;
@@ -196,9 +344,64 @@ export interface Post {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface Producten {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  type?: "Boek" | "E-book" | "Meditatie" | "Overig";
+  tekst?: string;
+  foto?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  prijs?: number;
+  link?: string;
+  volgorde?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Review {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  citaat: string;
+  bron?: "Website" | "Google";
+  datum?: string;
+  toestemming?: boolean;
+  op_home?: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface EdityReferences {
+  dienst: ReferencePage<Diensten>;
+}
+
+export interface ReviewReferences {
+  dienst: ReferencePage<Diensten>;
+}
+
 declare module "emdash" {
   interface EmDashCollections {
+    bedrijfsgegevens: Bedrijfsgegeven;
+    diensten: Diensten;
+    edities: Edity;
+    handleiding: Handleiding;
     pages: Page;
     posts: Post;
+    producten: Producten;
+    reviews: Review;
+  }
+  interface EmDashCollectionReferences {
+    edities: EdityReferences;
+    reviews: ReviewReferences;
   }
 }

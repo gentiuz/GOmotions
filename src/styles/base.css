@@ -94,3 +94,6 @@ address { font-style: normal; white-space: pre-line; }
 }
 .card blockquote { margin: 0; }
 @media (max-width: 30rem) { .site-header .mode-toggle { font-size: 0.72em; padding: 0.3rem 0.6rem; } .site-header { column-gap: 0.5rem; } }
+.facts { display: flex; flex-wrap: wrap; gap: 2rem; margin: 2rem 0 0; }
+.facts dt { font-size: 0.75em; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0; font-weight: 700; }

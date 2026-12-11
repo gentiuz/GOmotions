@@ -1,0 +1,14 @@
+---
+import { day, euro, serviceUrl } from '../site/content';
+
+const { list } = Astro.props as { list: any[] };
+---
+<ul class="grid">
+  {list.map((e) => (
+    <li class="card">
+      <span class="eyebrow">{day(e.data.startdatum)}{e.data.einddatum && ` tot ${day(e.data.einddatum)}`}</span>
+      <h3>{e.service ? <a class="cover" href={serviceUrl(e.service)}>{e.data.title}</a> : e.data.title}</h3>
+      <p>{[e.data.plaats, e.data.beschikbaarheid, euro(e.data.prijs ?? e.service?.data.prijs, e.service?.data.prijs_eenheid)].filter(Boolean).join(' · ')}</p>
+    </li>
+  ))}
+</ul>

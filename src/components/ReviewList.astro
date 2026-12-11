@@ -1,0 +1,11 @@
+---
+const { list } = Astro.props as { list: any[] };
+---
+<div class="grid">
+  {list.map((r) => (
+    <figure class="card">
+      <blockquote><p>{r.data.citaat}</p></blockquote>
+      <figcaption>{r.data.title}{r.data.bron === 'Google' && ', via Google'}</figcaption>
+    </figure>
+  ))}
+</div>

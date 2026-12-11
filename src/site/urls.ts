@@ -1,6 +1,7 @@
 // Turns a public address into content. Used by the pages, the Markdown copies and the sitemap.
 import { getEmDashCollection, getEmDashEntry, getTerm } from 'emdash';
 import { pathFor, SITE } from './config';
+import { services, serviceUrl } from './content';
 
 export const published = async (collection: 'pages' | 'posts') => {
   const { entries } = await getEmDashCollection(collection, { status: 'published', limit: 500 });
@@ -8,7 +9,7 @@ export const published = async (collection: 'pages' | 'posts') => {
 };
 
 export type Found =
-  | { type: 'entry'; collection: 'pages' | 'posts'; entry: any; cacheHint: any }
+  | { type: 'entry'; collection: 'pages' | 'posts' | 'diensten'; entry: any; cacheHint: any }
   | { type: 'term'; taxonomy: 'category' | 'tag'; term: { slug: string; label: string } }
   | { type: 'moved'; to: string }
   | null;
@@ -22,6 +23,9 @@ async function one(collection: 'pages' | 'posts', slug: string): Promise<Found> 
 /** `path` starts and ends with a slash. */
 export async function find(path: string): Promise<Found> {
   if (path === '/') return one('pages', SITE.home);
+  // A service record takes its address over from a page of the same address.
+  const service = (await services()).find((e) => serviceUrl(e) === path);
+  if (service) return { type: 'entry', collection: 'diensten', entry: service, cacheHint: {} };
   const parts = path.slice(1, -1).split('/').map(decodeURIComponent);
 
   if (parts.length === 1) {

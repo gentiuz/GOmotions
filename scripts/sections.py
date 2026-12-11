@@ -7,6 +7,7 @@ def select(slug, label, options):
     return f(slug, label, "select", validation={"options": options})
 
 EXTRA = {"hero": [select("layout", "Layout", ["Split", "Centered", "Cover"])], "split": [select("image_side", "Photo side", ["Left", "Right"])]}
+exec(open('scripts/model.py').read())
 NEW = [
     ("statement", "Large sentence", "quotes", [f("statement", "Sentence (*words* in italic)", "text")]),
     ("story", "Story in chapters", "list-numbers", [f("headline", "Headline"), f("chapters", "Chapters", "repeater", validation={"subFields": [{"slug": "title", "type": "string", "label": "Title"}, {"slug": "text", "type": "text", "label": "Text"}, {"slug": "image", "type": "image", "label": "Photo"}]})]),
@@ -15,7 +16,10 @@ NEW = [
     ("video", "Video", "play", [f("headline", "Headline"), f("url", "YouTube or Vimeo address")]),
 ]
 
+NEW += LISTS
+
 def upgrade(seed):
+    add_model(seed)
     types = seed["blockTypes"]
     for slug, label, icon, fields in NEW:
         if not any(t["slug"] == slug for t in types):

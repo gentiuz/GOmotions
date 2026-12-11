@@ -863,6 +863,180 @@
      ]
     }
    ]
+  },
+  {
+   "slug": "services",
+   "label": "Diensten",
+   "icon": "squares-four",
+   "category": "Sections",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string"
+      },
+      {
+       "slug": "category",
+       "label": "Categorie (leeg = alle)",
+       "type": "select",
+       "validation": {
+        "options": [
+         "Coaching",
+         "Familieopstellingen",
+         "Relaties",
+         "Opleidingen & Workshops"
+        ]
+       }
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID",
+       "type": "string"
+      },
+      {
+       "slug": "tone",
+       "label": "Background color",
+       "type": "select",
+       "validation": {
+        "options": [
+         "Paper",
+         "Soft",
+         "Main",
+         "Support 1",
+         "Support 2",
+         "Support 3"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "reviews",
+   "label": "Reviews",
+   "icon": "quotes",
+   "category": "Sections",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string"
+      },
+      {
+       "slug": "only_home",
+       "label": "Alleen reviews voor de home",
+       "type": "boolean"
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID",
+       "type": "string"
+      },
+      {
+       "slug": "tone",
+       "label": "Background color",
+       "type": "select",
+       "validation": {
+        "options": [
+         "Paper",
+         "Soft",
+         "Main",
+         "Support 1",
+         "Support 2",
+         "Support 3"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "agenda",
+   "label": "Agenda",
+   "icon": "calendar",
+   "category": "Sections",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string"
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID",
+       "type": "string"
+      },
+      {
+       "slug": "tone",
+       "label": "Background color",
+       "type": "select",
+       "validation": {
+        "options": [
+         "Paper",
+         "Soft",
+         "Main",
+         "Support 1",
+         "Support 2",
+         "Support 3"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "products",
+   "label": "Producten",
+   "icon": "shopping-bag",
+   "category": "Sections",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string"
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID",
+       "type": "string"
+      },
+      {
+       "slug": "tone",
+       "label": "Background color",
+       "type": "select",
+       "validation": {
+        "options": [
+         "Paper",
+         "Soft",
+         "Main",
+         "Support 1",
+         "Support 2",
+         "Support 3"
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  ],
  "collections": [
@@ -908,7 +1082,11 @@
        "story",
        "banner",
        "gallery",
-       "video"
+       "video",
+       "services",
+       "reviews",
+       "agenda",
+       "products"
       ],
       "maxItems": 30
      }
@@ -952,6 +1130,374 @@
      "label": "Text",
      "type": "portableText",
      "searchable": true
+    }
+   ]
+  },
+  {
+   "slug": "diensten",
+   "label": "Diensten",
+   "labelSingular": "Dienst",
+   "supports": [
+    "drafts",
+    "revisions",
+    "seo",
+    "search"
+   ],
+   "fields": [
+    {
+     "slug": "title",
+     "label": "Naam",
+     "type": "string",
+     "required": true
+    },
+    {
+     "slug": "categorie",
+     "label": "Categorie",
+     "type": "select",
+     "validation": {
+      "options": [
+       "Coaching",
+       "Familieopstellingen",
+       "Relaties",
+       "Opleidingen & Workshops"
+      ]
+     },
+     "required": true
+    },
+    {
+     "slug": "volgorde",
+     "label": "Volgorde",
+     "type": "integer"
+    },
+    {
+     "slug": "samenvatting",
+     "label": "Korte omschrijving",
+     "type": "text"
+    },
+    {
+     "slug": "inhoud",
+     "label": "Tekst",
+     "type": "portableText"
+    },
+    {
+     "slug": "foto",
+     "label": "Foto",
+     "type": "image"
+    },
+    {
+     "slug": "voor_wie",
+     "label": "Voor wie",
+     "type": "text"
+    },
+    {
+     "slug": "locatie",
+     "label": "Locatie",
+     "type": "select",
+     "validation": {
+      "options": [
+       "Praktijk Amsterdam",
+       "Online via Zoom",
+       "Amsterdam of Zoom",
+       "Groep op locatie"
+      ]
+     }
+    },
+    {
+     "slug": "duur",
+     "label": "Duur",
+     "type": "string"
+    },
+    {
+     "slug": "prijs",
+     "label": "Prijs in euro",
+     "type": "number"
+    },
+    {
+     "slug": "prijs_eenheid",
+     "label": "Prijs per",
+     "type": "select",
+     "validation": {
+      "options": [
+       "per sessie",
+       "per traject",
+       "per dag",
+       "per deelnemer"
+      ]
+     }
+    },
+    {
+     "slug": "knoptekst",
+     "label": "Knoptekst",
+     "type": "string"
+    },
+    {
+     "slug": "path",
+     "label": "Webadres",
+     "type": "string"
+    }
+   ]
+  },
+  {
+   "slug": "edities",
+   "label": "Edities",
+   "labelSingular": "Editie",
+   "supports": [
+    "drafts",
+    "revisions",
+    "seo",
+    "search"
+   ],
+   "fields": [
+    {
+     "slug": "title",
+     "label": "Naam",
+     "type": "string",
+     "required": true
+    },
+    {
+     "slug": "dienst",
+     "label": "Dienst",
+     "type": "reference",
+     "validation": {
+      "targetCollection": "diensten"
+     }
+    },
+    {
+     "slug": "startdatum",
+     "label": "Startdatum",
+     "type": "datetime",
+     "required": true
+    },
+    {
+     "slug": "einddatum",
+     "label": "Einddatum",
+     "type": "datetime"
+    },
+    {
+     "slug": "plaats",
+     "label": "Plaats",
+     "type": "string"
+    },
+    {
+     "slug": "plekken",
+     "label": "Aantal plekken",
+     "type": "integer"
+    },
+    {
+     "slug": "beschikbaarheid",
+     "label": "Beschikbaarheid",
+     "type": "select",
+     "validation": {
+      "options": [
+       "Open",
+       "Vol",
+       "Afgelast"
+      ]
+     }
+    },
+    {
+     "slug": "prijs",
+     "label": "Prijs, alleen als die afwijkt",
+     "type": "number"
+    }
+   ]
+  },
+  {
+   "slug": "producten",
+   "label": "Producten",
+   "labelSingular": "Product",
+   "supports": [
+    "drafts",
+    "revisions",
+    "seo",
+    "search"
+   ],
+   "fields": [
+    {
+     "slug": "title",
+     "label": "Naam",
+     "type": "string",
+     "required": true
+    },
+    {
+     "slug": "type",
+     "label": "Soort",
+     "type": "select",
+     "validation": {
+      "options": [
+       "Boek",
+       "E-book",
+       "Meditatie",
+       "Overig"
+      ]
+     }
+    },
+    {
+     "slug": "tekst",
+     "label": "Omschrijving",
+     "type": "text"
+    },
+    {
+     "slug": "foto",
+     "label": "Foto",
+     "type": "image"
+    },
+    {
+     "slug": "prijs",
+     "label": "Prijs in euro",
+     "type": "number"
+    },
+    {
+     "slug": "link",
+     "label": "Externe verkooplink",
+     "type": "url"
+    },
+    {
+     "slug": "volgorde",
+     "label": "Volgorde",
+     "type": "integer"
+    }
+   ]
+  },
+  {
+   "slug": "reviews",
+   "label": "Reviews",
+   "labelSingular": "Review",
+   "supports": [
+    "drafts",
+    "revisions",
+    "seo",
+    "search"
+   ],
+   "fields": [
+    {
+     "slug": "title",
+     "label": "Naam van de schrijver",
+     "type": "string",
+     "required": true
+    },
+    {
+     "slug": "citaat",
+     "label": "Review",
+     "type": "text",
+     "required": true
+    },
+    {
+     "slug": "bron",
+     "label": "Bron",
+     "type": "select",
+     "validation": {
+      "options": [
+       "Website",
+       "Google"
+      ]
+     }
+    },
+    {
+     "slug": "datum",
+     "label": "Datum",
+     "type": "datetime"
+    },
+    {
+     "slug": "dienst",
+     "label": "Dienst",
+     "type": "reference",
+     "validation": {
+      "targetCollection": "diensten"
+     }
+    },
+    {
+     "slug": "toestemming",
+     "label": "Toestemming gegeven",
+     "type": "boolean"
+    },
+    {
+     "slug": "op_home",
+     "label": "Tonen op home",
+     "type": "boolean"
+    }
+   ]
+  },
+  {
+   "slug": "bedrijfsgegevens",
+   "label": "Bedrijfsgegevens",
+   "labelSingular": "Bedrijfsgegevens",
+   "supports": [
+    "drafts",
+    "revisions",
+    "seo",
+    "search"
+   ],
+   "fields": [
+    {
+     "slug": "title",
+     "label": "Bedrijfsnaam",
+     "type": "string",
+     "required": true
+    },
+    {
+     "slug": "persoon",
+     "label": "Persoon",
+     "type": "string"
+    },
+    {
+     "slug": "rol",
+     "label": "Rol",
+     "type": "string"
+    },
+    {
+     "slug": "omschrijving",
+     "label": "Omschrijving",
+     "type": "text"
+    },
+    {
+     "slug": "telefoon",
+     "label": "Telefoon met landcode",
+     "type": "string"
+    },
+    {
+     "slug": "email",
+     "label": "E-mail",
+     "type": "string"
+    },
+    {
+     "slug": "straat",
+     "label": "Straat en nummer",
+     "type": "string"
+    },
+    {
+     "slug": "postcode",
+     "label": "Postcode",
+     "type": "string"
+    },
+    {
+     "slug": "plaats",
+     "label": "Plaats",
+     "type": "string"
+    }
+   ]
+  },
+  {
+   "slug": "handleiding",
+   "label": "Handleiding",
+   "labelSingular": "Handleiding",
+   "supports": [
+    "drafts",
+    "revisions",
+    "seo",
+    "search"
+   ],
+   "fields": [
+    {
+     "slug": "title",
+     "label": "Titel",
+     "type": "string",
+     "required": true
+    },
+    {
+     "slug": "inhoud",
+     "label": "Handleiding",
+     "type": "portableText"
     }
    ]
   }

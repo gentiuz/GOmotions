@@ -1,0 +1,10 @@
+---
+import Section from '../Section.astro';
+import Title from '../Title.astro';
+import ServiceCards from '../ServiceCards.astro';
+import { services } from '../../site/content';
+
+const { value } = Astro.props as { value: Record<string, any> };
+const list = await services(value.category || undefined);
+---
+{list.length > 0 && <Section value={value}>{value.headline && <Title text={value.headline} />}<ServiceCards list={list} /></Section>}
