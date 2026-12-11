@@ -1,0 +1,27 @@
+/* Structure only. Colours, type, shape and motion all come from the Theme Studio. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--body-size) / 1.65 var(--font-body); }
+h1, h2, h3 { font-family: var(--font-head); font-weight: var(--head-weight); line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(2rem, calc(1rem * pow(var(--scale), 5)), 4.5rem); }
+h2 { font-size: clamp(1.5rem, calc(1rem * pow(var(--scale), 3)), 2.75rem); }
+h3 { font-size: calc(1rem * var(--scale)); }
+p { text-wrap: pretty; }
+img { max-width: 100%; height: auto; border-radius: var(--radius); }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.container { width: min(100% - 2.5rem, var(--width)); margin-inline: auto; }
+.section { padding-block: calc(4rem * var(--space)); }
+.prose > * { max-width: 68ch; }
+.lead { font-size: 1.2em; color: var(--muted); max-width: 60ch; }
+.panel { background: var(--surface); border-radius: var(--radius); padding: calc(3rem * var(--space)); }
+.button { display: inline-block; background: var(--accent); color: var(--on-accent); padding: 0.75em 1.4em; border-radius: var(--radius); text-decoration: none; transition: opacity var(--duration); }
+.button:hover { opacity: 0.85; }
+details { border-bottom: 1px solid var(--line); padding-block: 1rem; }
+summary { cursor: pointer; font-weight: 600; }
+.site-header, .site-footer { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; padding-block: 1.25rem; }
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.875em; }
+.site-header nav, .site-footer nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--surface); padding: 0.5rem 1rem; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }

@@ -1,0 +1,11 @@
+---
+import { Blocks, defineBlockComponents } from 'emdash/ui';
+import CTA from './blocks/CTA.astro';
+import FAQ from './blocks/FAQ.astro';
+import Hero from './blocks/Hero.astro';
+import Text from './blocks/Text.astro';
+
+const { value } = Astro.props;
+const components = defineBlockComponents({ hero: Hero, text: Text, faq: FAQ, cta: CTA });
+---
+<Blocks {value} {components} />

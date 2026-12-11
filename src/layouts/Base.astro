@@ -1,0 +1,75 @@
+---
+import { getMenu, getSiteSettings } from 'emdash';
+import { createPublicPageContext } from 'emdash/page';
+import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from 'emdash/ui';
+import { FILES, faces } from '../kit/fonts';
+import { getTheme, getVisibility } from '../kit/settings';
+import { themeCss } from '../kit/theme';
+import { SITE } from '../site/config';
+import '../styles/base.css';
+
+interface Props {
+  title?: string;
+  description?: string | null;
+  image?: string | null;
+  canonical?: string | null;
+  robots?: string | null;
+  content?: { collection: string; id: string; slug: string | null };
+  article?: { publishedTime?: string | null; modifiedTime?: string | null };
+}
+const { title, description, image, canonical, robots, content, article } = Astro.props;
+
+const [settings, header, footer, theme, visibility] = await Promise.all([
+  getSiteSettings(), getMenu(SITE.menus.header), getMenu(SITE.menus.footer), getTheme(), getVisibility(),
+]);
+
+const siteName = settings.title || 'Website';
+const separator = settings.seo?.titleSeparator || '|';
+const fullTitle = !title || title === siteName ? siteName : `${title} ${separator} ${siteName}`;
+const url = canonical || `${Astro.url.origin}${Astro.url.pathname}`;
+const page = createPublicPageContext({
+  Astro,
+  kind: content ? 'content' : 'custom',
+  pageType: article ? 'article' : 'website',
+  title: fullTitle,
+  pageTitle: title ?? siteName,
+  description: description || settings.tagline || visibility.business.description || undefined,
+  canonical: url,
+  image,
+  content,
+  seo: { ogImage: image, robots },
+  articleMeta: article,
+  siteName,
+});
+const markdownUrl = visibility.markdown && content
+  ? `${Astro.url.pathname === '/' ? '/index' : Astro.url.pathname.replace(/\/$/, '')}.md`
+  : null;
+---
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <EmDashHead page={page} />
+    {markdownUrl && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
+    {[theme.heading_font, theme.body_font].filter((v, i, a) => a.indexOf(v) === i).map((name) => (
+      <link rel="preload" href={FILES[name]} as="font" type="font/woff2" crossorigin />
+    ))}
+    <style is:inline set:html={faces([theme.heading_font, theme.body_font]) + themeCss(theme)}></style>
+  </head>
+  <body>
+    <EmDashBodyStart page={page} />
+    <a class="skip" href="#main">Naar de inhoud</a>
+    <header class="site-header container">
+      <a href="/">{siteName}</a>
+      <nav aria-label="Hoofdmenu">{header?.items.map((item) => <a href={item.url}>{item.label}</a>)}</nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer container">
+      <span>© {new Date().getFullYear()} {siteName}</span>
+      <nav aria-label="Voettekst">{footer?.items.map((item) => <a href={item.url}>{item.label}</a>)}</nav>
+    </footer>
+    <EmDashBodyEnd page={page} />
+  </body>
+</html>

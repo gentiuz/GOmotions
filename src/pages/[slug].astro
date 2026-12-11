@@ -1,0 +1,26 @@
+---
+import { decodeSlug, getEmDashEntry, getSeoMeta } from 'emdash';
+import PageView from '../components/PageView.astro';
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site/config';
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite('/404');
+if (slug === SITE.home) return Astro.redirect('/', 301);
+
+const { entry: page, error, cacheHint } = await getEmDashEntry('pages', slug);
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+if (!page) return Astro.rewrite('/404');
+const seo = getSeoMeta(page, { siteUrl: Astro.url.origin, path: `/${page.id}` });
+---
+<Base
+  title={seo.title}
+  description={seo.description}
+  image={seo.ogImage}
+  canonical={seo.canonical}
+  robots={seo.robots}
+  content={{ collection: 'pages', id: page.data.id, slug: page.id }}
+>
+  <PageView page={page} />
+</Base>
