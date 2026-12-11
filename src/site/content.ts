@@ -1,5 +1,5 @@
 // Readers for the records. Every public fact comes from here, so it is edited in one place.
-import { getEmDashCollection, getEmDashReferences } from 'emdash';
+import { getEmDashCollection } from 'emdash';
 import { BUSINESS } from './business';
 import { pathFor } from './config';
 
@@ -32,21 +32,17 @@ export const euro = (value: unknown, unit?: string) =>
 export const day = (value: unknown) =>
   value ? new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Amsterdam' }).format(new Date(value as string)) : '';
 
-async function serviceOf(collection: string, entry: any) {
-  try {
-    return (await getEmDashReferences(collection, entry.data.id, 'dienst')).entries[0] as any;
-  } catch {
-    return undefined;
-  }
-}
-const withService = (collection: string, list: any[]) =>
-  Promise.all(list.map(async (entry) => ({ ...entry, service: await serviceOf(collection, entry) })));
+// Linked by the service's slug, a plain field that can be set in the admin and over MCP alike.
+const withService = async (list: any[]) => {
+  const known = await all('diensten');
+  return list.map((entry) => ({ ...entry, service: known.find((s) => s.id === entry.data.dienst_slug) }));
+};
 
 /** Only reviews with consent are ever shown. */
 export async function reviews({ onlyHome = false, service = '' } = {}) {
   const list = (await all('reviews')).filter((e) => e.data.toestemming && (!onlyHome || e.data.op_home));
   if (!service) return list;
-  return (await withService('reviews', list)).filter((e) => e.service?.id === service);
+  return (await withService(list)).filter((e) => e.service?.id === service);
 }
 
 export async function editions(service = '') {
@@ -54,7 +50,7 @@ export async function editions(service = '') {
   const list = (await all('edities'))
     .filter((e) => new Date(e.data.einddatum || e.data.startdatum).getTime() >= today)
     .sort((a, b) => +new Date(a.data.startdatum) - +new Date(b.data.startdatum));
-  const joined = await withService('edities', list);
+  const joined = await withService(list);
   return service ? joined.filter((e) => e.service?.id === service) : joined;
 }
 

@@ -1255,12 +1255,9 @@
      "required": true
     },
     {
-     "slug": "dienst",
-     "label": "Dienst",
-     "type": "reference",
-     "validation": {
-      "targetCollection": "diensten"
-     }
+     "slug": "dienst_slug",
+     "label": "Dienst (slug uit diensten)",
+     "type": "string"
     },
     {
      "slug": "startdatum",
@@ -1399,12 +1396,9 @@
      "type": "datetime"
     },
     {
-     "slug": "dienst",
-     "label": "Dienst",
-     "type": "reference",
-     "validation": {
-      "targetCollection": "diensten"
-     }
+     "slug": "dienst_slug",
+     "label": "Dienst (slug uit diensten)",
+     "type": "string"
     },
     {
      "slug": "toestemming",
