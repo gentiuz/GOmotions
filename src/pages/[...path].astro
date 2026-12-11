@@ -41,13 +41,13 @@ const list = found.type === 'term'
   content={found.type === 'entry' ? { collection: found.collection, id: entry.data.id, slug: entry.id } : undefined}
   article={isPost ? { publishedTime: entry.data.publishedAt?.toISOString(), modifiedTime: entry.data.updatedAt?.toISOString() } : undefined}
 >
-  {found.type === 'term' && <section class="section container"><h1>{found.term.label}</h1></section>}
+  {found.type === 'term' && <section class="section"><div class="container"><h1>{found.term.label}</h1></div></section>}
   {entry && isPost && (
-    <article class="section container prose">
+    <article class="section"><div class="container prose">
       <h1 {...entry.edit.title}>{entry.data.title}</h1>
       {entry.data.image && <Image image={entry.data.image} priority />}
       <div {...entry.edit.content}><PortableText value={entry.data.content} /></div>
-    </article>
+    </div></article>
   )}
   {entry && !isPost && <PageView page={entry} />}
   {list && <PostList posts={list.entries} href={(slug: string) => pathFor('posts', slug)} />}

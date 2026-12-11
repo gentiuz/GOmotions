@@ -1,10 +1,13 @@
 ---
+import Title from '../Title.astro';
+import Section from '../Section.astro';
+
 const { value } = Astro.props as { value: Record<string, any> };
 const quotes = value.quotes ?? [];
 ---
 {quotes.length > 0 && (
-  <section id={value.anchor_id || undefined} class="section container reveal">
-    {value.headline && <h2>{value.headline}</h2>}
+  <Section value={value}>
+    {value.headline && <Title as="h2" text={value.headline} />}
     <div class="grid">
       {quotes.map((q: any) => (
         <figure class="card">
@@ -13,5 +16,5 @@ const quotes = value.quotes ?? [];
         </figure>
       ))}
     </div>
-  </section>
+  </Section>
 )}

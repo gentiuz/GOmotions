@@ -15,6 +15,8 @@ export interface PageContentHeroV1Block {
   "button_label"?: string | null;
   "button_url"?: string | null;
   "anchor_id"?: string | null;
+  "layout"?: "Split" | "Centered" | "Cover" | null;
+  "tone"?: "Paper" | "Soft" | "Main" | "Support 1" | "Support 2" | "Support 3" | null;
 }
 
 export type PageContentHeroBlock = PageContentHeroV1Block;
@@ -26,6 +28,7 @@ export interface PageContentTextV1Block {
   "headline"?: string | null;
   "body"?: PortableTextBlock[] | null;
   "anchor_id"?: string | null;
+  "tone"?: "Paper" | "Soft" | "Main" | "Support 1" | "Support 2" | "Support 3" | null;
 }
 
 export type PageContentTextBlock = PageContentTextV1Block;
@@ -40,6 +43,8 @@ export interface PageContentSplitV1Block {
   "button_label"?: string | null;
   "button_url"?: string | null;
   "anchor_id"?: string | null;
+  "image_side"?: "Left" | "Right" | null;
+  "tone"?: "Paper" | "Soft" | "Main" | "Support 1" | "Support 2" | "Support 3" | null;
 }
 
 export type PageContentSplitBlock = PageContentSplitV1Block;
@@ -50,8 +55,9 @@ export interface PageContentCardsV1Block {
   _key: string;
   "headline"?: string | null;
   "intro"?: string | null;
-  "cards"?: { "title": string; "text"?: string | null; "url"?: string | null }[] | null;
+  "cards"?: { "title": string; "text"?: string | null; "url"?: string | null; "image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null }[] | null;
   "anchor_id"?: string | null;
+  "tone"?: "Paper" | "Soft" | "Main" | "Support 1" | "Support 2" | "Support 3" | null;
 }
 
 export type PageContentCardsBlock = PageContentCardsV1Block;
@@ -63,6 +69,7 @@ export interface PageContentStepsV1Block {
   "headline"?: string | null;
   "steps"?: { "title": string; "text"?: string | null }[] | null;
   "anchor_id"?: string | null;
+  "tone"?: "Paper" | "Soft" | "Main" | "Support 1" | "Support 2" | "Support 3" | null;
 }
 
 export type PageContentStepsBlock = PageContentStepsV1Block;
@@ -74,6 +81,7 @@ export interface PageContentQuotesV1Block {
   "headline"?: string | null;
   "quotes"?: { "quote": string; "name": string; "role"?: string | null }[] | null;
   "anchor_id"?: string | null;
+  "tone"?: "Paper" | "Soft" | "Main" | "Support 1" | "Support 2" | "Support 3" | null;
 }
 
 export type PageContentQuotesBlock = PageContentQuotesV1Block;
@@ -85,6 +93,7 @@ export interface PageContentFaqV1Block {
   "headline"?: string | null;
   "items"?: { "question": string; "answer": string }[] | null;
   "anchor_id"?: string | null;
+  "tone"?: "Paper" | "Soft" | "Main" | "Support 1" | "Support 2" | "Support 3" | null;
 }
 
 export type PageContentFaqBlock = PageContentFaqV1Block;
@@ -98,6 +107,7 @@ export interface PageContentCtaV1Block {
   "button_label"?: string | null;
   "button_url"?: string | null;
   "anchor_id"?: string | null;
+  "tone"?: "Paper" | "Soft" | "Main" | "Support 1" | "Support 2" | "Support 3" | null;
 }
 
 export type PageContentCtaBlock = PageContentCtaV1Block;
@@ -112,11 +122,48 @@ export interface PageContentContactV1Block {
   "email"?: string | null;
   "address"?: string | null;
   "anchor_id"?: string | null;
+  "tone"?: "Paper" | "Soft" | "Main" | "Support 1" | "Support 2" | "Support 3" | null;
 }
 
 export type PageContentContactBlock = PageContentContactV1Block;
 
-export type PageContentBlock = PageContentHeroBlock | PageContentTextBlock | PageContentSplitBlock | PageContentCardsBlock | PageContentStepsBlock | PageContentQuotesBlock | PageContentFaqBlock | PageContentCtaBlock | PageContentContactBlock;
+export interface PageContentBannerV1Block {
+  _type: "banner";
+  _version: 1;
+  _key: string;
+  "image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "caption"?: string | null;
+  "anchor_id"?: string | null;
+  "tone"?: "Paper" | "Soft" | "Main" | "Support 1" | "Support 2" | "Support 3" | null;
+}
+
+export type PageContentBannerBlock = PageContentBannerV1Block;
+
+export interface PageContentGalleryV1Block {
+  _type: "gallery";
+  _version: 1;
+  _key: string;
+  "headline"?: string | null;
+  "images"?: { "image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null }[] | null;
+  "anchor_id"?: string | null;
+  "tone"?: "Paper" | "Soft" | "Main" | "Support 1" | "Support 2" | "Support 3" | null;
+}
+
+export type PageContentGalleryBlock = PageContentGalleryV1Block;
+
+export interface PageContentVideoV1Block {
+  _type: "video";
+  _version: 1;
+  _key: string;
+  "headline"?: string | null;
+  "url"?: string | null;
+  "anchor_id"?: string | null;
+  "tone"?: "Paper" | "Soft" | "Main" | "Support 1" | "Support 2" | "Support 3" | null;
+}
+
+export type PageContentVideoBlock = PageContentVideoV1Block;
+
+export type PageContentBlock = PageContentHeroBlock | PageContentTextBlock | PageContentSplitBlock | PageContentCardsBlock | PageContentStepsBlock | PageContentQuotesBlock | PageContentFaqBlock | PageContentCtaBlock | PageContentContactBlock | PageContentBannerBlock | PageContentGalleryBlock | PageContentVideoBlock;
 
 export interface Page {
   id: string;

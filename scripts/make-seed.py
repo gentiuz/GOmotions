@@ -188,3 +188,9 @@ seed = {
 }
 json.dump(seed, open("seed/seed.json", "w"), indent=1, ensure_ascii=False)
 print(len(pages), "pages")
+
+# Section settings shared by every block, plus the three media sections.
+seed=json.load(open("seed/seed.json"))
+exec(open("scripts/sections.py").read())
+upgrade(seed)
+json.dump(seed, open("seed/seed.json", "w"), indent=1, ensure_ascii=False)

@@ -1,0 +1,48 @@
+---
+// The design skeleton: every section and movement on one page. Not indexed, not in the CMS.
+import { PortableText } from 'emdash/ui';
+import Sections from '../components/Sections.astro';
+import Base from '../layouts/Base.astro';
+
+let n = 0;
+const block = (_type: string, fields: Record<string, unknown>) => ({ _type, _version: 1, _key: `s${n++}`, ...fields });
+const image = { provider: 'external', id: 'skelet', src: '/skelet.svg', alt: '', width: 1600, height: 1100 };
+const line = (text: string, style = 'normal', extra: Record<string, unknown> = {}, marks: string[] = []) =>
+  ({ _type: 'block', _key: `p${n++}`, style, markDefs: [], children: [{ _type: 'span', _key: `c${n++}`, text, marks }], ...extra });
+const lorem = 'Hier komt een korte tekst die in een paar zinnen vertelt wat je hier vindt en waarom het ertoe doet.';
+
+const top = [
+  block('hero', { headline: 'Leven vanuit wie je *werkelijk* bent', intro: lorem, image, button_label: 'Plan een kennismaking', button_url: '#contact' }),
+  block('statement', { statement: 'Wat je niet ziet, *blijft sturen.* Wat je zichtbaar maakt, kun je kiezen.' }),
+  block('split', { headline: 'Beeld links, *verhaal rechts*', body: lorem, image, image_side: 'Left', tone: 'Soft', button_label: 'Lees meer', button_url: '#' }),
+  block('cards', { headline: 'Waar kan ik je *mee helpen?*', cards: ['Familieopstellingen', 'Levenscoaching', 'Overgangscoaching'].map((title) => ({ title, text: lorem, url: '#', image })) }),
+  block('story', { headline: 'Zo ga je *op weg*', tone: 'Soft', chapters: ['Kennismaken', 'Zichtbaar maken', 'Kiezen'].map((title) => ({ title, text: lorem, image })) }),
+  block('steps', { headline: 'De **drie** stappen', tone: 'Support 1', steps: ['Gesprek', 'Opstelling', 'Verankeren'].map((title) => ({ title, text: lorem })) }),
+  block('banner', { image, caption: 'Breed beeld met diepte tijdens het scrollen' }),
+  block('quotes', { headline: 'Wat anderen *zeggen*', tone: 'Support 3', quotes: [1, 2, 3].map((i) => ({ quote: 'Voorbeeld van een aanbeveling. De echte tekst volgt na toestemming.', name: `Naam ${i}` })) }),
+];
+const rest = [
+  block('gallery', { headline: 'Momenten', images: [1, 2, 3, 4].map(() => ({ image })) }),
+  block('faq', { headline: 'Veelgestelde *vragen*', tone: 'Soft', items: [1, 2, 3].map((i) => ({ question: `Vraag ${i}: wat gebeurt er in een eerste gesprek?`, answer: lorem })) }),
+  block('contact', { anchor_id: 'contact', headline: 'Zullen we *kennismaken?*', intro: lorem, phone: '+31610890370', email: 'info@gomotions.nl', tone: 'Main' }),
+  block('hero', { layout: 'Cover', image, headline: 'Een beeld dat *ademt*', intro: lorem, button_label: 'Plan een kennismaking', button_url: '#contact' }),
+  block('cta', { headline: 'Klaar voor de *volgende* stap?', intro: lorem, button_label: 'Neem contact op', button_url: '#contact' }),
+];
+const type = [
+  line('Kop twee in Cormorant', 'h2'), line('Kop drie in Cormorant', 'h3'),
+  line('Gewone tekst in Montserrat.'), line('Vette tekst voor wat ertoe doet.', 'normal', {}, ['strong']),
+  line('Cursieve tekst voor de zachte stem.', 'normal', {}, ['em']), line('Vet en cursief samen.', 'normal', {}, ['strong', 'em']),
+  line('Een citaat in cursief, groter gezet, dat even de ruimte neemt.', 'blockquote'),
+  line('Een opsomming', 'normal', { listItem: 'bullet', level: 1 }), line('Nog een punt', 'normal', { listItem: 'bullet', level: 1 }),
+  line('Eerst dit', 'normal', { listItem: 'number', level: 1 }), line('Dan dat', 'normal', { listItem: 'number', level: 1 }),
+];
+---
+<Base title="Skelet" robots="noindex, nofollow">
+  <Sections value={top} />
+  <section class="section tone-paper"><div class="container prose">
+    <span class="eyebrow">Typografie en knoppen</span>
+    <PortableText value={type} />
+    <p class="actions"><a class="button" href="#">Eerste keus</a><a class="button ghost" href="#">Tweede keus</a><a class="button link" href="#">Lees verder</a></p>
+  </div></section>
+  <Sections value={rest} />
+</Base>

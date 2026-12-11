@@ -1,0 +1,16 @@
+---
+// One large sentence whose words light up as you scroll.
+import Section from '../Section.astro';
+
+const { value } = Astro.props as { value: Record<string, any> };
+let italic = false;
+const words = String(value.statement ?? '').split(/\s+/).filter(Boolean).map((raw) => {
+  if (raw.startsWith('*')) italic = true;
+  const word = { text: raw.replace(/\*/g, ''), italic };
+  if (raw.replace(/[.,!?]+$/, '').endsWith('*')) italic = false;
+  return word;
+});
+---
+<Section value={value} reveal={false}>
+  <p class="statement">{words.map((w) => <><span class="word">{w.italic ? <em>{w.text}</em> : w.text}</span>{' '}</>)}</p>
+</Section>

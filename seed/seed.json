@@ -60,6 +60,33 @@
        "validation": {
         "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
        }
+      },
+      {
+       "slug": "layout",
+       "label": "Layout",
+       "type": "select",
+       "validation": {
+        "options": [
+         "Split",
+         "Centered",
+         "Cover"
+        ]
+       }
+      },
+      {
+       "slug": "tone",
+       "label": "Background color",
+       "type": "select",
+       "validation": {
+        "options": [
+         "Paper",
+         "Soft",
+         "Main",
+         "Support 1",
+         "Support 2",
+         "Support 3"
+        ]
+       }
       }
      ]
     }
@@ -92,6 +119,21 @@
        "type": "string",
        "validation": {
         "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      },
+      {
+       "slug": "tone",
+       "label": "Background color",
+       "type": "select",
+       "validation": {
+        "options": [
+         "Paper",
+         "Soft",
+         "Main",
+         "Support 1",
+         "Support 2",
+         "Support 3"
+        ]
        }
       }
      ]
@@ -145,6 +187,32 @@
        "validation": {
         "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
        }
+      },
+      {
+       "slug": "image_side",
+       "label": "Photo side",
+       "type": "select",
+       "validation": {
+        "options": [
+         "Left",
+         "Right"
+        ]
+       }
+      },
+      {
+       "slug": "tone",
+       "label": "Background color",
+       "type": "select",
+       "validation": {
+        "options": [
+         "Paper",
+         "Soft",
+         "Main",
+         "Support 1",
+         "Support 2",
+         "Support 3"
+        ]
+       }
       }
      ]
     }
@@ -194,6 +262,11 @@
           "label": "Link",
           "type": "string",
           "required": false
+         },
+         {
+          "slug": "image",
+          "type": "image",
+          "label": "Photo"
          }
         ]
        }
@@ -204,6 +277,21 @@
        "type": "string",
        "validation": {
         "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      },
+      {
+       "slug": "tone",
+       "label": "Background color",
+       "type": "select",
+       "validation": {
+        "options": [
+         "Paper",
+         "Soft",
+         "Main",
+         "Support 1",
+         "Support 2",
+         "Support 3"
+        ]
        }
       }
      ]
@@ -253,6 +341,21 @@
        "type": "string",
        "validation": {
         "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      },
+      {
+       "slug": "tone",
+       "label": "Background color",
+       "type": "select",
+       "validation": {
+        "options": [
+         "Paper",
+         "Soft",
+         "Main",
+         "Support 1",
+         "Support 2",
+         "Support 3"
+        ]
        }
       }
      ]
@@ -309,6 +412,21 @@
        "validation": {
         "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
        }
+      },
+      {
+       "slug": "tone",
+       "label": "Background color",
+       "type": "select",
+       "validation": {
+        "options": [
+         "Paper",
+         "Soft",
+         "Main",
+         "Support 1",
+         "Support 2",
+         "Support 3"
+        ]
+       }
       }
      ]
     }
@@ -358,6 +476,21 @@
        "validation": {
         "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
        }
+      },
+      {
+       "slug": "tone",
+       "label": "Background color",
+       "type": "select",
+       "validation": {
+        "options": [
+         "Paper",
+         "Soft",
+         "Main",
+         "Support 1",
+         "Support 2",
+         "Support 3"
+        ]
+       }
       }
      ]
     }
@@ -404,6 +537,21 @@
        "type": "string",
        "validation": {
         "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      },
+      {
+       "slug": "tone",
+       "label": "Background color",
+       "type": "select",
+       "validation": {
+        "options": [
+         "Paper",
+         "Soft",
+         "Main",
+         "Support 1",
+         "Support 2",
+         "Support 3"
+        ]
        }
       }
      ]
@@ -453,6 +601,264 @@
        "validation": {
         "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
        }
+      },
+      {
+       "slug": "tone",
+       "label": "Background color",
+       "type": "select",
+       "validation": {
+        "options": [
+         "Paper",
+         "Soft",
+         "Main",
+         "Support 1",
+         "Support 2",
+         "Support 3"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "statement",
+   "label": "Large sentence",
+   "icon": "quotes",
+   "category": "Sections",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "statement",
+       "label": "Sentence (*words* in italic)",
+       "type": "text"
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID",
+       "type": "string"
+      },
+      {
+       "slug": "tone",
+       "label": "Background color",
+       "type": "select",
+       "validation": {
+        "options": [
+         "Paper",
+         "Soft",
+         "Main",
+         "Support 1",
+         "Support 2",
+         "Support 3"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "story",
+   "label": "Story in chapters",
+   "icon": "list-numbers",
+   "category": "Sections",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string"
+      },
+      {
+       "slug": "chapters",
+       "label": "Chapters",
+       "type": "repeater",
+       "validation": {
+        "subFields": [
+         {
+          "slug": "title",
+          "type": "string",
+          "label": "Title"
+         },
+         {
+          "slug": "text",
+          "type": "text",
+          "label": "Text"
+         },
+         {
+          "slug": "image",
+          "type": "image",
+          "label": "Photo"
+         }
+        ]
+       }
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID",
+       "type": "string"
+      },
+      {
+       "slug": "tone",
+       "label": "Background color",
+       "type": "select",
+       "validation": {
+        "options": [
+         "Paper",
+         "Soft",
+         "Main",
+         "Support 1",
+         "Support 2",
+         "Support 3"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "banner",
+   "label": "Wide photo",
+   "icon": "image",
+   "category": "Sections",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "image",
+       "label": "Image",
+       "type": "image"
+      },
+      {
+       "slug": "caption",
+       "label": "Caption",
+       "type": "string"
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID",
+       "type": "string"
+      },
+      {
+       "slug": "tone",
+       "label": "Background color",
+       "type": "select",
+       "validation": {
+        "options": [
+         "Paper",
+         "Soft",
+         "Main",
+         "Support 1",
+         "Support 2",
+         "Support 3"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "gallery",
+   "label": "Photo gallery",
+   "icon": "images",
+   "category": "Sections",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string"
+      },
+      {
+       "slug": "images",
+       "label": "Photos",
+       "type": "repeater",
+       "validation": {
+        "subFields": [
+         {
+          "slug": "image",
+          "type": "image",
+          "label": "Image"
+         }
+        ]
+       }
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID",
+       "type": "string"
+      },
+      {
+       "slug": "tone",
+       "label": "Background color",
+       "type": "select",
+       "validation": {
+        "options": [
+         "Paper",
+         "Soft",
+         "Main",
+         "Support 1",
+         "Support 2",
+         "Support 3"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "video",
+   "label": "Video",
+   "icon": "play",
+   "category": "Sections",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string"
+      },
+      {
+       "slug": "url",
+       "label": "YouTube or Vimeo address",
+       "type": "string"
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID",
+       "type": "string"
+      },
+      {
+       "slug": "tone",
+       "label": "Background color",
+       "type": "select",
+       "validation": {
+        "options": [
+         "Paper",
+         "Soft",
+         "Main",
+         "Support 1",
+         "Support 2",
+         "Support 3"
+        ]
+       }
       }
      ]
     }
@@ -497,7 +903,12 @@
        "quotes",
        "faq",
        "cta",
-       "contact"
+       "contact",
+       "statement",
+       "story",
+       "banner",
+       "gallery",
+       "video"
       ],
       "maxItems": 30
      }

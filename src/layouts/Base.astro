@@ -8,6 +8,7 @@ import { themeCss } from '../kit/theme';
 import { SITE } from '../site/config';
 import { markdownPath } from '../site/machine';
 import '../styles/base.css';
+import '../styles/motion.css';
 
 interface Props {
   title?: string;
@@ -52,6 +53,7 @@ const markdownUrl = visibility.markdown && content ? markdownPath(Astro.url.path
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <EmDashHead page={page} />
+    <script is:inline>try{var m=localStorage.getItem('mode');if(m==='light'||m==='dark')document.documentElement.classList.add(m)}catch(e){}</script>
     {markdownUrl && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
     {[theme.heading_font, theme.body_font].filter((v, i, a) => a.indexOf(v) === i).map((name) => (
       <link rel="preload" href={FILES[name]} as="font" type="font/woff2" crossorigin />
@@ -79,6 +81,7 @@ const markdownUrl = visibility.markdown && content ? markdownPath(Astro.url.path
           ))}
         </ul>
       </nav>
+      <button class="mode-toggle" type="button" hidden></button>
     </header>
     <main id="main"><slot /></main>
     <footer class="site-footer container">
@@ -90,6 +93,31 @@ const markdownUrl = visibility.markdown && content ? markdownPath(Astro.url.path
       </address>
     </footer>
     <script>
+      import '../scripts/motion';
+      const root = document.documentElement;
+      const mode = document.querySelector<HTMLButtonElement>('.mode-toggle')!;
+      const names: Record<string, string> = { auto: 'Auto', light: 'Licht', dark: 'Donker' };
+      const current = () => (root.classList.contains('light') ? 'light' : root.classList.contains('dark') ? 'dark' : 'auto');
+      const label = () => { mode.textContent = names[current()]; mode.setAttribute('aria-label', `Weergave: ${names[current()]}`); };
+      mode.hidden = false;
+      label();
+      mode.addEventListener('click', () => {
+        const next = { auto: 'light', light: 'dark', dark: 'auto' }[current()]!;
+        const apply = () => {
+          root.classList.remove('light', 'dark');
+          if (next !== 'auto') root.classList.add(next);
+          label();
+        };
+        try { localStorage.setItem('mode', next); } catch {}
+        if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply();
+        const box = mode.getBoundingClientRect();
+        const x = box.left + box.width / 2, y = box.top + box.height / 2;
+        root.style.setProperty('--x', `${x}px`);
+        root.style.setProperty('--y', `${y}px`);
+        root.style.setProperty('--r', `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
+        root.classList.add('ripple');
+        document.startViewTransition(apply).finished.finally(() => root.classList.remove('ripple'));
+      });
       const toggles = document.querySelectorAll<HTMLButtonElement>('.menu-toggle, .sub-toggle');
       const close = (b: HTMLButtonElement) => b.setAttribute('aria-expanded', 'false');
       toggles.forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'))));

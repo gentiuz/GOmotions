@@ -1,9 +1,11 @@
 ---
+import Title from '../Title.astro';
 import { PortableText } from 'emdash/ui';
+import Section from '../Section.astro';
 
 const { value } = Astro.props as { value: Record<string, any> };
 ---
-<section id={value.anchor_id || undefined} class="section container prose">
-  {value.headline && <h2>{value.headline}</h2>}
+<Section value={value} class="prose">
+  {value.headline && <Title as="h2" text={value.headline} />}
   {value.body && <PortableText value={value.body} />}
-</section>
+</Section>

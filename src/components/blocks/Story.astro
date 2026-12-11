@@ -1,0 +1,19 @@
+---
+// Chapters that stack on top of each other while you scroll.
+import { Image } from 'emdash/ui';
+import Section from '../Section.astro';
+import Title from '../Title.astro';
+
+const { value } = Astro.props as { value: Record<string, any> };
+---
+<Section value={value} reveal={false}>
+  {value.headline && <Title text={value.headline} />}
+  <ol class="story">
+    {(value.chapters ?? []).map((c: any, i: number) => (
+      <li style={`--i:${i}`}>
+        <div><span class="eyebrow">{String(i + 1).padStart(2, '0')}</span><h3>{c.title}</h3>{c.text && <p>{c.text}</p>}</div>
+        {c.image && <Image image={c.image} />}
+      </li>
+    ))}
+  </ol>
+</Section>

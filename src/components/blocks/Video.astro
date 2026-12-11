@@ -1,0 +1,17 @@
+---
+import Title from '../Title.astro';
+import Section from '../Section.astro';
+
+const { value } = Astro.props as { value: Record<string, any> };
+// Only YouTube and Vimeo, and YouTube without tracking cookies.
+const url = String(value.url ?? '');
+const youtube = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([\w-]{6,})/);
+const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+const src = youtube ? `https://www.youtube-nocookie.com/embed/${youtube[1]}` : vimeo ? `https://player.vimeo.com/video/${vimeo[1]}` : null;
+---
+{src && (
+  <Section value={value} class="narrow">
+    {value.headline && <Title as="h2" text={value.headline} />}
+    <iframe class="video" src={src} title={value.headline || 'Video'} loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+  </Section>
+)}

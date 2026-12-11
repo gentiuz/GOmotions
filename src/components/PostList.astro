@@ -2,12 +2,16 @@
 interface Props { posts: any[]; href: (slug: string) => string }
 const { posts, href } = Astro.props;
 ---
-<section class="container section grid">
-  {posts.map((post) => (
-    <article class="card">
-      <h2><a href={href(post.id)}>{post.data.title}</a></h2>
-      {post.data.excerpt && <p>{post.data.excerpt}</p>}
-    </article>
-  ))}
-  {!posts.length && <p>Nog geen berichten.</p>}
+<section class="section">
+  <div class="container">
+    <div class="grid">
+      {posts.map((post) => (
+        <article class="card">
+          <h2><a class="cover" href={href(post.id)}>{post.data.title}</a></h2>
+          {post.data.excerpt && <p>{post.data.excerpt}</p>}
+        </article>
+      ))}
+    </div>
+    {!posts.length && <p>Nog geen berichten.</p>}
+  </div>
 </section>

@@ -1,0 +1,6 @@
+---
+// A headline where *words* are italic and **words** are bold.
+const { as: Tag = 'h2', text = '', ...rest } = Astro.props as { as?: any; text?: string; [key: string]: any };
+const parts = String(text).split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).filter(Boolean);
+---
+<Tag {...rest}>{parts.map((p) => p.startsWith('**') ? <strong>{p.slice(2, -2)}</strong> : p.startsWith('*') ? <em>{p.slice(1, -1)}</em> : p)}</Tag>

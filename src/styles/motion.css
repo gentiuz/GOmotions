@@ -1,0 +1,88 @@
+/* Type voice and motion. Colors come from the theme variables only. */
+@view-transition { navigation: auto; }
+:root { interpolate-size: allow-keywords; --ease: cubic-bezier(0.2, 0.7, 0.2, 1); }
+html { overflow-x: clip; }
+
+em { font-style: italic; }
+strong { font-weight: 700; }
+h1 em, h2 em, .statement em { font-weight: 500; }
+.lead { font-family: var(--font-head); font-style: italic; font-size: 1.45em; line-height: 1.45; }
+blockquote { margin: 1.5rem 0; font-family: var(--font-head); font-style: italic; font-size: 1.5em; line-height: 1.35; }
+.eyebrow { display: block; font-size: 0.72em; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.9rem; }
+li::marker { color: var(--link); }
+
+/* Header: floats, tightens once you scroll, shows how far you have read */
+.site-header { position: sticky; top: 0.5rem; z-index: 20; padding-inline: 1.25rem; border: 1px solid transparent; border-radius: var(--button-radius); view-transition-name: header; transition: width 0.6s var(--ease), background-color 0.4s, border-color 0.4s, padding 0.4s var(--ease); }
+.site-header[data-scrolled] { width: min(100% - 1rem, calc(var(--width) - 6rem)); padding-block: 0.6rem; background: color-mix(in srgb, var(--bg) 88%, transparent); border-color: var(--line); backdrop-filter: blur(14px); }
+.site-header nav a { background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; transition: background-size 0.4s var(--ease); text-decoration: none; }
+.site-header nav a:hover, .site-header nav a[aria-current="page"] { background-size: 100% 1px; text-decoration: none; }
+@supports (animation-timeline: scroll()) {
+  .site-header::after { content: ""; position: absolute; left: 1.5rem; right: 1.5rem; bottom: -1px; height: 2px; background: var(--link); transform-origin: left; animation: progress linear both; animation-timeline: scroll(); }
+}
+@keyframes progress { from { transform: scaleX(0); } }
+
+/* Entrance */
+.hero > div > *, .cover-hero > .container > * { animation: up 1s var(--ease) both; }
+.hero > div > :nth-child(2), .cover-hero > .container > :nth-child(2) { animation-delay: 0.12s; }
+.hero > div > :nth-child(3), .cover-hero > .container > :nth-child(3) { animation-delay: 0.24s; }
+.hero > img { animation: unveil 1.4s var(--ease) both; }
+@keyframes up { from { opacity: 0; translate: 0 28px; } }
+@keyframes unveil { from { clip-path: inset(12% 8% round var(--radius)); opacity: 0; } to { clip-path: inset(0 round var(--radius)); } }
+.cover-hero, .banner figure { overflow: clip; border-radius: var(--radius); }
+.cover-hero { border-radius: 0; }
+
+/* Buttons in three ranks: filled, outlined (.ghost), written (.link) */
+.button.link { background: none; border: 0; padding: 0.4em 0; color: var(--link); border-radius: 0; box-shadow: none; }
+.button.link::after { content: "\2192"; display: inline-block; margin-left: 0.4em; transition: translate var(--duration); }
+.button.link:hover::after { translate: 0.3em 0; }
+
+/* A soft light that follows the pointer across cards */
+.card { background-image: radial-gradient(22rem circle at var(--mx, -30rem) var(--my, -30rem), color-mix(in srgb, var(--text) 9%, transparent), transparent 60%); }
+
+/* Story: chapters stack */
+.story { list-style: none; margin: 2rem 0 0; padding: 0; }
+.story li { position: sticky; top: calc(6rem + var(--i) * 1.1rem); display: grid; gap: 2rem; align-items: center; min-height: 20rem; margin-bottom: 2rem; padding: clamp(1.5rem, 4vw, 3rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 -1rem 2.5rem -2rem rgb(0 0 0 / 0.35); }
+.story img { width: 100%; max-height: 18rem; object-fit: cover; }
+@media (min-width: 52rem) { .story li:has(img) { grid-template-columns: 1fr 1fr; } }
+
+.statement { font-family: var(--font-head); font-size: clamp(2rem, 1rem + 4vw, 4.2rem); line-height: 1.15; max-width: 22ch; margin: 0 auto; text-align: center; }
+
+/* Steps: one line, like a rope, draws itself through them */
+.step { position: relative; border-top: 1px solid var(--line); }
+.step::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 3px; background: var(--link); transform-origin: left; }
+.step::after { content: ""; position: absolute; left: 0; top: -7px; width: 13px; height: 13px; border-radius: 50%; background: var(--link); }
+
+/* Questions open smoothly */
+details::details-content { block-size: 0; overflow: clip; transition: block-size 0.45s var(--ease), content-visibility 0.45s allow-discrete; }
+details[open]::details-content { block-size: auto; }
+summary { font-family: var(--font-head); font-size: 1.35em; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+summary::after { content: "+"; transition: rotate 0.35s var(--ease); }
+details[open] summary::after { rotate: 45deg; }
+
+/* A gentle sonar pulse for the one button that matters */
+.tone-main .actions .button:first-child, .pulse { animation: sonar 3.4s ease-out infinite; }
+@keyframes sonar { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--button) 55%, transparent); } 70%, to { box-shadow: 0 0 0 1.1rem transparent; } }
+
+/* The new theme spreads out from the switch */
+html.ripple * { view-transition-name: none !important; }
+html.ripple::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+html.ripple::view-transition-new(root) { mix-blend-mode: normal; animation: ripple 0.9s cubic-bezier(0.65, 0, 0.25, 1) both; }
+@keyframes ripple { from { clip-path: circle(0 at var(--x) var(--y)); } to { clip-path: circle(var(--r) at var(--x) var(--y)); } }
+
+/* Scroll-linked, where the browser can do it without scripts */
+@supports (animation-timeline: view()) {
+  .word { animation: lit linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+  .cover-hero > img, .banner img { animation: drift linear both; animation-timeline: view(); animation-range: cover; }
+  .two:not(.hero) > img { animation: float linear both; animation-timeline: view(); animation-range: cover; }
+  .grid > *, .gallery > * { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  .gallery > :nth-child(even) { animation-name: rise-far; }
+  .step::before { animation: progress linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+}
+@keyframes lit { from { opacity: 0.14; } }
+@keyframes drift { from { transform: scale(1.14) translateY(-5%); } to { transform: scale(1.14) translateY(5%); } }
+@keyframes float { from { translate: 0 2.5rem; } to { translate: 0 -2.5rem; } }
+@keyframes rise { from { opacity: 0; translate: 0 2.5rem; } }
+@keyframes rise-far { from { opacity: 0; translate: 0 5rem; } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.actions { align-items: center; }
