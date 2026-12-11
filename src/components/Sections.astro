@@ -12,10 +12,14 @@ import Quotes from './blocks/Quotes.astro';
 import Split from './blocks/Split.astro';
 import Steps from './blocks/Steps.astro';
 import Text from './blocks/Text.astro';
+import Services from './blocks/Services.astro';
+import Reviews from './blocks/Reviews.astro';
+import Agenda from './blocks/Agenda.astro';
+import Products from './blocks/Products.astro';
 import Statement from './blocks/Statement.astro';
 import Story from './blocks/Story.astro';
 
 const { value } = Astro.props;
-const components = defineBlockComponents({ hero: Hero, text: Text, split: Split, cards: Cards, steps: Steps, quotes: Quotes, faq: FAQ, cta: CTA, contact: Contact, banner: Banner, gallery: Gallery, video: Video, statement: Statement, story: Story });
+const components = defineBlockComponents({ hero: Hero, text: Text, split: Split, cards: Cards, steps: Steps, quotes: Quotes, faq: FAQ, cta: CTA, contact: Contact, banner: Banner, gallery: Gallery, video: Video, statement: Statement, story: Story, services: Services, reviews: Reviews, agenda: Agenda, products: Products });
 ---
 <Blocks {value} {components} />

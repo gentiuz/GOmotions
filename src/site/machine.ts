@@ -4,6 +4,7 @@ import { document, portableText, sections } from '../kit/markdown';
 import { getVisibility } from '../kit/settings';
 import { pathFor } from './config';
 import { find, published } from './urls';
+import { euro, services, serviceUrl } from './content';
 
 export const markdownPath = (path: string) => (path === '/' ? '/index.md' : `${path.replace(/\/$/, '')}.md`);
 
@@ -31,6 +32,9 @@ export async function llmsTxt(origin: string) {
     });
     out.push(`## ${heading}\n\n${links.join('\n')}`);
   }
+  const offered = await services();
+  if (offered.length)
+    out.push(`## Services\n\n${offered.map((e) => `- [${e.data.title}](${origin}${serviceUrl(e)}): ${e.data.categorie}, ${euro(e.data.prijs, e.data.prijs_eenheid)}`).join('\n')}`);
   return out.join('\n\n') + '\n';
 }
 
@@ -41,6 +45,10 @@ export async function markdownFor(path: string, origin: string) {
   const data = found.entry.data;
   // Drafts and hidden pages are never handed out.
   if (data.status !== 'published' || data.seo?.noIndex) return null;
+  if (found.collection === 'diensten') {
+    const facts = [data.categorie, data.locatie, data.duur, euro(data.prijs, data.prijs_eenheid)].filter(Boolean).map((f) => `- ${f}`).join('\n');
+    return document(data.title, `${origin}${path}`, [data.samenvatting, facts, data.voor_wie, portableText(data.inhoud)].filter(Boolean).join('\n\n'));
+  }
   const body = found.collection === 'posts' ? [data.excerpt, portableText(data.content)].filter(Boolean).join('\n\n') : sections(data.content);
   return document(data.title, `${origin}${path}`, body);
 }

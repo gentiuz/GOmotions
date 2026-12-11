@@ -1,0 +1,10 @@
+---
+import Section from '../Section.astro';
+import Title from '../Title.astro';
+import ReviewList from '../ReviewList.astro';
+import { reviews } from '../../site/content';
+
+const { value } = Astro.props as { value: Record<string, any> };
+const list = await reviews({ onlyHome: value.only_home });
+---
+{list.length > 0 && <Section value={value}>{value.headline && <Title text={value.headline} />}<ReviewList list={list} /></Section>}

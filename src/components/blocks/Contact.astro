@@ -1,20 +1,25 @@
 ---
 import Title from '../Title.astro';
+import { business } from '../../site/content';
 import Section from '../Section.astro';
 
 const { value } = Astro.props as { value: Record<string, any> };
-const number = String(value.phone ?? '').replace(/\D/g, '');
+const company = await business();
+const phone = value.phone || company.phone;
+const email = value.email || company.email;
+const address = value.address || `${company.street}\n${company.postalCode} ${company.city}`;
+const number = phone.replace(/\D/g, '');
 ---
 <Section value={value} class="prose" reveal={false}>
   {value.headline && <Title as="h1" text={value.headline} />}
   {value.intro && <p class="lead">{value.intro}</p>}
   <p class="actions">
     {number && <a class="button" href={`https://wa.me/${number}`}>WhatsApp</a>}
-    {value.email && <a class="button ghost" href={`mailto:${value.email}`}>E-mail</a>}
+    {email && <a class="button ghost" href={`mailto:${email}`}>E-mail</a>}
   </p>
   <p>
-    {number && <><a href={`tel:+${number}`}>{value.phone}</a><br /></>}
-    {value.email && <a href={`mailto:${value.email}`}>{value.email}</a>}
+    {number && <><a href={`tel:+${number}`}>{phone}</a><br /></>}
+    {email && <a href={`mailto:${email}`}>{email}</a>}
   </p>
-  {value.address && <address>{value.address}</address>}
+  {address && <address>{address}</address>}
 </Section>

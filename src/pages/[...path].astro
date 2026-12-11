@@ -3,6 +3,7 @@
 import { getEmDashCollection, getSeoMeta } from 'emdash';
 import { Image, PortableText } from 'emdash/ui';
 import PageView from '../components/PageView.astro';
+import ServiceView from '../components/ServiceView.astro';
 import PostList from '../components/PostList.astro';
 import Base from '../layouts/Base.astro';
 import { pathFor } from '../site/config';
@@ -18,7 +19,7 @@ if (found.type === 'entry' && Astro.cache?.enabled) Astro.cache.set(found.cacheH
 const isPost = found.type === 'entry' && found.collection === 'posts';
 
 // The share image is the SEO image, otherwise the first picture on the page.
-const picture = entry && (entry.data.image ?? entry.data.content?.find((b: any) => b.image)?.image);
+const picture = entry && (entry.data.image ?? entry.data.foto ?? entry.data.content?.find((b: any) => b.image)?.image);
 const source = picture && (picture.src ?? (picture.provider === 'external' ? null : `/_emdash/api/media/file/${picture.meta?.storageKey ?? picture.id}`));
 const seo = entry && getSeoMeta(entry, {
   siteUrl: Astro.url.origin,
@@ -49,6 +50,7 @@ const list = found.type === 'term'
       <div {...entry.edit.content}><PortableText value={entry.data.content} /></div>
     </div></article>
   )}
-  {entry && !isPost && <PageView page={entry} />}
+  {entry && found.type === 'entry' && found.collection === 'diensten' && <ServiceView service={entry} />}
+  {entry && found.type === 'entry' && found.collection === 'pages' && <PageView page={entry} />}
   {list && <PostList posts={list.entries} href={(slug: string) => pathFor('posts', slug)} />}
 </Base>

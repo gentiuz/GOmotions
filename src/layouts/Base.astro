@@ -3,6 +3,7 @@ import { getMenu, getSiteSettings } from 'emdash';
 import { createPublicPageContext } from 'emdash/page';
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from 'emdash/ui';
 import { FILES, faces } from '../kit/fonts';
+import { business, CATEGORIES, services, serviceUrl } from '../site/content';
 import { getTheme, getVisibility } from '../kit/settings';
 import { themeCss } from '../kit/theme';
 import { SITE } from '../site/config';
@@ -24,6 +25,15 @@ const { title, description, image, canonical, robots, content, article } = Astro
 const [settings, header, footer, theme, visibility] = await Promise.all([
   getSiteSettings(), getMenu(SITE.menus.header), getMenu(SITE.menus.footer), getTheme(), getVisibility(),
 ]);
+
+// A category's submenu is always its published services.
+const [company, offered] = await Promise.all([business(), services()]);
+const menu = (header?.items ?? []).map((item) => {
+  const group = CATEGORIES.find((c) => c.path === item.url);
+  const own = group ? offered.filter((s) => s.data.categorie === group.name).map((s) => ({ url: serviceUrl(s), label: s.data.title })) : [];
+  return own.length ? { ...item, children: own } : item;
+});
+const phoneHref = company.phone.replace(/[^+\d]/g, '');
 
 const siteName = settings.title || 'Website';
 const separator = settings.seo?.titleSeparator || '|';
@@ -68,7 +78,7 @@ const markdownUrl = visibility.markdown && content ? markdownPath(Astro.url.path
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       <nav id="menu" aria-label="Hoofdmenu">
         <ul>
-          {header?.items.map((item) => (
+          {menu.map((item) => (
             <li class={item.children.length ? 'has-sub' : undefined}>
               <a href={item.url} aria-current={here(item.url)}>{item.label}</a>
               {item.children.length > 0 && (
@@ -88,8 +98,8 @@ const markdownUrl = visibility.markdown && content ? markdownPath(Astro.url.path
       <span>© {new Date().getFullYear()} {siteName}</span>
       <nav aria-label="Voettekst">{footer?.items.map((item) => <a href={item.url}>{item.label}</a>)}</nav>
       <address>
-        <a href="mailto:info@gomotions.nl">info@gomotions.nl</a>
-        <a href="tel:+31610890370">06-10890370</a>
+        <a href={`mailto:${company.email}`}>{company.email}</a>
+        <a href={`tel:${phoneHref}`}>{company.phone}</a>
       </address>
     </footer>
     <script>

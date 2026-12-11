@@ -5,7 +5,7 @@ export const SITE = {
   lang: 'nl',
   home: 'home',
   /** The collections that have public pages. */
-  routes: { pages: '/{slug}/', posts: '/{slug}/' } as Record<string, string>,
+  routes: { pages: '/{slug}/', posts: '/{slug}/', diensten: '/diensten/{slug}/' } as Record<string, string>,
   menus: { header: 'hoofdmenu', footer: 'voettekst' },
   /** The client's design until someone publishes another one in the Theme Studio. */
   theme: PRESETS.find((preset) => preset.name === 'Skelet')!.theme,
@@ -14,7 +14,7 @@ export const SITE = {
 /** Public address of an entry. Addresses end in a slash, as on the previous site. */
 export function pathFor(collection: string, slug: string, path?: unknown): string {
   const own = typeof path === 'string' ? path.trim().replace(/^\/+|\/+$/g, '') : '';
-  if (collection === 'pages' && own) return `/${own}/`;
+  if ((collection === 'pages' || collection === 'diensten') && own) return `/${own}/`;
   if (collection === 'pages' && slug === SITE.home) return '/';
   return (SITE.routes[collection] ?? `/${collection}/{slug}/`).replace('{slug}', slug);
 }

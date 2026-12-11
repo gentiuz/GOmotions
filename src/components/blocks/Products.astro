@@ -1,0 +1,26 @@
+---
+import Section from '../Section.astro';
+import Title from '../Title.astro';
+import { Image } from 'emdash/ui';
+import { sanitizeHref } from 'emdash';
+import { all, euro } from '../../site/content';
+
+const { value } = Astro.props as { value: Record<string, any> };
+const list = (await all('producten')).sort((a, b) => (a.data.volgorde ?? 99) - (b.data.volgorde ?? 99));
+---
+{list.length > 0 && (
+  <Section value={value}>
+    {value.headline && <Title text={value.headline} />}
+    <ul class="grid">
+      {list.map((p) => (
+        <li class="card">
+          {p.data.foto && <Image image={p.data.foto} />}
+          <h3>{p.data.title}</h3>
+          {p.data.tekst && <p>{p.data.tekst}</p>}
+          <p class="eyebrow">{euro(p.data.prijs)}</p>
+          {p.data.link && <a class="button" href={sanitizeHref(p.data.link)}>Bestellen</a>}
+        </li>
+      ))}
+    </ul>
+  </Section>
+)}
