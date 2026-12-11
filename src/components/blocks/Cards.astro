@@ -1,0 +1,17 @@
+---
+import { sanitizeHref } from 'emdash';
+
+const { value } = Astro.props as { value: Record<string, any> };
+---
+<section id={value.anchor_id || undefined} class="section container reveal">
+  {value.headline && <h2>{value.headline}</h2>}
+  {value.intro && <p class="lead">{value.intro}</p>}
+  <ul class="grid">
+    {(value.cards ?? []).map((card: any) => (
+      <li class="card">
+        <h3>{card.url ? <a class="cover" href={sanitizeHref(card.url)}>{card.title}</a> : card.title}</h3>
+        {card.text && <p>{card.text}</p>}
+      </li>
+    ))}
+  </ul>
+</section>

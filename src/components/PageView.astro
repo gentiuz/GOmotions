@@ -3,7 +3,8 @@ import Sections from './Sections.astro';
 
 const { page } = Astro.props;
 const blocks = page.data.content ?? [];
-const hasHero = blocks.some((block: { _type: string }) => block._type === 'hero');
+// These blocks bring their own page heading.
+const hasHero = blocks.some((block: { _type: string }) => block._type === 'hero' || block._type === 'contact');
 ---
 {!hasHero && <header class="section container"><h1 {...page.edit.title}>{page.data.title}</h1></header>}
 <div {...page.edit.content}>

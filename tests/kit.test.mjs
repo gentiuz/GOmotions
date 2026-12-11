@@ -42,3 +42,10 @@ test('crawlers and markdown', () => {
   assert.equal(matchBot('Mozilla/5.0 (compatible; Claude-SearchBot/1.0)'), 'Claude-SearchBot');
   assert.equal(portableText([{ _type: 'block', style: 'h2', children: [{ text: 'Hi', marks: ['strong'] }] }]), '## **Hi**');
 });
+
+test('every seeded address is unique and every menu link resolves', async () => {
+  const seed = JSON.parse((await import('node:fs')).readFileSync(new URL('../seed/seed.json', import.meta.url)));
+  const paths = seed.content.pages.map((p) => p.data.path ?? (p.slug === 'home' ? '/' : `/${p.slug}/`));
+  assert.equal(new Set(paths).size, paths.length);
+  for (const menu of seed.menus) for (const item of menu.items) assert.ok(paths.includes(item.url), item.url);
+});

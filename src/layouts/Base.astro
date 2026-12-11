@@ -6,6 +6,7 @@ import { FILES, faces } from '../kit/fonts';
 import { getTheme, getVisibility } from '../kit/settings';
 import { themeCss } from '../kit/theme';
 import { SITE } from '../site/config';
+import { markdownPath } from '../site/machine';
 import '../styles/base.css';
 
 interface Props {
@@ -41,9 +42,7 @@ const page = createPublicPageContext({
   articleMeta: article,
   siteName,
 });
-const markdownUrl = visibility.markdown && content
-  ? `${Astro.url.pathname === '/' ? '/index' : Astro.url.pathname.replace(/\/$/, '')}.md`
-  : null;
+const markdownUrl = visibility.markdown && content ? markdownPath(Astro.url.pathname) : null;
 ---
 <!doctype html>
 <html lang={SITE.lang}>

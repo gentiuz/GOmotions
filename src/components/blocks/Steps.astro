@@ -1,0 +1,11 @@
+---
+const { value } = Astro.props as { value: Record<string, any> };
+---
+<section id={value.anchor_id || undefined} class="section container reveal">
+  {value.headline && <h2>{value.headline}</h2>}
+  <ol class="grid">
+    {(value.steps ?? []).map((step: any) => (
+      <li class="step"><h3>{step.title}</h3>{step.text && <p>{step.text}</p>}</li>
+    ))}
+  </ol>
+</section>
