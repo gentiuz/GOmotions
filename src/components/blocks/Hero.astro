@@ -1,14 +1,24 @@
 ---
+import Title from '../Title.astro';
 import { Image } from 'emdash/ui';
 import Button from '../Button.astro';
+import Section from '../Section.astro';
 
 const { value } = Astro.props as { value: Record<string, any> };
+const layout = value.layout || 'Split';
 ---
-<section id={value.anchor_id || undefined} class:list={['section', 'container', value.image && 'two']}>
-  <div>
-    <h1>{value.headline}</h1>
-    {value.intro && <p class="lead">{value.intro}</p>}
-    <Button label={value.button_label} url={value.button_url} />
-  </div>
-  {value.image && <Image image={value.image} priority />}
-</section>
+{layout === 'Cover' && value.image ? (
+  <section id={value.anchor_id || undefined} class="cover-hero">
+    <Image image={value.image} priority />
+    <div class="container"><Title as="h1" text={value.headline} />{value.intro && <p class="lead">{value.intro}</p>}<Button label={value.button_label} url={value.button_url} /></div>
+  </section>
+) : (
+  <Section value={value} class={value.image && layout === 'Split' ? 'two hero' : 'hero center'} reveal={false}>
+    <div>
+      <Title as="h1" text={value.headline} />
+      {value.intro && <p class="lead">{value.intro}</p>}
+      <Button label={value.button_label} url={value.button_url} />
+    </div>
+    {value.image && <Image image={value.image} priority />}
+  </Section>
+)}

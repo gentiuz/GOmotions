@@ -1,5 +1,8 @@
 ---
 import { Blocks, defineBlockComponents } from 'emdash/ui';
+import Banner from './blocks/Banner.astro';
+import Gallery from './blocks/Gallery.astro';
+import Video from './blocks/Video.astro';
 import Cards from './blocks/Cards.astro';
 import Contact from './blocks/Contact.astro';
 import CTA from './blocks/CTA.astro';
@@ -9,8 +12,10 @@ import Quotes from './blocks/Quotes.astro';
 import Split from './blocks/Split.astro';
 import Steps from './blocks/Steps.astro';
 import Text from './blocks/Text.astro';
+import Statement from './blocks/Statement.astro';
+import Story from './blocks/Story.astro';
 
 const { value } = Astro.props;
-const components = defineBlockComponents({ hero: Hero, text: Text, split: Split, cards: Cards, steps: Steps, quotes: Quotes, faq: FAQ, cta: CTA, contact: Contact });
+const components = defineBlockComponents({ hero: Hero, text: Text, split: Split, cards: Cards, steps: Steps, quotes: Quotes, faq: FAQ, cta: CTA, contact: Contact, banner: Banner, gallery: Gallery, video: Video, statement: Statement, story: Story });
 ---
 <Blocks {value} {components} />

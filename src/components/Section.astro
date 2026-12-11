@@ -1,0 +1,9 @@
+---
+import { sectionClass } from '../kit/theme';
+// One wrapper for every section: full-width background in the chosen tone, content in the column.
+interface Props { value: Record<string, any>; class?: string; reveal?: boolean }
+const { value, class: extra, reveal = true } = Astro.props;
+---
+<section id={value.anchor_id || undefined} class:list={['section', sectionClass(value.tone)]}>
+  <div class:list={['container', extra, reveal && 'reveal']}><slot /></div>
+</section>

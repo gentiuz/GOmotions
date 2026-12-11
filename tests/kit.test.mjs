@@ -4,19 +4,25 @@ import { robotsTxt, matchBot } from '../src/kit/bots.ts';
 import { portableText } from '../src/kit/markdown.ts';
 import { businessGraph } from '../src/kit/schema.ts';
 import { cleanVisibility, DEFAULTS } from '../src/kit/signals.ts';
-import { cleanTheme, contrast, PAIRS, PRESETS, readable, themeCss } from '../src/kit/theme.ts';
+import { cleanTheme, contrast, PRESETS, readable, themeCss, TONES, toneSet } from '../src/kit/theme.ts';
 
-test('every preset passes WCAG AA in both modes', () => {
-  for (const { name, theme } of PRESETS)
+test('every tone of every preset and of hostile colors passes WCAG AA', () => {
+  const hostile = ['#FFFFFF', '#000000', '#808080', '#FF5839', '#FFFF00', '#0000FF'];
+  const themes = [...PRESETS.map((p) => p.theme), ...hostile.map((c) => cleanTheme({ main: c, support_1: c, support_2: c, support_3: c })),
+    ...hostile.map((c) => cleanTheme({ paper: c, ink: c }))];
+  for (const theme of themes)
     for (const mode of ['light', 'dark'])
-      for (const [label, fg, bg] of PAIRS)
-        assert.ok(contrast(theme[`${mode}_${fg}`], theme[`${mode}_${bg}`]) >= 4.5, `${name} ${mode}: ${label}`);
+      for (const tone of TONES) {
+        const s = toneSet(theme, tone, mode);
+        for (const [fg, bg] of [[s.text, s.bg], [s.text, s.surface], [s.muted, s.bg], [s.muted, s.surface], [s.link, s.bg], [s.on_button, s.button]])
+          assert.ok(contrast(fg, bg) >= 4.5, `${theme.main} ${mode} ${tone}: ${fg} on ${bg}`);
+      }
 });
 
 test('nothing unchecked reaches the CSS', () => {
-  const css = themeCss({ light_bg: 'red;}body{display:none', body_font: '</style>', corners: 'x' });
+  const css = themeCss({ main: 'red;}body{display:none', body_font: '</style>', corners: 'x' });
   assert.ok(!css.includes('display:none') && !css.includes('</style>'));
-  assert.equal(cleanTheme({ light_bg: '#abcdef' }).light_bg, '#ABCDEF');
+  assert.equal(cleanTheme({ main: '#abcdef' }).main, '#ABCDEF');
 });
 
 test('readable() reaches the ratio', () => {
@@ -47,5 +53,6 @@ test('every seeded address is unique and every menu link resolves', async () => 
   const seed = JSON.parse((await import('node:fs')).readFileSync(new URL('../seed/seed.json', import.meta.url)));
   const paths = seed.content.pages.map((p) => p.data.path ?? (p.slug === 'home' ? '/' : `/${p.slug}/`));
   assert.equal(new Set(paths).size, paths.length);
-  for (const menu of seed.menus) for (const item of menu.items) assert.ok(paths.includes(item.url), item.url);
+  const links = (items) => items.flatMap((i) => [i.url, ...links(i.children ?? [])]);
+  for (const menu of seed.menus) for (const url of links(menu.items)) if (url !== '/blog/') assert.ok(paths.includes(url), url);
 });

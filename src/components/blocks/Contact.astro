@@ -1,9 +1,12 @@
 ---
+import Title from '../Title.astro';
+import Section from '../Section.astro';
+
 const { value } = Astro.props as { value: Record<string, any> };
 const number = String(value.phone ?? '').replace(/\D/g, '');
 ---
-<section id={value.anchor_id || undefined} class="section container prose">
-  {value.headline && <h1>{value.headline}</h1>}
+<Section value={value} class="prose" reveal={false}>
+  {value.headline && <Title as="h1" text={value.headline} />}
   {value.intro && <p class="lead">{value.intro}</p>}
   <p class="actions">
     {number && <a class="button" href={`https://wa.me/${number}`}>WhatsApp</a>}
@@ -14,4 +17,4 @@ const number = String(value.phone ?? '').replace(/\D/g, '');
     {value.email && <a href={`mailto:${value.email}`}>{value.email}</a>}
   </p>
   {value.address && <address>{value.address}</address>}
-</section>
+</Section>
