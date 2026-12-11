@@ -6,10 +6,11 @@ export const FONTS: Record<string, string> = {
   Montserrat: sans, Inter: sans, Manrope: sans, 'Cormorant Garamond': serif, Fraunces: serif,
 };
 
-export const COLOURS = ['main', 'support_1', 'support_2', 'support_3', 'paper', 'ink'] as const;
+// Six brand shades, then the two neutrals. The shades are named by role, so a section keeps its tone when the colors change.
+export const COLOURS = ['main', 'support_1', 'support_2', 'support_3', 'support_4', 'support_5', 'paper', 'ink'] as const;
 export type ColourName = (typeof COLOURS)[number];
 /** The backgrounds a section can pick. Named by role, so they stay true when colors change. */
-export const TONES = ['Paper', 'Soft', 'Main', 'Support 1', 'Support 2', 'Support 3'] as const;
+export const TONES = ['Paper', 'Soft', 'Main', 'Support 1', 'Support 2', 'Support 3', 'Support 4', 'Support 5', 'Tint Main', 'Tint 2', 'Tint 3', 'Tint 5'] as const;
 export type Tone = (typeof TONES)[number];
 export type Mode = 'light' | 'dark';
 
@@ -37,11 +38,13 @@ export const make = (colours: string, choices: Partial<Record<ChoiceName, string
     motion: 'Calm', default_mode: 'Follow device', ...choices,
   }) as Theme;
 
+// Order: main, support 1 to 5, paper, ink. The first preset is the client's own palette sheet:
+// coral, navy, cornflower, cyan, bone, pink. Pages sit on a calm base; the brights are accents.
 export const PRESETS: { name: string; theme: Theme }[] = [
-  { name: 'Skelet', theme: make('5E5149 3B302A 857A71 DAD4CD EFECE8 2F2521') },
-  { name: 'GOmotions', theme: make('FF5839 1F3A5F 2F6F6A E9D8C6 FAF6F1 1D2430') },
-  { name: 'GOmotions warm', theme: make('FF5839 4A2E2A 8A5A2B EBD9C3 FBF5EE 2A1F1C', { heading_font: 'Fraunces' }) },
-  { name: 'GOmotions deep', theme: make('FF5839 14243D 255A66 D8DDE3 F6F6F4 121A26', { corners: 'Round' }) },
+  { name: 'GOmotions', theme: make('EC6446 2D4A6C 6395E1 68E0EC E2D5C8 E77EAA F5F3F0 1B2A3E') },
+  { name: 'GOmotions rustig', theme: make('E07058 2D4A6C 7EA7E4 8FD9DE E2D5C8 E895B7 F7F5F2 1B2A3E', { corners: 'Round' }) },
+  { name: 'GOmotions warm', theme: make('E5603F 4A2E2A 4FBFC4 EBD9C3 8FA3D8 EA8DA8 FBF5EE 2A1F1C', { heading_font: 'Fraunces' }) },
+  { name: 'Skelet', theme: make('5E5149 3B302A 857A71 DAD4CD B9B1A8 9C8F86 EFECE8 2F2521') },
 ];
 export const DEFAULT_THEME = PRESETS[0].theme;
 
@@ -98,11 +101,18 @@ export function toneSet(t: Theme, tone: Tone, mode: Mode): Set {
   const night = mix(t.support_1, '#000000', 0.62);
   const bg = {
     Paper: dark ? night : t.paper,
-    Soft: dark ? mix(night, t.support_1, 0.35) : mix(t.paper, t.support_3, 0.55),
+    Soft: dark ? mix(night, t.support_1, 0.35) : mix(t.paper, t.support_4, 0.5),
     Main: dark ? mix(t.main, '#000000', 0.08) : t.main,
     'Support 1': dark ? mix(t.support_1, '#000000', 0.3) : t.support_1,
     'Support 2': dark ? mix(t.support_2, '#000000', 0.4) : t.support_2,
     'Support 3': dark ? mix(t.support_3, '#000000', 0.76) : t.support_3,
+    'Support 4': dark ? mix(t.support_4, '#000000', 0.62) : t.support_4,
+    'Support 5': dark ? mix(t.support_5, '#000000', 0.7) : t.support_5,
+    // Soft tints of the brights: the base stays calm, the color is still there.
+    'Tint Main': dark ? mix(night, t.main, 0.22) : mix(t.paper, t.main, 0.16),
+    'Tint 2': dark ? mix(night, t.support_2, 0.22) : mix(t.paper, t.support_2, 0.2),
+    'Tint 3': dark ? mix(night, t.support_3, 0.2) : mix(t.paper, t.support_3, 0.22),
+    'Tint 5': dark ? mix(night, t.support_5, 0.22) : mix(t.paper, t.support_5, 0.2),
   }[tone];
   const prefer = contrast(t.paper, bg) >= contrast(t.ink, bg) ? t.paper : t.ink;
   const first = readable(prefer, bg);
@@ -116,7 +126,7 @@ export function toneSet(t: Theme, tone: Tone, mode: Mode): Set {
   return { bg, surface, text, muted: readable(quiet, bg, surface), line: mix(bg, text, 0.18), link, button, on_button: readable(on, button) };
 }
 
-const toneClass = (tone: Tone) => `.tone-${tone.toLowerCase().replace(' ', '-')}`;
+const toneClass = (tone: Tone) => `.tone-${tone.toLowerCase().replace(/ /g, '-')}`;
 export const sectionClass = (tone: unknown) =>
   toneClass((TONES as readonly string[]).includes(String(tone)) ? (tone as Tone) : 'Paper').slice(1);
 
@@ -130,6 +140,7 @@ export function themeCss(input: unknown): string {
     return (Object.keys(light) as (keyof Set)[]).map((k) => `--${k.replace('_', '-')}:light-dark(${light[k]},${dark[k]})`).join(';');
   };
   const tokens = [
+    ...COLOURS.slice(0, 6).map((name, i) => `--shade-${i}:${t[name]}`),
     `--font-head:${family(t.heading_font)}`,
     `--font-body:${family(t.body_font)}`,
     `--head-weight:${t.heading_weight}`,

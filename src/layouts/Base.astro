@@ -3,13 +3,14 @@ import { getMenu, getSiteSettings } from 'emdash';
 import { createPublicPageContext } from 'emdash/page';
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from 'emdash/ui';
 import { FILES, faces } from '../kit/fonts';
-import { business, CATEGORIES, services, serviceUrl } from '../site/content';
+import { action, business, CATEGORIES, services, serviceUrl } from '../site/content';
 import { getTheme, getVisibility } from '../kit/settings';
 import { themeCss } from '../kit/theme';
 import { SITE } from '../site/config';
 import { markdownPath } from '../site/machine';
 import '../styles/base.css';
 import '../styles/motion.css';
+import '../styles/chrome.css';
 
 interface Props {
   title?: string;
@@ -28,6 +29,7 @@ const [settings, header, footer, theme, visibility] = await Promise.all([
 
 // A category's submenu is always its published services.
 const [company, offered] = await Promise.all([business(), services()]);
+const [cta, footCta] = await Promise.all([action(company.header_knop), action('kennismaken')]);
 const menu = (header?.items ?? []).map((item) => {
   const group = CATEGORIES.find((c) => c.path === item.url);
   const own = group ? offered.filter((s) => s.data.categorie === group.name).map((s) => ({ url: serviceUrl(s), label: s.data.title })) : [];
@@ -62,6 +64,7 @@ const markdownUrl = visibility.markdown && content ? markdownPath(Astro.url.path
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <EmDashHead page={page} />
     <script is:inline>try{var m=localStorage.getItem('mode');if(m==='light'||m==='dark')document.documentElement.classList.add(m)}catch(e){}</script>
     {markdownUrl && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
@@ -73,34 +76,66 @@ const markdownUrl = visibility.markdown && content ? markdownPath(Astro.url.path
   <body>
     <EmDashBodyStart page={page} />
     <a class="skip" href="#main">Naar de inhoud</a>
-    <header class="site-header container">
-      <a class="brand" href="/">{siteName}</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-      <nav id="menu" aria-label="Hoofdmenu">
-        <ul>
-          {menu.map((item) => (
-            <li class={item.children.length ? 'has-sub' : undefined}>
-              <a href={item.url} aria-current={here(item.url)}>{item.label}</a>
-              {item.children.length > 0 && (
-                <>
-                  <button class="sub-toggle" type="button" aria-expanded="false" aria-label={`Submenu ${item.label}`}></button>
-                  <ul class="sub">{item.children.map((child) => <li><a href={child.url} aria-current={here(child.url)}>{child.label}</a></li>)}</ul>
-                </>
-              )}
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <button class="mode-toggle" type="button" hidden></button>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="/" aria-label={`${siteName}, naar de homepage`}><i class="mark" aria-hidden="true"></i>{siteName}</a>
+        <nav id="menu" aria-label="Hoofdmenu">
+          <ul>
+            {menu.map((item, n) => (
+              <li class={item.children.length ? 'has-sub' : undefined} style={`--n:${n}`}>
+                <a href={item.url} aria-current={here(item.url)}>{item.label}</a>
+                {item.children.length > 0 && (
+                  <>
+                    <button class="sub-toggle" type="button" aria-expanded="false" aria-label={`Submenu ${item.label}`}></button>
+                    <ul class="sub">{item.children.map((child) => <li><a href={child.url} aria-current={here(child.url)}>{child.label}</a></li>)}</ul>
+                  </>
+                )}
+              </li>
+            ))}
+          </ul>
+          <div class="menu-foot">
+            {cta && <a class="button" href={cta.href}>{cta.label}</a>}
+            <p><a href={`tel:${phoneHref}`}>{company.phone}</a><br /><a href={`mailto:${company.email}`}>{company.email}</a></p>
+          </div>
+        </nav>
+        <div class="tools">
+          {cta && <a class="button" href={cta.href}>{cta.label}</a>}
+          <button class="icon-button mode-toggle" type="button" hidden></button>
+          <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i></button>
+        </div>
+      </div>
     </header>
     <main id="main"><slot /></main>
-    <footer class="site-footer container">
-      <span>© {new Date().getFullYear()} {siteName}</span>
-      <nav aria-label="Voettekst">{footer?.items.map((item) => <a href={item.url}>{item.label}</a>)}</nav>
-      <address>
-        <a href={`mailto:${company.email}`}>{company.email}</a>
-        <a href={`tel:${phoneHref}`}>{company.phone}</a>
-      </address>
+    <footer class="site-footer tone-support-1">
+      <div class="container">
+        <div class="foot-top">
+          <h2>{company.slogan || 'Zullen we kennismaken?'}</h2>
+          {footCta && <p class="actions"><a class="button" href={footCta.href}>{footCta.label}</a></p>}
+        </div>
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <a class="brand" href="/"><i class="mark" aria-hidden="true"></i>{siteName}</a>
+            <p>{company.person}<br />{company.role}</p>
+            {company.social.length > 0 && <div class="foot-social">{company.social.map(([name, href]) => <a href={href} rel="noopener">{name}</a>)}</div>}
+          </div>
+          <nav aria-label="Pagina's"><h3>Pagina's</h3><ul>{menu.map((item) => <li><a href={item.url}>{item.label}</a></li>)}</ul></nav>
+          <nav aria-label="Diensten"><h3>Diensten</h3><ul>{offered.map((s) => <li><a href={serviceUrl(s)}>{s.data.title}</a></li>)}</ul></nav>
+          <address>
+            <h3>Contact</h3>
+            <ul>
+              <li><a href={`tel:${phoneHref}`}>{company.phone}</a></li>
+              <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+              <li>{company.street}<br />{company.postalCode} {company.city}</li>
+              {company.hours && <li class="lines">{company.hours}</li>}
+            </ul>
+          </address>
+        </div>
+        <div class="foot-bottom">
+          <span>© {new Date().getFullYear()} {siteName}{company.kvk && ` · KvK ${company.kvk}`}</span>
+          <nav aria-label="Voettekst">{footer?.items.map((item) => <a href={item.url}>{item.label}</a>)}</nav>
+          <a class="to-top" href="#main">Naar boven</a>
+        </div>
+      </div>
     </footer>
     <script>
       import '../scripts/motion';
@@ -108,7 +143,7 @@ const markdownUrl = visibility.markdown && content ? markdownPath(Astro.url.path
       const mode = document.querySelector<HTMLButtonElement>('.mode-toggle')!;
       const names: Record<string, string> = { auto: 'Auto', light: 'Licht', dark: 'Donker' };
       const current = () => (root.classList.contains('light') ? 'light' : root.classList.contains('dark') ? 'dark' : 'auto');
-      const label = () => { mode.textContent = names[current()]; mode.setAttribute('aria-label', `Weergave: ${names[current()]}`); };
+      const label = () => { mode.dataset.mode = current(); mode.setAttribute('aria-label', `Weergave: ${names[current()]}`); };
       mode.hidden = false;
       label();
       mode.addEventListener('click', () => {
@@ -128,11 +163,15 @@ const markdownUrl = visibility.markdown && content ? markdownPath(Astro.url.path
         root.classList.add('ripple');
         document.startViewTransition(apply).finished.finally(() => root.classList.remove('ripple'));
       });
-      const toggles = document.querySelectorAll<HTMLButtonElement>('.menu-toggle, .sub-toggle');
-      const close = (b: HTMLButtonElement) => b.setAttribute('aria-expanded', 'false');
-      toggles.forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'))));
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggles.forEach(close); });
-      document.addEventListener('click', (e) => document.querySelectorAll<HTMLButtonElement>('.sub-toggle').forEach((b) => { if (!b.parentElement?.contains(e.target as Node)) close(b); }));
+      const menu = document.getElementById('menu')!;
+      const burger = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
+      const subs = document.querySelectorAll<HTMLButtonElement>('.sub-toggle');
+      const shut = () => { burger.setAttribute('aria-expanded', 'false'); menu.removeAttribute('data-open'); subs.forEach((b) => b.setAttribute('aria-expanded', 'false')); };
+      burger.addEventListener('click', () => { const open = burger.getAttribute('aria-expanded') !== 'true'; burger.setAttribute('aria-expanded', String(open)); menu.toggleAttribute('data-open', open); });
+      subs.forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'))));
+      menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) shut(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
+      document.addEventListener('click', (e) => subs.forEach((b) => { if (!b.parentElement?.contains(e.target as Node)) b.setAttribute('aria-expanded', 'false'); }));
     </script>
     <EmDashBodyEnd page={page} />
   </body>

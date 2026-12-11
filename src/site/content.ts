@@ -11,13 +11,21 @@ export const CATEGORIES = [
   { name: 'Opleidingen & Workshops', path: '/workshops/' },
 ];
 
-export async function all(collection: string): Promise<any[]> {
-  try {
-    const { entries, error } = await getEmDashCollection(collection as 'pages', { status: 'published', limit: 200 });
-    return error ? [] : entries;
-  } catch {
-    return [];
-  }
+// Read once and kept for a few seconds, so a page with many sections asks the database once per collection.
+const memo = new Map<string, { at: number; list: Promise<any[]> }>();
+export function all(collection: string): Promise<any[]> {
+  const hit = memo.get(collection);
+  if (hit && Date.now() - hit.at < 15_000) return hit.list;
+  const list = (async () => {
+    try {
+      const { entries, error } = await getEmDashCollection(collection as 'pages', { status: 'published', limit: 200 });
+      return error ? [] : entries;
+    } catch {
+      return [];
+    }
+  })();
+  memo.set(collection, { at: Date.now(), list });
+  return list;
 }
 
 const order = (a: any, b: any) => (a.data.volgorde ?? 99) - (b.data.volgorde ?? 99) || String(a.data.title).localeCompare(b.data.title, 'nl');
@@ -68,5 +76,27 @@ export async function business() {
     street: d.straat || BUSINESS.street,
     postalCode: d.postcode || BUSINESS.postalCode,
     city: d.plaats || BUSINESS.city,
+    kvk: d.kvk || '', slogan: d.slogan || '', hours: d.openingstijden || '', header_knop: d.header_knop || 'kennismaken',
+    social: [['Instagram', d.instagram], ['LinkedIn', d.linkedin], ['Facebook', d.facebook], ['YouTube', d.youtube]].filter(([, url]) => url) as [string, string][],
   };
 }
+
+const digits = (value: string) => value.replace(/\D/g, '');
+
+/** One button, defined once under Acties. Blocks, header and footer all point at its slug. */
+export interface Action { label: string; href: string; style: 'solid' | 'outline' | 'link'; external: boolean }
+export async function actions(): Promise<Record<string, Action>> {
+  const [list, company] = await Promise.all([all('acties'), business()]);
+  const out: Record<string, Action> = {};
+  for (const { id, data: d } of list) {
+    const kind = String(d.soort || 'Pagina of link');
+    const href =
+      kind === 'WhatsApp' ? `https://wa.me/${digits(company.phone)}${d.bericht ? `?text=${encodeURIComponent(d.bericht)}` : ''}`
+      : kind === 'E-mail' ? `mailto:${company.email}`
+      : kind === 'Telefoon' ? `tel:+${digits(company.phone)}`
+      : String(d.bestemming || '/contact/');
+    out[id] = { label: d.knoptekst || d.title, href, style: d.stijl === 'Omlijnd' ? 'outline' : d.stijl === 'Geschreven' ? 'link' : 'solid', external: /^https?:/.test(href) };
+  }
+  return out;
+}
+export const action = async (slug?: string) => (slug ? (await actions())[slug] : undefined);

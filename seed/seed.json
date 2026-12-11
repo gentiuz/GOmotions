@@ -74,6 +74,16 @@
        }
       },
       {
+       "slug": "action",
+       "label": "Action button (slug from Acties, replaces the button text and link)",
+       "type": "string"
+      },
+      {
+       "slug": "action_2",
+       "label": "Second action button (slug from Acties)",
+       "type": "string"
+      },
+      {
        "slug": "tone",
        "label": "Background color",
        "type": "select",
@@ -84,7 +94,9 @@
          "Main",
          "Support 1",
          "Support 2",
-         "Support 3"
+         "Support 3",
+         "Support 4",
+         "Support 5"
         ]
        }
       }
@@ -132,7 +144,9 @@
          "Main",
          "Support 1",
          "Support 2",
-         "Support 3"
+         "Support 3",
+         "Support 4",
+         "Support 5"
         ]
        }
       }
@@ -200,6 +214,11 @@
        }
       },
       {
+       "slug": "action",
+       "label": "Action button (slug from Acties, replaces the button text and link)",
+       "type": "string"
+      },
+      {
        "slug": "tone",
        "label": "Background color",
        "type": "select",
@@ -210,7 +229,9 @@
          "Main",
          "Support 1",
          "Support 2",
-         "Support 3"
+         "Support 3",
+         "Support 4",
+         "Support 5"
         ]
        }
       }
@@ -290,7 +311,9 @@
          "Main",
          "Support 1",
          "Support 2",
-         "Support 3"
+         "Support 3",
+         "Support 4",
+         "Support 5"
         ]
        }
       }
@@ -354,7 +377,9 @@
          "Main",
          "Support 1",
          "Support 2",
-         "Support 3"
+         "Support 3",
+         "Support 4",
+         "Support 5"
         ]
        }
       }
@@ -424,7 +449,9 @@
          "Main",
          "Support 1",
          "Support 2",
-         "Support 3"
+         "Support 3",
+         "Support 4",
+         "Support 5"
         ]
        }
       }
@@ -488,7 +515,9 @@
          "Main",
          "Support 1",
          "Support 2",
-         "Support 3"
+         "Support 3",
+         "Support 4",
+         "Support 5"
         ]
        }
       }
@@ -540,6 +569,16 @@
        }
       },
       {
+       "slug": "action",
+       "label": "Action button (slug from Acties, replaces the button text and link)",
+       "type": "string"
+      },
+      {
+       "slug": "action_2",
+       "label": "Second action button (slug from Acties)",
+       "type": "string"
+      },
+      {
        "slug": "tone",
        "label": "Background color",
        "type": "select",
@@ -550,7 +589,9 @@
          "Main",
          "Support 1",
          "Support 2",
-         "Support 3"
+         "Support 3",
+         "Support 4",
+         "Support 5"
         ]
        }
       }
@@ -603,6 +644,16 @@
        }
       },
       {
+       "slug": "action",
+       "label": "Action button (slug from Acties, replaces the button text and link)",
+       "type": "string"
+      },
+      {
+       "slug": "action_2",
+       "label": "Second action button (slug from Acties)",
+       "type": "string"
+      },
+      {
        "slug": "tone",
        "label": "Background color",
        "type": "select",
@@ -613,7 +664,9 @@
          "Main",
          "Support 1",
          "Support 2",
-         "Support 3"
+         "Support 3",
+         "Support 4",
+         "Support 5"
         ]
        }
       }
@@ -652,7 +705,9 @@
          "Main",
          "Support 1",
          "Support 2",
-         "Support 3"
+         "Support 3",
+         "Support 4",
+         "Support 5"
         ]
        }
       }
@@ -715,7 +770,9 @@
          "Main",
          "Support 1",
          "Support 2",
-         "Support 3"
+         "Support 3",
+         "Support 4",
+         "Support 5"
         ]
        }
       }
@@ -759,7 +816,9 @@
          "Main",
          "Support 1",
          "Support 2",
-         "Support 3"
+         "Support 3",
+         "Support 4",
+         "Support 5"
         ]
        }
       }
@@ -812,7 +871,9 @@
          "Main",
          "Support 1",
          "Support 2",
-         "Support 3"
+         "Support 3",
+         "Support 4",
+         "Support 5"
         ]
        }
       }
@@ -856,7 +917,9 @@
          "Main",
          "Support 1",
          "Support 2",
-         "Support 3"
+         "Support 3",
+         "Support 4",
+         "Support 5"
         ]
        }
       }
@@ -908,7 +971,9 @@
          "Main",
          "Support 1",
          "Support 2",
-         "Support 3"
+         "Support 3",
+         "Support 4",
+         "Support 5"
         ]
        }
       }
@@ -952,7 +1017,9 @@
          "Main",
          "Support 1",
          "Support 2",
-         "Support 3"
+         "Support 3",
+         "Support 4",
+         "Support 5"
         ]
        }
       }
@@ -991,7 +1058,9 @@
          "Main",
          "Support 1",
          "Support 2",
-         "Support 3"
+         "Support 3",
+         "Support 4",
+         "Support 5"
         ]
        }
       }
@@ -1030,7 +1099,9 @@
          "Main",
          "Support 1",
          "Support 2",
-         "Support 3"
+         "Support 3",
+         "Support 4",
+         "Support 5"
         ]
        }
       }
@@ -1468,6 +1539,106 @@
      "slug": "plaats",
      "label": "Plaats",
      "type": "string"
+    },
+    {
+     "slug": "slogan",
+     "label": "Slogan onder het logo",
+     "type": "string"
+    },
+    {
+     "slug": "kvk",
+     "label": "KvK-nummer",
+     "type": "string"
+    },
+    {
+     "slug": "openingstijden",
+     "label": "Bereikbaarheid",
+     "type": "text"
+    },
+    {
+     "slug": "instagram",
+     "label": "Instagram-adres",
+     "type": "string"
+    },
+    {
+     "slug": "linkedin",
+     "label": "LinkedIn-adres",
+     "type": "string"
+    },
+    {
+     "slug": "facebook",
+     "label": "Facebook-adres",
+     "type": "string"
+    },
+    {
+     "slug": "youtube",
+     "label": "YouTube-adres",
+     "type": "string"
+    },
+    {
+     "slug": "header_knop",
+     "label": "Knop in de header (slug uit Acties)",
+     "type": "string"
+    }
+   ]
+  },
+  {
+   "slug": "acties",
+   "label": "Acties",
+   "labelSingular": "Actie",
+   "supports": [
+    "drafts",
+    "revisions",
+    "seo",
+    "search"
+   ],
+   "fields": [
+    {
+     "slug": "title",
+     "label": "Naam (voor jezelf)",
+     "type": "string",
+     "required": true
+    },
+    {
+     "slug": "soort",
+     "label": "Soort",
+     "type": "select",
+     "validation": {
+      "options": [
+       "Pagina of link",
+       "WhatsApp",
+       "E-mail",
+       "Telefoon"
+      ]
+     },
+     "required": true
+    },
+    {
+     "slug": "bestemming",
+     "label": "Pagina of link, alleen bij Pagina of link",
+     "type": "string"
+    },
+    {
+     "slug": "bericht",
+     "label": "Voorgeschreven WhatsApp-bericht",
+     "type": "text"
+    },
+    {
+     "slug": "knoptekst",
+     "label": "Tekst op de knop",
+     "type": "string"
+    },
+    {
+     "slug": "stijl",
+     "label": "Stijl",
+     "type": "select",
+     "validation": {
+      "options": [
+       "Gevuld",
+       "Omlijnd",
+       "Geschreven"
+      ]
+     }
     }
    ]
   },

@@ -8,7 +8,7 @@ export const SITE = {
   routes: { pages: '/{slug}/', posts: '/{slug}/', diensten: '/diensten/{slug}/' } as Record<string, string>,
   menus: { header: 'hoofdmenu', footer: 'voettekst' },
   /** The client's design until someone publishes another one in the Theme Studio. */
-  theme: PRESETS.find((preset) => preset.name === 'Skelet')!.theme,
+  theme: PRESETS.find((preset) => preset.name === 'GOmotions')!.theme,
 };
 
 /** Public address of an entry. Addresses end in a slash, as on the previous site. */
