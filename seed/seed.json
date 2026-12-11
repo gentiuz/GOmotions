@@ -750,12 +750,64 @@
     {
      "type": "custom",
      "label": "Werken met mij",
-     "url": "/werken-met-mij/"
+     "url": "/werken-met-mij/",
+     "children": [
+      {
+       "type": "custom",
+       "label": "Familieopstellingen",
+       "url": "/diensten/familieopstellingen/"
+      },
+      {
+       "type": "custom",
+       "label": "Workshop opstellingen en ademwerk",
+       "url": "/workshop-familieopstellingen-ademwerk-met-monique-en-rianne/"
+      },
+      {
+       "type": "custom",
+       "label": "Burn-outcoach",
+       "url": "/burnout-coach/"
+      },
+      {
+       "type": "custom",
+       "label": "Overgangscoach",
+       "url": "/diensten/overgangscoach/"
+      },
+      {
+       "type": "custom",
+       "label": "Levenscoach",
+       "url": "/diensten/levens-coach/"
+      },
+      {
+       "type": "custom",
+       "label": "Organisatiecoach",
+       "url": "/diensten/organisatie-coach/"
+      },
+      {
+       "type": "custom",
+       "label": "Bezielend leiderschap",
+       "url": "/diensten/bezielend-leiderschap/"
+      },
+      {
+       "type": "custom",
+       "label": "Opleiding voor coaches",
+       "url": "/systemische-begeleiding-in-beeld-en-praktijk/"
+      },
+      {
+       "type": "custom",
+       "label": "Opleiding voor organisaties",
+       "url": "/opleiding-systemische-begeleiding-voor-organisaties/"
+      }
+     ]
     },
     {
      "type": "custom",
-     "label": "Workshops",
-     "url": "/workshops/"
+     "label": "Gratis",
+     "url": "/gratis/"
+    },
+    {
+     "type": "custom",
+     "label": "Shop",
+     "url": "/shop/"
     },
     {
      "type": "custom",
@@ -780,18 +832,18 @@
    "items": [
     {
      "type": "custom",
+     "label": "Workshops",
+     "url": "/workshops/"
+    },
+    {
+     "type": "custom",
      "label": "Veelgestelde vragen",
      "url": "/vragen-faq/"
     },
     {
      "type": "custom",
-     "label": "Gratis",
-     "url": "/gratis/"
-    },
-    {
-     "type": "custom",
-     "label": "Shop",
-     "url": "/shop/"
+     "label": "Contact",
+     "url": "/contact/"
     },
     {
      "type": "custom",

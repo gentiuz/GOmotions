@@ -123,8 +123,8 @@ export interface Page {
   slug: string | null;
   status: string;
   title: string;
-  content?: PageContentBlock[];
   path?: string;
+  content?: PageContentBlock[];
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

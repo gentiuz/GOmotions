@@ -42,6 +42,7 @@ const page = createPublicPageContext({
   articleMeta: article,
   siteName,
 });
+const here = (href: string) => (href.replace(/\/?$/, '/') === Astro.url.pathname.replace(/\/?$/, '/') ? 'page' : undefined);
 const markdownUrl = visibility.markdown && content ? markdownPath(Astro.url.pathname) : null;
 ---
 <!doctype html>
@@ -61,14 +62,40 @@ const markdownUrl = visibility.markdown && content ? markdownPath(Astro.url.path
     <EmDashBodyStart page={page} />
     <a class="skip" href="#main">Naar de inhoud</a>
     <header class="site-header container">
-      <a href="/">{siteName}</a>
-      <nav aria-label="Hoofdmenu">{header?.items.map((item) => <a href={item.url}>{item.label}</a>)}</nav>
+      <a class="brand" href="/">{siteName}</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" aria-label="Hoofdmenu">
+        <ul>
+          {header?.items.map((item) => (
+            <li class={item.children.length ? 'has-sub' : undefined}>
+              <a href={item.url} aria-current={here(item.url)}>{item.label}</a>
+              {item.children.length > 0 && (
+                <>
+                  <button class="sub-toggle" type="button" aria-expanded="false" aria-label={`Submenu ${item.label}`}></button>
+                  <ul class="sub">{item.children.map((child) => <li><a href={child.url} aria-current={here(child.url)}>{child.label}</a></li>)}</ul>
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
     </header>
     <main id="main"><slot /></main>
     <footer class="site-footer container">
       <span>© {new Date().getFullYear()} {siteName}</span>
       <nav aria-label="Voettekst">{footer?.items.map((item) => <a href={item.url}>{item.label}</a>)}</nav>
+      <address>
+        <a href="mailto:info@gomotions.nl">info@gomotions.nl</a>
+        <a href="tel:+31610890370">06-10890370</a>
+      </address>
     </footer>
+    <script>
+      const toggles = document.querySelectorAll<HTMLButtonElement>('.menu-toggle, .sub-toggle');
+      const close = (b: HTMLButtonElement) => b.setAttribute('aria-expanded', 'false');
+      toggles.forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'))));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggles.forEach(close); });
+      document.addEventListener('click', (e) => document.querySelectorAll<HTMLButtonElement>('.sub-toggle').forEach((b) => { if (!b.parentElement?.contains(e.target as Node)) close(b); }));
+    </script>
     <EmDashBodyEnd page={page} />
   </body>
 </html>

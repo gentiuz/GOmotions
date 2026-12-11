@@ -167,8 +167,22 @@ seed = {
         {"name": "tag", "label": "Tags", "labelSingular": "Tag", "hierarchical": False, "collections": ["posts"], "terms": terms(TAGS)},
     ],
     "menus": [
-        {"name": "hoofdmenu", "label": "Header", "items": [item("Over Monique", "/over-monique/"), item("Werken met mij", "/werken-met-mij/"), item("Workshops", "/workshops/"), item("Aanbevelingen", "/aanbevelingen/"), item("Blog", "/blog/"), item("Contact", "/contact/")]},
-        {"name": "voettekst", "label": "Footer", "items": [item("Veelgestelde vragen", "/vragen-faq/"), item("Gratis", "/gratis/"), item("Shop", "/shop/"), item("Privacy", "/legal/privacy-policy/"), item("Voorwaarden", "/legal/algemene-voorwaarden/")]},
+        {"name": "hoofdmenu", "label": "Header", "items": [
+            item("Over Monique", "/over-monique/"),
+            {**item("Werken met mij", "/werken-met-mij/"), "children": [
+                item("Familieopstellingen", "/diensten/familieopstellingen/"),
+                item("Workshop opstellingen en ademwerk", "/workshop-familieopstellingen-ademwerk-met-monique-en-rianne/"),
+                item("Burn-outcoach", "/burnout-coach/"),
+                item("Overgangscoach", "/diensten/overgangscoach/"),
+                item("Levenscoach", "/diensten/levens-coach/"),
+                item("Organisatiecoach", "/diensten/organisatie-coach/"),
+                item("Bezielend leiderschap", "/diensten/bezielend-leiderschap/"),
+                item("Opleiding voor coaches", "/systemische-begeleiding-in-beeld-en-praktijk/"),
+                item("Opleiding voor organisaties", "/opleiding-systemische-begeleiding-voor-organisaties/"),
+            ]},
+            item("Gratis", "/gratis/"), item("Shop", "/shop/"), item("Aanbevelingen", "/aanbevelingen/"), item("Blog", "/blog/"), item("Contact", "/contact/"),
+        ]},
+        {"name": "voettekst", "label": "Footer", "items": [item("Workshops", "/workshops/"), item("Veelgestelde vragen", "/vragen-faq/"), item("Contact", "/contact/"), item("Privacy", "/legal/privacy-policy/"), item("Voorwaarden", "/legal/algemene-voorwaarden/")]},
     ],
     "content": {"pages": pages},
 }
