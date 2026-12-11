@@ -1,2 +1,35 @@
 # GOmotions
-Website test for GOmotions, Astro + CRM + cloudflare
+
+EmDash + Astro on Cloudflare Workers.
+
+## Run it
+```sh
+npm install
+npm run dev
+```
+Admin: http://localhost:4321/_emdash/admin
+
+## Deploy (Cloudflare Workers Builds)
+Worker `gomotions` > Settings > Build > connect this repository.
+Production branch `main`. Build command: leave empty (`postinstall` builds).
+Deploy command: `npx wrangler deploy`.
+
+Bindings are in `wrangler.jsonc`: D1 `gomotions-emdash`, R2 `gomotions-media`, KV `gomotions-session`.
+After the first deploy, open `/_emdash/admin` right away and create the admin account:
+until then anyone who finds the address can claim it.
+
+## Admin screens (under Plugins)
+| Screen | What it does |
+| --- | --- |
+| Theme Studio | Colours, fonts, type, shape, motion. Live preview, draft, publish, history, presets, JSON export |
+| Search engines | Google, Bing, Yandex, Pinterest, Meta codes; sitemap; IndexNow; Cloudflare Web Analytics |
+| AI visibility | Business profile (structured data), crawler rules, llms.txt, Markdown copies, crawler log, monthly question log |
+| Forms | EmDash forms, ready for the contact form |
+
+Per page and post, use the SEO panel in the editor.
+
+## Going live
+The site stays hidden from search until Settings > General > Go live.
+
+## Not set up yet
+Content, design, contact form, outgoing email, WordPress import, custom domain.

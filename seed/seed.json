@@ -1,0 +1,312 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": {
+    "name": "Client skeleton",
+    "description": "Pages, posts and four building blocks"
+  },
+  "settings": {
+    "title": "GOmotions",
+    "tagline": "",
+    "seo": {
+      "titleSeparator": "|"
+    }
+  },
+  "blockTypes": [
+    {
+      "slug": "hero",
+      "label": "Hero",
+      "description": "Opening section",
+      "icon": "sparkle",
+      "category": "Sections",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "headline",
+              "label": "Headline",
+              "type": "string",
+              "required": true
+            },
+            {
+              "slug": "intro",
+              "label": "Introduction",
+              "type": "text"
+            },
+            {
+              "slug": "image",
+              "label": "Image",
+              "type": "image"
+            },
+            {
+              "slug": "button_label",
+              "label": "Button text",
+              "type": "string"
+            },
+            {
+              "slug": "button_url",
+              "label": "Button link",
+              "type": "string",
+              "validation": {
+                "pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+              }
+            },
+            {
+              "slug": "anchor_id",
+              "label": "Section ID (for links like /#contact)",
+              "type": "string",
+              "validation": {
+                "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "text",
+      "label": "Text",
+      "description": "Headline and text",
+      "icon": "text-align-left",
+      "category": "Sections",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "headline",
+              "label": "Headline",
+              "type": "string"
+            },
+            {
+              "slug": "body",
+              "label": "Text",
+              "type": "portableText"
+            },
+            {
+              "slug": "anchor_id",
+              "label": "Section ID (for links like /#contact)",
+              "type": "string",
+              "validation": {
+                "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "faq",
+      "label": "Questions",
+      "description": "Questions and answers",
+      "icon": "question",
+      "category": "Sections",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "headline",
+              "label": "Headline",
+              "type": "string"
+            },
+            {
+              "slug": "items",
+              "label": "Questions",
+              "type": "repeater",
+              "validation": {
+                "subFields": [
+                  {
+                    "slug": "question",
+                    "label": "Question",
+                    "type": "string",
+                    "required": true
+                  },
+                  {
+                    "slug": "answer",
+                    "label": "Answer",
+                    "type": "text",
+                    "required": true
+                  }
+                ]
+              }
+            },
+            {
+              "slug": "anchor_id",
+              "label": "Section ID (for links like /#contact)",
+              "type": "string",
+              "validation": {
+                "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cta",
+      "label": "Call to action",
+      "description": "One clear next step",
+      "icon": "megaphone",
+      "category": "Sections",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "headline",
+              "label": "Headline",
+              "type": "string",
+              "required": true
+            },
+            {
+              "slug": "intro",
+              "label": "Introduction",
+              "type": "text"
+            },
+            {
+              "slug": "button_label",
+              "label": "Button text",
+              "type": "string"
+            },
+            {
+              "slug": "button_url",
+              "label": "Button link",
+              "type": "string",
+              "validation": {
+                "pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+              }
+            },
+            {
+              "slug": "anchor_id",
+              "label": "Section ID (for links like /#contact)",
+              "type": "string",
+              "validation": {
+                "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "slug": "pages",
+      "label": "Pages",
+      "labelSingular": "Page",
+      "urlPattern": "/{slug}",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "seo"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "content",
+          "label": "Sections",
+          "type": "blocks",
+          "validation": {
+            "allowedTypes": [
+              "hero",
+              "text",
+              "faq",
+              "cta"
+            ],
+            "maxItems": 30
+          }
+        }
+      ]
+    },
+    {
+      "slug": "posts",
+      "label": "Posts",
+      "labelSingular": "Post",
+      "urlPattern": "/blog/{slug}",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "scheduling",
+        "search",
+        "seo"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "excerpt",
+          "label": "Summary",
+          "type": "text",
+          "searchable": true
+        },
+        {
+          "slug": "image",
+          "label": "Image",
+          "type": "image"
+        },
+        {
+          "slug": "content",
+          "label": "Text",
+          "type": "portableText",
+          "searchable": true
+        }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "name": "primary",
+      "label": "Header",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Blog",
+          "url": "/blog"
+        }
+      ]
+    },
+    {
+      "name": "footer",
+      "label": "Footer",
+      "items": []
+    }
+  ],
+  "content": {
+    "pages": [
+      {
+        "id": "home",
+        "slug": "home",
+        "status": "published",
+        "data": {
+          "title": "GOmotions",
+          "content": [
+            {
+              "_type": "hero",
+              "_version": 1,
+              "_key": "hero",
+              "headline": "GOmotions"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

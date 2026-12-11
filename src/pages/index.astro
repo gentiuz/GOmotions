@@ -1,0 +1,21 @@
+---
+import { getEmDashEntry, getSeoMeta } from 'emdash';
+import PageView from '../components/PageView.astro';
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site/config';
+
+const { entry: page, error, cacheHint } = await getEmDashEntry('pages', SITE.home);
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const seo = page && getSeoMeta(page, { siteUrl: Astro.url.origin, path: '/' });
+---
+<Base
+  title={seo?.title || undefined}
+  description={seo?.description}
+  image={seo?.ogImage}
+  canonical={seo?.canonical}
+  robots={seo?.robots}
+  content={page ? { collection: 'pages', id: page.data.id, slug: page.id } : undefined}
+>
+  {page ? <PageView page={page} /> : <section class="section container"><h1>Nog geen homepage</h1></section>}
+</Base>
