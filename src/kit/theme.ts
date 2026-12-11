@@ -38,6 +38,7 @@ export const make = (light: string, dark: string, choices: Partial<Record<Choice
 export const DEFAULT_THEME = make('FAFAF8 F0F0EC 18191A 55585A D8D8D2 26292B FAFAF8', '141516 1D1F21 EDEDE8 A6A8AA 34373A EDEDE8 141516');
 
 export const PRESETS: { name: string; theme: Theme }[] = [
+  { name: 'GOmotions', theme: make('F4F1F2 EEE3DB 244B70 45607F D9CCC3 B93A19 FFFFFF', '17324A 1E3E5D F4F1F2 C3CEDC 3A5A7B FF9B88 17324A', { type_scale: '1.333', body_size: '18', spacing: 'Airy' }) },
   { name: 'Neutral', theme: DEFAULT_THEME },
   { name: 'Moss and bone', theme: make('F4F1E8 E9E4D6 191B16 515445 D6D1BF 41502A F4F1E8', '121310 1B1D18 ECE8DA ABAB9B 343729 B4C27F 121310') },
   { name: 'Volcanic', theme: make('EEEBE5 E2DED5 171615 4F4C47 CFC9BD 2B2927 EEEBE5', '121211 1D1C1B E8E4DB A39F96 363431 CFE86A 121211', { heading_font: 'Fraunces' }) },

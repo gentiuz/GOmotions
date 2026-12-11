@@ -1,8 +1,9 @@
 import { definePlugin } from 'emdash';
-import { cleanTheme, DEFAULT_THEME } from '../../kit/theme.ts';
+import { cleanTheme } from '../../kit/theme.ts';
+import { SITE } from '../../site/config.ts';
 
 const read = async (ctx) => {
-  const published = cleanTheme(await ctx.settings.get('published'));
+  const published = cleanTheme(await ctx.settings.get('published'), SITE.theme);
   const draft = await ctx.settings.get('draft');
   return {
     published,
@@ -18,7 +19,7 @@ export function createPlugin({ adminEntry } = {}) {
   return definePlugin({
     id: 'studio',
     version: '1.0.0',
-    admin: { entry: adminEntry, pages: [{ path: '/', label: 'Theme Studio', icon: 'palette' }] },
+    admin: { entry: adminEntry, pages: [{ path: '/', label: 'Theme Studio', icon: 'palette' }, { path: '/structure', label: 'Site structure', icon: 'tree-structure' }] },
     routes: {
       state: route(read),
       draft: route(async (ctx) => {
@@ -27,7 +28,7 @@ export function createPlugin({ adminEntry } = {}) {
       }),
       publish: route(async (ctx) => {
         const next = cleanTheme(ctx.input?.theme);
-        const previous = cleanTheme(await ctx.settings.get('published'), DEFAULT_THEME);
+        const previous = cleanTheme(await ctx.settings.get('published'), SITE.theme);
         const history = (await ctx.settings.get('history')) ?? [];
         await ctx.settings.set('history', [{ at: new Date().toISOString(), theme: previous }, ...history].slice(0, 10));
         await ctx.settings.set('published', next);

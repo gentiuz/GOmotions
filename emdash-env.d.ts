@@ -30,6 +30,54 @@ export interface PageContentTextV1Block {
 
 export type PageContentTextBlock = PageContentTextV1Block;
 
+export interface PageContentSplitV1Block {
+  _type: "split";
+  _version: 1;
+  _key: string;
+  "headline": string;
+  "body"?: string | null;
+  "image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "button_label"?: string | null;
+  "button_url"?: string | null;
+  "anchor_id"?: string | null;
+}
+
+export type PageContentSplitBlock = PageContentSplitV1Block;
+
+export interface PageContentCardsV1Block {
+  _type: "cards";
+  _version: 1;
+  _key: string;
+  "headline"?: string | null;
+  "intro"?: string | null;
+  "cards"?: { "title": string; "text"?: string | null; "url"?: string | null }[] | null;
+  "anchor_id"?: string | null;
+}
+
+export type PageContentCardsBlock = PageContentCardsV1Block;
+
+export interface PageContentStepsV1Block {
+  _type: "steps";
+  _version: 1;
+  _key: string;
+  "headline"?: string | null;
+  "steps"?: { "title": string; "text"?: string | null }[] | null;
+  "anchor_id"?: string | null;
+}
+
+export type PageContentStepsBlock = PageContentStepsV1Block;
+
+export interface PageContentQuotesV1Block {
+  _type: "quotes";
+  _version: 1;
+  _key: string;
+  "headline"?: string | null;
+  "quotes"?: { "quote": string; "name": string; "role"?: string | null }[] | null;
+  "anchor_id"?: string | null;
+}
+
+export type PageContentQuotesBlock = PageContentQuotesV1Block;
+
 export interface PageContentFaqV1Block {
   _type: "faq";
   _version: 1;
@@ -54,7 +102,21 @@ export interface PageContentCtaV1Block {
 
 export type PageContentCtaBlock = PageContentCtaV1Block;
 
-export type PageContentBlock = PageContentHeroBlock | PageContentTextBlock | PageContentFaqBlock | PageContentCtaBlock;
+export interface PageContentContactV1Block {
+  _type: "contact";
+  _version: 1;
+  _key: string;
+  "headline"?: string | null;
+  "intro"?: string | null;
+  "phone"?: string | null;
+  "email"?: string | null;
+  "address"?: string | null;
+  "anchor_id"?: string | null;
+}
+
+export type PageContentContactBlock = PageContentContactV1Block;
+
+export type PageContentBlock = PageContentHeroBlock | PageContentTextBlock | PageContentSplitBlock | PageContentCardsBlock | PageContentStepsBlock | PageContentQuotesBlock | PageContentFaqBlock | PageContentCtaBlock | PageContentContactBlock;
 
 export interface Page {
   id: string;
@@ -62,6 +124,7 @@ export interface Page {
   status: string;
   title: string;
   content?: PageContentBlock[];
+  path?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

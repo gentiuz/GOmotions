@@ -1,312 +1,2770 @@
 {
-  "$schema": "https://emdashcms.com/seed.schema.json",
-  "version": "1",
-  "meta": {
-    "name": "Client skeleton",
-    "description": "Pages, posts and four building blocks"
-  },
-  "settings": {
-    "title": "GOmotions",
-    "tagline": "",
-    "seo": {
-      "titleSeparator": "|"
+ "$schema": "https://emdashcms.com/seed.schema.json",
+ "version": "1",
+ "meta": {
+  "name": "GOmotions",
+  "description": "Pages at the current addresses, posts and nine building blocks"
+ },
+ "settings": {
+  "title": "GOmotions",
+  "tagline": "Leven vanuit wie je werkelijk bent",
+  "seo": {
+   "titleSeparator": "|"
+  }
+ },
+ "blockTypes": [
+  {
+   "slug": "hero",
+   "label": "Hero",
+   "description": "Opening section",
+   "icon": "sparkle",
+   "category": "Sections",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string",
+       "required": true
+      },
+      {
+       "slug": "intro",
+       "label": "Introduction",
+       "type": "text"
+      },
+      {
+       "slug": "image",
+       "label": "Image",
+       "type": "image"
+      },
+      {
+       "slug": "button_label",
+       "label": "Button text",
+       "type": "string"
+      },
+      {
+       "slug": "button_url",
+       "label": "Button link",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+       }
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (for links like /contact/#route)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
     }
+   ]
   },
-  "blockTypes": [
+  {
+   "slug": "text",
+   "label": "Text",
+   "description": "Headline and text",
+   "icon": "text-align-left",
+   "category": "Sections",
+   "currentVersion": 1,
+   "versions": [
     {
-      "slug": "hero",
-      "label": "Hero",
-      "description": "Opening section",
-      "icon": "sparkle",
-      "category": "Sections",
-      "currentVersion": 1,
-      "versions": [
-        {
-          "version": 1,
-          "fields": [
-            {
-              "slug": "headline",
-              "label": "Headline",
-              "type": "string",
-              "required": true
-            },
-            {
-              "slug": "intro",
-              "label": "Introduction",
-              "type": "text"
-            },
-            {
-              "slug": "image",
-              "label": "Image",
-              "type": "image"
-            },
-            {
-              "slug": "button_label",
-              "label": "Button text",
-              "type": "string"
-            },
-            {
-              "slug": "button_url",
-              "label": "Button link",
-              "type": "string",
-              "validation": {
-                "pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
-              }
-            },
-            {
-              "slug": "anchor_id",
-              "label": "Section ID (for links like /#contact)",
-              "type": "string",
-              "validation": {
-                "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "text",
-      "label": "Text",
-      "description": "Headline and text",
-      "icon": "text-align-left",
-      "category": "Sections",
-      "currentVersion": 1,
-      "versions": [
-        {
-          "version": 1,
-          "fields": [
-            {
-              "slug": "headline",
-              "label": "Headline",
-              "type": "string"
-            },
-            {
-              "slug": "body",
-              "label": "Text",
-              "type": "portableText"
-            },
-            {
-              "slug": "anchor_id",
-              "label": "Section ID (for links like /#contact)",
-              "type": "string",
-              "validation": {
-                "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "faq",
-      "label": "Questions",
-      "description": "Questions and answers",
-      "icon": "question",
-      "category": "Sections",
-      "currentVersion": 1,
-      "versions": [
-        {
-          "version": 1,
-          "fields": [
-            {
-              "slug": "headline",
-              "label": "Headline",
-              "type": "string"
-            },
-            {
-              "slug": "items",
-              "label": "Questions",
-              "type": "repeater",
-              "validation": {
-                "subFields": [
-                  {
-                    "slug": "question",
-                    "label": "Question",
-                    "type": "string",
-                    "required": true
-                  },
-                  {
-                    "slug": "answer",
-                    "label": "Answer",
-                    "type": "text",
-                    "required": true
-                  }
-                ]
-              }
-            },
-            {
-              "slug": "anchor_id",
-              "label": "Section ID (for links like /#contact)",
-              "type": "string",
-              "validation": {
-                "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "cta",
-      "label": "Call to action",
-      "description": "One clear next step",
-      "icon": "megaphone",
-      "category": "Sections",
-      "currentVersion": 1,
-      "versions": [
-        {
-          "version": 1,
-          "fields": [
-            {
-              "slug": "headline",
-              "label": "Headline",
-              "type": "string",
-              "required": true
-            },
-            {
-              "slug": "intro",
-              "label": "Introduction",
-              "type": "text"
-            },
-            {
-              "slug": "button_label",
-              "label": "Button text",
-              "type": "string"
-            },
-            {
-              "slug": "button_url",
-              "label": "Button link",
-              "type": "string",
-              "validation": {
-                "pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
-              }
-            },
-            {
-              "slug": "anchor_id",
-              "label": "Section ID (for links like /#contact)",
-              "type": "string",
-              "validation": {
-                "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
-              }
-            }
-          ]
-        }
-      ]
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string"
+      },
+      {
+       "slug": "body",
+       "label": "Text",
+       "type": "portableText"
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (for links like /contact/#route)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
     }
-  ],
-  "collections": [
+   ]
+  },
+  {
+   "slug": "split",
+   "label": "Text and image",
+   "description": "Text beside a photo",
+   "icon": "columns",
+   "category": "Sections",
+   "currentVersion": 1,
+   "versions": [
     {
-      "slug": "pages",
-      "label": "Pages",
-      "labelSingular": "Page",
-      "urlPattern": "/{slug}",
-      "supports": [
-        "drafts",
-        "revisions",
-        "preview",
-        "seo"
-      ],
-      "fields": [
-        {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string",
+       "required": true
+      },
+      {
+       "slug": "body",
+       "label": "Text",
+       "type": "text"
+      },
+      {
+       "slug": "image",
+       "label": "Image",
+       "type": "image"
+      },
+      {
+       "slug": "button_label",
+       "label": "Button text",
+       "type": "string"
+      },
+      {
+       "slug": "button_url",
+       "label": "Button link",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+       }
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (for links like /contact/#route)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "cards",
+   "label": "Cards",
+   "description": "A row of choices",
+   "icon": "squares-four",
+   "category": "Sections",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string"
+      },
+      {
+       "slug": "intro",
+       "label": "Introduction",
+       "type": "text"
+      },
+      {
+       "slug": "cards",
+       "label": "Cards",
+       "type": "repeater",
+       "validation": {
+        "subFields": [
+         {
           "slug": "title",
           "label": "Title",
           "type": "string",
           "required": true
-        },
-        {
-          "slug": "content",
-          "label": "Sections",
-          "type": "blocks",
-          "validation": {
-            "allowedTypes": [
-              "hero",
-              "text",
-              "faq",
-              "cta"
-            ],
-            "maxItems": 30
-          }
-        }
-      ]
-    },
+         },
+         {
+          "slug": "text",
+          "label": "Text",
+          "type": "text",
+          "required": false
+         },
+         {
+          "slug": "url",
+          "label": "Link",
+          "type": "string",
+          "required": false
+         }
+        ]
+       }
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (for links like /contact/#route)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "steps",
+   "label": "Steps",
+   "description": "What happens, in order",
+   "icon": "list-numbers",
+   "category": "Sections",
+   "currentVersion": 1,
+   "versions": [
     {
-      "slug": "posts",
-      "label": "Posts",
-      "labelSingular": "Post",
-      "urlPattern": "/blog/{slug}",
-      "supports": [
-        "drafts",
-        "revisions",
-        "preview",
-        "scheduling",
-        "search",
-        "seo"
-      ],
-      "fields": [
-        {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string"
+      },
+      {
+       "slug": "steps",
+       "label": "Steps",
+       "type": "repeater",
+       "validation": {
+        "subFields": [
+         {
           "slug": "title",
           "label": "Title",
           "type": "string",
-          "required": true,
-          "searchable": true
-        },
-        {
-          "slug": "excerpt",
-          "label": "Summary",
-          "type": "text",
-          "searchable": true
-        },
-        {
-          "slug": "image",
-          "label": "Image",
-          "type": "image"
-        },
-        {
-          "slug": "content",
+          "required": true
+         },
+         {
+          "slug": "text",
           "label": "Text",
-          "type": "portableText",
-          "searchable": true
-        }
-      ]
+          "type": "text",
+          "required": false
+         }
+        ]
+       }
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (for links like /contact/#route)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
     }
-  ],
-  "menus": [
+   ]
+  },
+  {
+   "slug": "quotes",
+   "label": "Recommendations",
+   "description": "Quotes from clients (with their consent)",
+   "icon": "quotes",
+   "category": "Sections",
+   "currentVersion": 1,
+   "versions": [
     {
-      "name": "primary",
-      "label": "Header",
-      "items": [
-        {
-          "type": "custom",
-          "label": "Blog",
-          "url": "/blog"
-        }
-      ]
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string"
+      },
+      {
+       "slug": "quotes",
+       "label": "Quotes",
+       "type": "repeater",
+       "validation": {
+        "subFields": [
+         {
+          "slug": "quote",
+          "label": "Quote",
+          "type": "text",
+          "required": true
+         },
+         {
+          "slug": "name",
+          "label": "Name",
+          "type": "string",
+          "required": true
+         },
+         {
+          "slug": "role",
+          "label": "Role",
+          "type": "string",
+          "required": false
+         }
+        ]
+       }
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (for links like /contact/#route)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "faq",
+   "label": "Questions",
+   "description": "Questions and answers",
+   "icon": "question",
+   "category": "Sections",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string"
+      },
+      {
+       "slug": "items",
+       "label": "Questions",
+       "type": "repeater",
+       "validation": {
+        "subFields": [
+         {
+          "slug": "question",
+          "label": "Question",
+          "type": "string",
+          "required": true
+         },
+         {
+          "slug": "answer",
+          "label": "Answer",
+          "type": "text",
+          "required": true
+         }
+        ]
+       }
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (for links like /contact/#route)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "cta",
+   "label": "Call to action",
+   "description": "One clear next step",
+   "icon": "megaphone",
+   "category": "Sections",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string",
+       "required": true
+      },
+      {
+       "slug": "intro",
+       "label": "Introduction",
+       "type": "text"
+      },
+      {
+       "slug": "button_label",
+       "label": "Button text",
+       "type": "string"
+      },
+      {
+       "slug": "button_url",
+       "label": "Button link",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+       }
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (for links like /contact/#route)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "contact",
+   "label": "Contact details",
+   "description": "WhatsApp, email and address",
+   "icon": "envelope",
+   "category": "Sections",
+   "currentVersion": 1,
+   "versions": [
+    {
+     "version": 1,
+     "fields": [
+      {
+       "slug": "headline",
+       "label": "Headline",
+       "type": "string"
+      },
+      {
+       "slug": "intro",
+       "label": "Introduction",
+       "type": "text"
+      },
+      {
+       "slug": "phone",
+       "label": "Phone, with country code",
+       "type": "string"
+      },
+      {
+       "slug": "email",
+       "label": "Email",
+       "type": "string"
+      },
+      {
+       "slug": "address",
+       "label": "Address",
+       "type": "text"
+      },
+      {
+       "slug": "anchor_id",
+       "label": "Section ID (for links like /contact/#route)",
+       "type": "string",
+       "validation": {
+        "pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "collections": [
+  {
+   "slug": "pages",
+   "label": "Pages",
+   "labelSingular": "Page",
+   "urlPattern": "/{slug}",
+   "supports": [
+    "drafts",
+    "revisions",
+    "preview",
+    "seo"
+   ],
+   "fields": [
+    {
+     "slug": "title",
+     "label": "Title",
+     "type": "string",
+     "required": true
     },
     {
-      "name": "footer",
-      "label": "Footer",
-      "items": []
+     "slug": "path",
+     "label": "Web address, only for a page under another page (like /legal/privacy-policy/)",
+     "type": "string"
+    },
+    {
+     "slug": "content",
+     "label": "Sections",
+     "type": "blocks",
+     "validation": {
+      "allowedTypes": [
+       "hero",
+       "text",
+       "split",
+       "cards",
+       "steps",
+       "quotes",
+       "faq",
+       "cta",
+       "contact"
+      ],
+      "maxItems": 30
+     }
     }
-  ],
-  "content": {
-    "pages": [
-      {
-        "id": "home",
-        "slug": "home",
-        "status": "published",
-        "data": {
-          "title": "GOmotions",
-          "content": [
-            {
-              "_type": "hero",
-              "_version": 1,
-              "_key": "hero",
-              "headline": "GOmotions"
-            }
-          ]
-        }
-      }
-    ]
+   ]
+  },
+  {
+   "slug": "posts",
+   "label": "Posts",
+   "labelSingular": "Post",
+   "urlPattern": "/{slug}",
+   "supports": [
+    "drafts",
+    "revisions",
+    "preview",
+    "scheduling",
+    "search",
+    "seo"
+   ],
+   "fields": [
+    {
+     "slug": "title",
+     "label": "Title",
+     "type": "string",
+     "required": true,
+     "searchable": true
+    },
+    {
+     "slug": "excerpt",
+     "label": "Summary",
+     "type": "text",
+     "searchable": true
+    },
+    {
+     "slug": "image",
+     "label": "Image",
+     "type": "image"
+    },
+    {
+     "slug": "content",
+     "label": "Text",
+     "type": "portableText",
+     "searchable": true
+    }
+   ]
   }
+ ],
+ "taxonomies": [
+  {
+   "name": "category",
+   "label": "Categories",
+   "labelSingular": "Category",
+   "hierarchical": true,
+   "collections": [
+    "posts"
+   ],
+   "terms": [
+    {
+     "slug": "coaching",
+     "label": "Coaching"
+    },
+    {
+     "slug": "constellaties",
+     "label": "Constellaties"
+    },
+    {
+     "slug": "familie",
+     "label": "Familie"
+    },
+    {
+     "slug": "gezondheid",
+     "label": "Gezondheid"
+    },
+    {
+     "slug": "liefde",
+     "label": "Liefde"
+    },
+    {
+     "slug": "lifestyle",
+     "label": "Lifestyle"
+    },
+    {
+     "slug": "mannen",
+     "label": "Mannen"
+    },
+    {
+     "slug": "menopauze",
+     "label": "Menopauze"
+    },
+    {
+     "slug": "mindfulness",
+     "label": "Mindfulness"
+    },
+    {
+     "slug": "omgaan-met-stress",
+     "label": "Omgaan met stress"
+    },
+    {
+     "slug": "overgang",
+     "label": "Overgang"
+    },
+    {
+     "slug": "passie",
+     "label": "Passie"
+    },
+    {
+     "slug": "penopauze",
+     "label": "Penopauze"
+    },
+    {
+     "slug": "podcast",
+     "label": "Podcast"
+    },
+    {
+     "slug": "psychologie",
+     "label": "Psychologie"
+    },
+    {
+     "slug": "relaties",
+     "label": "Relaties"
+    },
+    {
+     "slug": "spiritualiteit",
+     "label": "Spiritualiteit"
+    },
+    {
+     "slug": "uncategorized",
+     "label": "Uncategorized"
+    },
+    {
+     "slug": "vrouwen",
+     "label": "Vrouwen"
+    }
+   ]
+  },
+  {
+   "name": "tag",
+   "label": "Tags",
+   "labelSingular": "Tag",
+   "hierarchical": false,
+   "collections": [
+    "posts"
+   ],
+   "terms": [
+    {
+     "slug": "angst",
+     "label": "Angst"
+    },
+    {
+     "slug": "coaching",
+     "label": "Coaching"
+    },
+    {
+     "slug": "constellatie",
+     "label": "Constellatie"
+    },
+    {
+     "slug": "covid",
+     "label": "Covid"
+    },
+    {
+     "slug": "covid19",
+     "label": "Covid19"
+    },
+    {
+     "slug": "eenzaamheid",
+     "label": "Eenzaamheid"
+    },
+    {
+     "slug": "familie",
+     "label": "Familie"
+    },
+    {
+     "slug": "geluk",
+     "label": "Geluk"
+    },
+    {
+     "slug": "gezondheid",
+     "label": "Gezondheid"
+    },
+    {
+     "slug": "liefde",
+     "label": "Liefde"
+    },
+    {
+     "slug": "lockdown",
+     "label": "Lockdown"
+    },
+    {
+     "slug": "loesje",
+     "label": "Loesje"
+    },
+    {
+     "slug": "overgang",
+     "label": "Overgang"
+    },
+    {
+     "slug": "relaties",
+     "label": "Relaties"
+    },
+    {
+     "slug": "tevredenheid",
+     "label": "Tevredenheid"
+    },
+    {
+     "slug": "transformatie",
+     "label": "Transformatie"
+    },
+    {
+     "slug": "uitleg",
+     "label": "Uitleg"
+    },
+    {
+     "slug": "verlangen",
+     "label": "Verlangen"
+    },
+    {
+     "slug": "week-van-de-overgang",
+     "label": "Week van de overgang"
+    },
+    {
+     "slug": "wellbeing",
+     "label": "Wellbeing"
+    },
+    {
+     "slug": "welzijn",
+     "label": "Welzijn"
+    },
+    {
+     "slug": "woorden",
+     "label": "Woorden"
+    },
+    {
+     "slug": "zelfhulp",
+     "label": "Zelfhulp"
+    }
+   ]
+  }
+ ],
+ "menus": [
+  {
+   "name": "hoofdmenu",
+   "label": "Header",
+   "items": [
+    {
+     "type": "custom",
+     "label": "Over Monique",
+     "url": "/over-monique/"
+    },
+    {
+     "type": "custom",
+     "label": "Werken met mij",
+     "url": "/werken-met-mij/"
+    },
+    {
+     "type": "custom",
+     "label": "Workshops",
+     "url": "/workshops/"
+    },
+    {
+     "type": "custom",
+     "label": "Aanbevelingen",
+     "url": "/aanbevelingen/"
+    },
+    {
+     "type": "custom",
+     "label": "Blog",
+     "url": "/blog/"
+    },
+    {
+     "type": "custom",
+     "label": "Contact",
+     "url": "/contact/"
+    }
+   ]
+  },
+  {
+   "name": "voettekst",
+   "label": "Footer",
+   "items": [
+    {
+     "type": "custom",
+     "label": "Veelgestelde vragen",
+     "url": "/vragen-faq/"
+    },
+    {
+     "type": "custom",
+     "label": "Gratis",
+     "url": "/gratis/"
+    },
+    {
+     "type": "custom",
+     "label": "Shop",
+     "url": "/shop/"
+    },
+    {
+     "type": "custom",
+     "label": "Privacy",
+     "url": "/legal/privacy-policy/"
+    },
+    {
+     "type": "custom",
+     "label": "Voorwaarden",
+     "url": "/legal/algemene-voorwaarden/"
+    }
+   ]
+  }
+ ],
+ "content": {
+  "pages": [
+   {
+    "id": "home",
+    "slug": "home",
+    "status": "published",
+    "data": {
+     "title": "GOmotions",
+     "content": [
+      {
+       "_type": "hero",
+       "_version": 1,
+       "_key": "b2",
+       "headline": "Leven vanuit wie je werkelijk bent",
+       "intro": "Ik ben Monique van der Weijden. Ik begeleid mensen, leiders en teams bij het zichtbaar maken van patronen, zodat er ruimte ontstaat om anders te kiezen.",
+       "image": {
+        "$media": {
+         "url": "https://www.gomotions.nl/wp-content/uploads/2020/10/GOmotions-Monique-van-der-Weijden-portret_home-_64932-af-verbreed.jpg",
+         "alt": "Portret van Monique van der Weijden",
+         "filename": "GOmotions-Monique-van-der-Weijden-portret_home-_64932-af-verbreed.jpg"
+        }
+       },
+       "button_label": "Plan een kennismaking",
+       "button_url": "/contact/"
+      },
+      {
+       "_type": "cards",
+       "_version": 1,
+       "_key": "b3",
+       "headline": "Waar kan ik je mee helpen?",
+       "cards": [
+        {
+         "title": "Familieopstellingen",
+         "text": "Maak zichtbaar welke patronen in je familie blijven doorwerken.",
+         "url": "/diensten/familieopstellingen/"
+        },
+        {
+         "title": "Levenscoaching",
+         "text": "Voor als je iets mist, vastloopt of niet voluit kunt genieten.",
+         "url": "/diensten/levens-coach/"
+        },
+        {
+         "title": "Overgangscoaching",
+         "text": "Voor vrouwen en mannen die in de overgang opnieuw hun koers zoeken.",
+         "url": "/diensten/overgangscoach/"
+        },
+        {
+         "title": "Bezielend leiderschap",
+         "text": "Voor leiders die voelen dat het zo niet langer kan.",
+         "url": "/diensten/bezielend-leiderschap/"
+        },
+        {
+         "title": "Organisatiecoaching",
+         "text": "Verborgen dynamiek in teams en organisaties in beeld.",
+         "url": "/diensten/organisatie-coach/"
+        },
+        {
+         "title": "Dagje varen",
+         "text": "Een dag op het water, met tijd voor wat er in je leeft.",
+         "url": "/diensten/dagje-varen/"
+        }
+       ]
+      },
+      {
+       "_type": "split",
+       "_version": 1,
+       "_key": "b4",
+       "headline": "Over mij",
+       "body": "Ongeveer twintig jaar geleden begon ik GOmotions. Ik werk als executive coach en begeleid familie- en organisatieopstellingen, en ik schilder graag.",
+       "image": {
+        "$media": {
+         "url": "https://www.gomotions.nl/wp-content/uploads/2020/10/GOmotions-Monique-van-der-Weijden-portret_monique-schrijft_62232.jpg",
+         "alt": "Monique aan het schrijven",
+         "filename": "GOmotions-Monique-van-der-Weijden-portret_monique-schrijft_62232.jpg"
+        }
+       },
+       "button_label": "Lees meer over mij",
+       "button_url": "/over-monique/"
+      },
+      {
+       "_type": "cta",
+       "_version": 1,
+       "_key": "b5",
+       "headline": "Zullen we kennismaken?",
+       "intro": "Een eerste gesprek van twintig minuten is gratis en verplicht je tot niets.",
+       "button_label": "Plan een kennismaking",
+       "button_url": "/contact/"
+      }
+     ]
+    }
+   },
+   {
+    "id": "over-monique",
+    "slug": "over-monique",
+    "status": "published",
+    "data": {
+     "title": "Over Monique",
+     "content": [
+      {
+       "_type": "split",
+       "_version": 1,
+       "_key": "b6",
+       "headline": "Van hoofd naar hart",
+       "body": "Een crisis brengt vaak een boodschap mee, en een kans. Ik help je luisteren: met aandacht, met het systeem waar je deel van bent, en met de middelen die mij zelf het meeste inzicht gaven.",
+       "image": {
+        "$media": {
+         "url": "https://www.gomotions.nl/wp-content/uploads/2020/09/Monique-portret-2a.jpg",
+         "alt": "Monique van der Weijden",
+         "filename": "Monique-portret-2a.jpg"
+        }
+       }
+      },
+      {
+       "_type": "steps",
+       "_version": 1,
+       "_key": "b7",
+       "headline": "Mijn weg",
+       "steps": [
+        {
+         "title": "2003 tot 2004",
+         "text": "Opleiding tot begeleider van familieopstellingen aan het Bert Hellinger Instituut."
+        },
+        {
+         "title": "2004 tot 2009",
+         "text": "Bachelor Psychosynthese in Utrecht."
+        },
+        {
+         "title": "Vanaf 2004",
+         "text": "Organisatie- en familieopstellingen voor bedrijven en overheden."
+        },
+        {
+         "title": "Vanaf 2019",
+         "text": "Executive coach van CEO's."
+        },
+        {
+         "title": "2021 tot 2025",
+         "text": "Opleiding in reconstructief werk."
+        }
+       ]
+      },
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b10",
+       "headline": "Naast mijn werk",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p8",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s9",
+           "text": "Ik ben schilder, moeder van vier en oma van vijf, en ik schreef het boek Wild hart.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "cta",
+       "_version": 1,
+       "_key": "b11",
+       "headline": "Zullen we kennismaken?",
+       "intro": "Een eerste gesprek van twintig minuten is gratis en verplicht je tot niets.",
+       "button_label": "Plan een kennismaking",
+       "button_url": "/contact/"
+      }
+     ]
+    }
+   },
+   {
+    "id": "werken-met-mij",
+    "slug": "werken-met-mij",
+    "status": "published",
+    "data": {
+     "title": "Werken met mij",
+     "content": [
+      {
+       "_type": "cards",
+       "_version": 1,
+       "_key": "b12",
+       "headline": "Persoonlijk",
+       "cards": [
+        {
+         "title": "Levenscoaching",
+         "text": "Terug naar wat voor jou klopt.",
+         "url": "/diensten/levens-coach/"
+        },
+        {
+         "title": "Familieopstellingen",
+         "text": "Herhalende patronen zichtbaar maken.",
+         "url": "/diensten/familieopstellingen/"
+        },
+        {
+         "title": "Overgangscoaching",
+         "text": "Groeien door de overgang heen.",
+         "url": "/diensten/overgangscoach/"
+        },
+        {
+         "title": "Dagje varen",
+         "text": "Een volle dag op het water.",
+         "url": "/diensten/dagje-varen/"
+        }
+       ]
+      },
+      {
+       "_type": "cards",
+       "_version": 1,
+       "_key": "b13",
+       "headline": "Zakelijk",
+       "cards": [
+        {
+         "title": "Organisatiecoaching",
+         "text": "Wat speelt er onder de oppervlakte van je team?",
+         "url": "/diensten/organisatie-coach/"
+        },
+        {
+         "title": "Bezielend leiderschap",
+         "text": "Leidinggeven met betekenis.",
+         "url": "/diensten/bezielend-leiderschap/"
+        }
+       ]
+      },
+      {
+       "_type": "cta",
+       "_version": 1,
+       "_key": "b14",
+       "headline": "Zullen we kennismaken?",
+       "intro": "Een eerste gesprek van twintig minuten is gratis en verplicht je tot niets.",
+       "button_label": "Plan een kennismaking",
+       "button_url": "/contact/"
+      }
+     ]
+    }
+   },
+   {
+    "id": "diensten-familieopstellingen",
+    "slug": "diensten-familieopstellingen",
+    "status": "published",
+    "data": {
+     "title": "Familieopstellingen",
+     "content": [
+      {
+       "_type": "hero",
+       "_version": 1,
+       "_key": "b15",
+       "headline": "Familieopstellingen",
+       "intro": "Als patronen zichtbaar worden, ontstaat ruimte om anders te kiezen.",
+       "button_label": "Plan een kennismaking",
+       "button_url": "/contact/"
+      },
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b20",
+       "headline": "Herken je dit?",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p16",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s17",
+           "text": "Je loopt steeds tegen hetzelfde aan, in relaties, werk of in je familie, en inzicht alleen verandert het niet.",
+           "marks": []
+          }
+         ]
+        },
+        {
+         "_type": "block",
+         "_key": "p18",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s19",
+           "text": "In een opstelling kijken we naar het systeem waar je deel van bent.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "steps",
+       "_version": 1,
+       "_key": "b21",
+       "headline": "Zo werken we",
+       "steps": [
+        {
+         "title": "Kennismaking",
+         "text": "Twintig minuten, gratis. Je vertelt wat er speelt en je stelt je vragen."
+        },
+        {
+         "title": "Samen kijken",
+         "text": "We onderzoeken welk patroon meespeelt en wat jij wilt bewegen."
+        },
+        {
+         "title": "In beweging",
+         "text": "Je neemt een concrete stap mee die je in je eigen leven kunt toepassen."
+        }
+       ]
+      },
+      {
+       "_type": "cta",
+       "_version": 1,
+       "_key": "b22",
+       "headline": "Zullen we kennismaken?",
+       "intro": "Een eerste gesprek van twintig minuten is gratis en verplicht je tot niets.",
+       "button_label": "Plan een kennismaking",
+       "button_url": "/contact/"
+      }
+     ],
+     "path": "/diensten/familieopstellingen/"
+    }
+   },
+   {
+    "id": "diensten-levens-coach",
+    "slug": "diensten-levens-coach",
+    "status": "published",
+    "data": {
+     "title": "Levenscoaching",
+     "content": [
+      {
+       "_type": "hero",
+       "_version": 1,
+       "_key": "b23",
+       "headline": "Levenscoaching",
+       "intro": "Voor als er iets ontbreekt en je niet goed weet wat.",
+       "button_label": "Plan een kennismaking",
+       "button_url": "/contact/"
+      },
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b26",
+       "headline": "Herken je dit?",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p24",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s25",
+           "text": "Je bent niet gelukkig of je kunt niet voluit genieten, terwijl het op papier klopt.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "steps",
+       "_version": 1,
+       "_key": "b27",
+       "headline": "Zo werken we",
+       "steps": [
+        {
+         "title": "Kennismaking",
+         "text": "Twintig minuten, gratis. Je vertelt wat er speelt en je stelt je vragen."
+        },
+        {
+         "title": "Samen kijken",
+         "text": "We onderzoeken welk patroon meespeelt en wat jij wilt bewegen."
+        },
+        {
+         "title": "In beweging",
+         "text": "Je neemt een concrete stap mee die je in je eigen leven kunt toepassen."
+        }
+       ]
+      },
+      {
+       "_type": "cta",
+       "_version": 1,
+       "_key": "b28",
+       "headline": "Zullen we kennismaken?",
+       "intro": "Een eerste gesprek van twintig minuten is gratis en verplicht je tot niets.",
+       "button_label": "Plan een kennismaking",
+       "button_url": "/contact/"
+      }
+     ],
+     "path": "/diensten/levens-coach/"
+    }
+   },
+   {
+    "id": "diensten-overgangscoach",
+    "slug": "diensten-overgangscoach",
+    "status": "published",
+    "data": {
+     "title": "Overgangscoaching",
+     "content": [
+      {
+       "_type": "hero",
+       "_version": 1,
+       "_key": "b29",
+       "headline": "Overgangscoaching",
+       "intro": "De overgang als kans om opnieuw bij jezelf uit te komen.",
+       "button_label": "Plan een kennismaking",
+       "button_url": "/contact/"
+      },
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b32",
+       "headline": "Herken je dit?",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p30",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s31",
+           "text": "Je lichaam, je energie en je prioriteiten verschuiven. Dat vraagt om een eerlijk gesprek met jezelf.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "steps",
+       "_version": 1,
+       "_key": "b33",
+       "headline": "Zo werken we",
+       "steps": [
+        {
+         "title": "Kennismaking",
+         "text": "Twintig minuten, gratis. Je vertelt wat er speelt en je stelt je vragen."
+        },
+        {
+         "title": "Samen kijken",
+         "text": "We onderzoeken welk patroon meespeelt en wat jij wilt bewegen."
+        },
+        {
+         "title": "In beweging",
+         "text": "Je neemt een concrete stap mee die je in je eigen leven kunt toepassen."
+        }
+       ]
+      },
+      {
+       "_type": "cta",
+       "_version": 1,
+       "_key": "b34",
+       "headline": "Zullen we kennismaken?",
+       "intro": "Een eerste gesprek van twintig minuten is gratis en verplicht je tot niets.",
+       "button_label": "Plan een kennismaking",
+       "button_url": "/contact/"
+      }
+     ],
+     "path": "/diensten/overgangscoach/"
+    }
+   },
+   {
+    "id": "diensten-dagje-varen",
+    "slug": "diensten-dagje-varen",
+    "status": "published",
+    "data": {
+     "title": "Dagje varen",
+     "content": [
+      {
+       "_type": "hero",
+       "_version": 1,
+       "_key": "b35",
+       "headline": "Dagje varen",
+       "intro": "Een volle dag voor jou alleen, op het water.",
+       "button_label": "Plan een kennismaking",
+       "button_url": "/contact/"
+      },
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b38",
+       "headline": "Herken je dit?",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p36",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s37",
+           "text": "Je hebt afstand nodig om helder te kijken naar je leven, je relaties of je werk.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "steps",
+       "_version": 1,
+       "_key": "b39",
+       "headline": "Zo werken we",
+       "steps": [
+        {
+         "title": "Kennismaking",
+         "text": "Twintig minuten, gratis. Je vertelt wat er speelt en je stelt je vragen."
+        },
+        {
+         "title": "Samen kijken",
+         "text": "We onderzoeken welk patroon meespeelt en wat jij wilt bewegen."
+        },
+        {
+         "title": "In beweging",
+         "text": "Je neemt een concrete stap mee die je in je eigen leven kunt toepassen."
+        }
+       ]
+      },
+      {
+       "_type": "cta",
+       "_version": 1,
+       "_key": "b40",
+       "headline": "Zullen we kennismaken?",
+       "intro": "Een eerste gesprek van twintig minuten is gratis en verplicht je tot niets.",
+       "button_label": "Plan een kennismaking",
+       "button_url": "/contact/"
+      }
+     ],
+     "path": "/diensten/dagje-varen/"
+    }
+   },
+   {
+    "id": "diensten-organisatie-coach",
+    "slug": "diensten-organisatie-coach",
+    "status": "published",
+    "data": {
+     "title": "Organisatiecoaching",
+     "content": [
+      {
+       "_type": "hero",
+       "_version": 1,
+       "_key": "b41",
+       "headline": "Organisatiecoaching",
+       "intro": "Organisatieopstellingen maken verborgen dynamiek zichtbaar.",
+       "button_label": "Plan een kennismaking",
+       "button_url": "/contact/"
+      },
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b44",
+       "headline": "Herken je dit?",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p42",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s43",
+           "text": "Hetzelfde probleem komt terug in een team, ook na nieuwe afspraken of nieuwe mensen.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "steps",
+       "_version": 1,
+       "_key": "b45",
+       "headline": "Zo werken we",
+       "steps": [
+        {
+         "title": "Kennismaking",
+         "text": "Twintig minuten, gratis. Je vertelt wat er speelt en je stelt je vragen."
+        },
+        {
+         "title": "Samen kijken",
+         "text": "We onderzoeken welk patroon meespeelt en wat jij wilt bewegen."
+        },
+        {
+         "title": "In beweging",
+         "text": "Je neemt een concrete stap mee die je in je eigen leven kunt toepassen."
+        }
+       ]
+      },
+      {
+       "_type": "cta",
+       "_version": 1,
+       "_key": "b46",
+       "headline": "Zullen we kennismaken?",
+       "intro": "Een eerste gesprek van twintig minuten is gratis en verplicht je tot niets.",
+       "button_label": "Plan een kennismaking",
+       "button_url": "/contact/"
+      }
+     ],
+     "path": "/diensten/organisatie-coach/"
+    }
+   },
+   {
+    "id": "diensten-bezielend-leiderschap",
+    "slug": "diensten-bezielend-leiderschap",
+    "status": "published",
+    "data": {
+     "title": "Bezielend leiderschap",
+     "content": [
+      {
+       "_type": "hero",
+       "_version": 1,
+       "_key": "b47",
+       "headline": "Bezielend leiderschap",
+       "intro": "Voor leiders die voelen dat het zo niet langer kan.",
+       "button_label": "Plan een kennismaking",
+       "button_url": "/contact/"
+      },
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b50",
+       "headline": "Herken je dit?",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p48",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s49",
+           "text": "Je draagt veel, het werk levert resultaat, en toch is de betekenis eruit.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "steps",
+       "_version": 1,
+       "_key": "b51",
+       "headline": "Zo werken we",
+       "steps": [
+        {
+         "title": "Kennismaking",
+         "text": "Twintig minuten, gratis. Je vertelt wat er speelt en je stelt je vragen."
+        },
+        {
+         "title": "Samen kijken",
+         "text": "We onderzoeken welk patroon meespeelt en wat jij wilt bewegen."
+        },
+        {
+         "title": "In beweging",
+         "text": "Je neemt een concrete stap mee die je in je eigen leven kunt toepassen."
+        }
+       ]
+      },
+      {
+       "_type": "cta",
+       "_version": 1,
+       "_key": "b52",
+       "headline": "Zullen we kennismaken?",
+       "intro": "Een eerste gesprek van twintig minuten is gratis en verplicht je tot niets.",
+       "button_label": "Plan een kennismaking",
+       "button_url": "/contact/"
+      }
+     ],
+     "path": "/diensten/bezielend-leiderschap/"
+    }
+   },
+   {
+    "id": "contact",
+    "slug": "contact",
+    "status": "published",
+    "data": {
+     "title": "Contact",
+     "content": [
+      {
+       "_type": "contact",
+       "_version": 1,
+       "_key": "b1",
+       "headline": "Neem contact op",
+       "intro": "Stuur een bericht via WhatsApp of e-mail. Ik reageer persoonlijk.",
+       "phone": "+31 6 10890370",
+       "email": "info@gomotions.nl",
+       "address": "Lijnbaansgracht 43a\n1015 GR Amsterdam"
+      }
+     ]
+    }
+   },
+   {
+    "id": "vragen-faq",
+    "slug": "vragen-faq",
+    "status": "published",
+    "data": {
+     "title": "Veelgestelde vragen",
+     "content": [
+      {
+       "_type": "faq",
+       "_version": 1,
+       "_key": "b53",
+       "headline": "Veelgestelde vragen",
+       "items": [
+        {
+         "question": "Is een kennismaking vrijblijvend?",
+         "answer": "Ja. Het gesprek duurt twintig minuten, is gratis en verplicht je tot niets."
+        },
+        {
+         "question": "Waar werk je?",
+         "answer": "Mijn praktijk is aan de Lijnbaansgracht in de Amsterdamse Jordaan."
+        },
+        {
+         "question": "Hoe neem ik contact op?",
+         "answer": "Via WhatsApp op 06 10890370 of per e-mail op info@gomotions.nl."
+        }
+       ]
+      },
+      {
+       "_type": "cta",
+       "_version": 1,
+       "_key": "b54",
+       "headline": "Zullen we kennismaken?",
+       "intro": "Een eerste gesprek van twintig minuten is gratis en verplicht je tot niets.",
+       "button_label": "Plan een kennismaking",
+       "button_url": "/contact/"
+      }
+     ]
+    }
+   },
+   {
+    "id": "workshop-familieopstellingen-ademwerk-met-monique-en-rianne",
+    "slug": "workshop-familieopstellingen-ademwerk-met-monique-en-rianne",
+    "status": "published",
+    "data": {
+     "title": "Workshop Familieopstellingen en Ademwerk",
+     "content": [
+      {
+       "_type": "hero",
+       "_version": 1,
+       "_key": "b55",
+       "headline": "Familieopstellingen en ademwerk",
+       "intro": "Een workshop die ik samen met Rianne Verburg geef, met maximaal twaalf deelnemers.",
+       "button_label": "Meld je aan",
+       "button_url": "/contact/"
+      },
+      {
+       "_type": "cards",
+       "_version": 1,
+       "_key": "b56",
+       "headline": "Data in 2027",
+       "cards": [
+        {
+         "title": "Utrecht",
+         "text": "13 februari 2027",
+         "url": null
+        },
+        {
+         "title": "Amsterdam",
+         "text": "6 maart 2027",
+         "url": null
+        }
+       ]
+      },
+      {
+       "_type": "cta",
+       "_version": 1,
+       "_key": "b57",
+       "headline": "Vragen over de workshop?",
+       "button_label": "Stel je vraag",
+       "button_url": "/contact/"
+      }
+     ]
+    }
+   },
+   {
+    "id": "workshops",
+    "slug": "workshops",
+    "status": "published",
+    "data": {
+     "title": "Workshops",
+     "content": [
+      {
+       "_type": "cards",
+       "_version": 1,
+       "_key": "b58",
+       "headline": "Workshops",
+       "cards": [
+        {
+         "title": "Familieopstellingen en ademwerk",
+         "text": "Utrecht en Amsterdam, 2027.",
+         "url": "/workshop-familieopstellingen-ademwerk-met-monique-en-rianne/"
+        },
+        {
+         "title": "Introductie familieopstellingen",
+         "text": "Online modules.",
+         "url": "/workshops/workshop-introductie-familieopstellingen/"
+        },
+        {
+         "title": "Energie in beweging",
+         "text": null,
+         "url": "/workshops/energie-in-beweging/"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "aanbevelingen",
+    "slug": "aanbevelingen",
+    "status": "published",
+    "data": {
+     "title": "Aanbevelingen",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b61",
+       "headline": "Aanbevelingen",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p59",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s60",
+           "text": "De ervaringen van cliënten worden hier geplaatst nadat zij opnieuw toestemming hebben gegeven.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "_type": "cta",
+       "_version": 1,
+       "_key": "b62",
+       "headline": "Zullen we kennismaken?",
+       "intro": "Een eerste gesprek van twintig minuten is gratis en verplicht je tot niets.",
+       "button_label": "Plan een kennismaking",
+       "button_url": "/contact/"
+      }
+     ]
+    }
+   },
+   {
+    "id": "blog",
+    "slug": "blog",
+    "status": "published",
+    "data": {
+     "title": "Blog",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b65",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p63",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s64",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "shop",
+    "slug": "shop",
+    "status": "published",
+    "data": {
+     "title": "Shop",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b68",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p66",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s67",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "voor-wie",
+    "slug": "voor-wie",
+    "status": "published",
+    "data": {
+     "title": "Voor wie",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b71",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p69",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s70",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "mannen",
+    "slug": "mannen",
+    "status": "published",
+    "data": {
+     "title": "Mannen",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b74",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p72",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s73",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "gratis",
+    "slug": "gratis",
+    "status": "published",
+    "data": {
+     "title": "Gratis",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b77",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p75",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s76",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "gratis-drie-geleide-meditaties",
+    "slug": "gratis-drie-geleide-meditaties",
+    "status": "published",
+    "data": {
+     "title": "Drie geleide meditaties",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b80",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p78",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s79",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "de-magische-overgang",
+    "slug": "de-magische-overgang",
+    "status": "published",
+    "data": {
+     "title": "De Magische Overgang",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b83",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p81",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s82",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "de-magische-overgang-lichamelijke-en-mentale-klachten-in-de-overgang",
+    "slug": "de-magische-overgang-lichamelijke-en-mentale-klachten-in-de-overgang",
+    "status": "published",
+    "data": {
+     "title": "Lichamelijke en mentale klachten in de overgang",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b86",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p84",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s85",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "path": "/de-magische-overgang/lichamelijke-en-mentale-klachten-in-de-overgang/"
+    }
+   },
+   {
+    "id": "quiz",
+    "slug": "quiz",
+    "status": "published",
+    "data": {
+     "title": "Quiz",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b89",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p87",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s88",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "quiz-de-magische-overgangsquiz",
+    "slug": "quiz-de-magische-overgangsquiz",
+    "status": "published",
+    "data": {
+     "title": "De Magische Overgangsquiz",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b92",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p90",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s91",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "path": "/quiz/de-magische-overgangsquiz/"
+    }
+   },
+   {
+    "id": "burnout-coach",
+    "slug": "burnout-coach",
+    "status": "published",
+    "data": {
+     "title": "Burn-outcoaching",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b95",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p93",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s94",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "systemische-begeleiding-in-beeld-en-praktijk",
+    "slug": "systemische-begeleiding-in-beeld-en-praktijk",
+    "status": "published",
+    "data": {
+     "title": "Systemische begeleiding in beeld en praktijk",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b98",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p96",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s97",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "opleiding-systemische-begeleiding-voor-organisaties",
+    "slug": "opleiding-systemische-begeleiding-voor-organisaties",
+    "status": "published",
+    "data": {
+     "title": "Opleiding systemische begeleiding voor organisaties",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b101",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p99",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s100",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "workshop-reconstructive-riihs",
+    "slug": "workshop-reconstructive-riihs",
+    "status": "published",
+    "data": {
+     "title": "Workshop Reconstructive RIIHS",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b104",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p102",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s103",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "workshops-workshop-introductie-familieopstellingen",
+    "slug": "workshops-workshop-introductie-familieopstellingen",
+    "status": "published",
+    "data": {
+     "title": "Introductie familieopstellingen",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b107",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p105",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s106",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "path": "/workshops/workshop-introductie-familieopstellingen/"
+    }
+   },
+   {
+    "id": "workshops-workshop-introductie-familieopstellingen-intro",
+    "slug": "workshops-workshop-introductie-familieopstellingen-intro",
+    "status": "published",
+    "data": {
+     "title": "Introductie",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b110",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p108",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s109",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "path": "/workshops/workshop-introductie-familieopstellingen/intro/"
+    }
+   },
+   {
+    "id": "workshops-workshop-introductie-familieopstellingen-module-1",
+    "slug": "workshops-workshop-introductie-familieopstellingen-module-1",
+    "status": "published",
+    "data": {
+     "title": "Module 1",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b113",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p111",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s112",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "path": "/workshops/workshop-introductie-familieopstellingen/module-1/"
+    }
+   },
+   {
+    "id": "workshops-workshop-introductie-familieopstellingen-module-2",
+    "slug": "workshops-workshop-introductie-familieopstellingen-module-2",
+    "status": "published",
+    "data": {
+     "title": "Module 2",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b116",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p114",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s115",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "path": "/workshops/workshop-introductie-familieopstellingen/module-2/"
+    }
+   },
+   {
+    "id": "workshops-workshop-introductie-familieopstellingen-module-3",
+    "slug": "workshops-workshop-introductie-familieopstellingen-module-3",
+    "status": "published",
+    "data": {
+     "title": "Module 3",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b119",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p117",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s118",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "path": "/workshops/workshop-introductie-familieopstellingen/module-3/"
+    }
+   },
+   {
+    "id": "workshops-energie-in-beweging",
+    "slug": "workshops-energie-in-beweging",
+    "status": "published",
+    "data": {
+     "title": "Energie in beweging",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b122",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p120",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s121",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "path": "/workshops/energie-in-beweging/"
+    }
+   },
+   {
+    "id": "legal",
+    "slug": "legal",
+    "status": "published",
+    "data": {
+     "title": "Juridisch",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b125",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p123",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s124",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "legal-privacy-policy",
+    "slug": "legal-privacy-policy",
+    "status": "published",
+    "data": {
+     "title": "Privacyverklaring",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b128",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p126",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s127",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "path": "/legal/privacy-policy/"
+    }
+   },
+   {
+    "id": "legal-algemene-voorwaarden",
+    "slug": "legal-algemene-voorwaarden",
+    "status": "published",
+    "data": {
+     "title": "Algemene voorwaarden",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b131",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p129",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s130",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "path": "/legal/algemene-voorwaarden/"
+    }
+   },
+   {
+    "id": "product-wijze-woorden-kaarten",
+    "slug": "product-wijze-woorden-kaarten",
+    "status": "published",
+    "data": {
+     "title": "Wijze woorden kaarten",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b134",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p132",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s133",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "path": "/product/wijze-woorden-kaarten/"
+    }
+   },
+   {
+    "id": "product-3-in-1-set",
+    "slug": "product-3-in-1-set",
+    "status": "published",
+    "data": {
+     "title": "3-in-1 set",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b137",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p135",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s136",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "path": "/product/3-in-1-set/"
+    }
+   },
+   {
+    "id": "product-ebook-wild-hart",
+    "slug": "product-ebook-wild-hart",
+    "status": "published",
+    "data": {
+     "title": "E-book Wild hart",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b140",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p138",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s139",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "path": "/product/ebook-wild-hart/"
+    }
+   },
+   {
+    "id": "product-schoenen-voor-systemisch-werk-en-familieopstellingen",
+    "slug": "product-schoenen-voor-systemisch-werk-en-familieopstellingen",
+    "status": "published",
+    "data": {
+     "title": "Schoenen voor systemisch werk",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b143",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p141",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s142",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "path": "/product/schoenen-voor-systemisch-werk-en-familieopstellingen/"
+    }
+   },
+   {
+    "id": "product-roman-wild-hart-soft-cover",
+    "slug": "product-roman-wild-hart-soft-cover",
+    "status": "published",
+    "data": {
+     "title": "Roman Wild hart",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b146",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p144",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s145",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "path": "/product/roman-wild-hart-soft-cover/"
+    }
+   },
+   {
+    "id": "product-boekje-30-centimeter-van-je-hoofd-naar-je-hart",
+    "slug": "product-boekje-30-centimeter-van-je-hoofd-naar-je-hart",
+    "status": "published",
+    "data": {
+     "title": "30 centimeter van je hoofd naar je hart",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b149",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p147",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s148",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "path": "/product/boekje-30-centimeter-van-je-hoofd-naar-je-hart/"
+    }
+   },
+   {
+    "id": "product-opleiding-systemische-begeleiding-in-beeld-en-praktijk",
+    "slug": "product-opleiding-systemische-begeleiding-in-beeld-en-praktijk",
+    "status": "published",
+    "data": {
+     "title": "Opleiding systemische begeleiding",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b152",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p150",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s151",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "path": "/product/opleiding-systemische-begeleiding-in-beeld-en-praktijk/"
+    }
+   },
+   {
+    "id": "bedankt-contact",
+    "slug": "bedankt-contact",
+    "status": "published",
+    "data": {
+     "title": "Bedankt",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b155",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p153",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s154",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "bedankt-terugbelverzoek",
+    "slug": "bedankt-terugbelverzoek",
+    "status": "published",
+    "data": {
+     "title": "Bedankt",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b158",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p156",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s157",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "bedankt-introductie",
+    "slug": "bedankt-introductie",
+    "status": "published",
+    "data": {
+     "title": "Bedankt",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b161",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p159",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s160",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "bedankt-e-book",
+    "slug": "bedankt-e-book",
+    "status": "published",
+    "data": {
+     "title": "Bedankt",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b164",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p162",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s163",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "bedankt-webinar",
+    "slug": "bedankt-webinar",
+    "status": "published",
+    "data": {
+     "title": "Bedankt",
+     "content": [
+      {
+       "_type": "text",
+       "_version": 1,
+       "_key": "b167",
+       "body": [
+        {
+         "_type": "block",
+         "_key": "p165",
+         "style": "normal",
+         "markDefs": [],
+         "children": [
+          {
+           "_type": "span",
+           "_key": "s166",
+           "text": "Deze tekst wordt overgezet van de huidige website.",
+           "marks": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ }
 }

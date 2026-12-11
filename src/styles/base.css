@@ -25,3 +25,24 @@ summary { cursor: pointer; font-weight: 600; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--surface); padding: 0.5rem 1rem; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+.two { display: grid; gap: calc(3rem * var(--space)); align-items: center; }
+@media (min-width: 52rem) { .two { grid-template-columns: 1fr 1fr; } }
+.two img { width: 100%; max-height: 38rem; object-fit: cover; }
+.grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); list-style: none; padding: 0; }
+section.grid { padding-block: calc(2rem * var(--space)); }
+.card { position: relative; margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.75rem; transition: border-color var(--duration), transform var(--duration); }
+.card:has(a):hover { border-color: var(--accent); transform: translateY(-3px); }
+.card :is(h2, h3) { margin-top: 0; font-size: 1.6rem; }
+.card a { text-decoration: none; }
+.cover::after { content: ""; position: absolute; inset: 0; }
+.step { border-top: 2px solid var(--accent); padding-top: 0.5rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+address { font-style: normal; white-space: pre-line; }
+/* A quiet reveal on scroll, only where the browser can do it without scripts. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+}
+@keyframes reveal { from { opacity: 0; translate: 0 1.5rem; } }

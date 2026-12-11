@@ -33,7 +33,13 @@ export function sections(blocks: unknown): string {
     if (b.headline) parts.push(`## ${b.headline}`);
     if (b.intro) parts.push(b.intro);
     if (Array.isArray(b.body)) parts.push(portableText(b.body));
-    if (Array.isArray(b.items)) parts.push(b.items.map((i: Node) => `### ${i.question}\n\n${i.answer}`).join('\n\n'));
+    else if (b.body) parts.push(b.body);
+    for (const list of [b.items, b.cards, b.steps, b.quotes]) {
+      if (!Array.isArray(list)) continue;
+      parts.push(list.map((i: Node) => (i.quote ? `> ${i.quote}\n\n${i.name}` : [`### ${i.question ?? i.title}`, i.answer ?? i.text, i.url].filter(Boolean).join('\n\n'))).join('\n\n'));
+    }
+    const contact = [b.phone, b.email, b.address].filter(Boolean).join('\n');
+    if (contact) parts.push(contact);
     if (b.button_label && b.button_url) parts.push(`[${b.button_label}](${b.button_url})`);
     return parts.filter(Boolean).join('\n\n');
   }).filter(Boolean).join('\n\n');

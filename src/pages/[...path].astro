@@ -1,0 +1,54 @@
+---
+// Every public address. See src/site/urls.ts for how one is matched.
+import { getEmDashCollection, getSeoMeta } from 'emdash';
+import { Image, PortableText } from 'emdash/ui';
+import PageView from '../components/PageView.astro';
+import PostList from '../components/PostList.astro';
+import Base from '../layouts/Base.astro';
+import { pathFor } from '../site/config';
+import { find } from '../site/urls';
+
+const path = Astro.params.path ? `/${Astro.params.path.replace(/\/$/, '')}/` : '/';
+const found = await find(path);
+if (found?.type === 'moved') return Astro.redirect(found.to, 301);
+if (!found) return Astro.rewrite('/404');
+
+const entry = found.type === 'entry' ? found.entry : null;
+if (found.type === 'entry' && Astro.cache?.enabled) Astro.cache.set(found.cacheHint);
+const isPost = found.type === 'entry' && found.collection === 'posts';
+
+// The share image is the SEO image, otherwise the first picture on the page.
+const picture = entry && (entry.data.image ?? entry.data.content?.find((b: any) => b.image)?.image);
+const source = picture && (picture.src ?? (picture.provider === 'external' ? null : `/_emdash/api/media/file/${picture.meta?.storageKey ?? picture.id}`));
+const seo = entry && getSeoMeta(entry, {
+  siteUrl: Astro.url.origin,
+  path,
+  defaultOgImage: source ? new URL(source, Astro.url.origin).href : undefined,
+});
+
+const list = found.type === 'term'
+  ? await getEmDashCollection('posts', { where: { [found.taxonomy]: found.term.slug }, orderBy: { published_at: 'desc' }, limit: 100 })
+  : path === '/blog/'
+    ? await getEmDashCollection('posts', { orderBy: { published_at: 'desc' }, limit: 100 })
+    : null;
+---
+<Base
+  title={found.type === 'term' ? found.term.label : seo?.title || undefined}
+  description={seo?.description}
+  image={seo?.ogImage}
+  canonical={seo?.canonical ?? `${Astro.url.origin}${path}`}
+  robots={path.startsWith('/bedankt-') ? 'noindex, follow' : seo?.robots}
+  content={found.type === 'entry' ? { collection: found.collection, id: entry.data.id, slug: entry.id } : undefined}
+  article={isPost ? { publishedTime: entry.data.publishedAt?.toISOString(), modifiedTime: entry.data.updatedAt?.toISOString() } : undefined}
+>
+  {found.type === 'term' && <section class="section container"><h1>{found.term.label}</h1></section>}
+  {entry && isPost && (
+    <article class="section container prose">
+      <h1 {...entry.edit.title}>{entry.data.title}</h1>
+      {entry.data.image && <Image image={entry.data.image} priority />}
+      <div {...entry.edit.content}><PortableText value={entry.data.content} /></div>
+    </article>
+  )}
+  {entry && !isPost && <PageView page={entry} />}
+  {list && <PostList posts={list.entries} href={(slug: string) => pathFor('posts', slug)} />}
+</Base>

@@ -31,7 +31,7 @@ const changed = async (event, ctx) => {
   const slug = event.content?.slug;
   if (!slug || !SITE.routes[event.collection]) return;
   try {
-    await indexNow(ctx, [ctx.url(pathFor(event.collection, String(slug)))]);
+    await indexNow(ctx, [ctx.url(pathFor(event.collection, String(slug), event.content.path ?? event.content.data?.path))]);
   } catch (error) {
     ctx.log.warn('IndexNow failed', { error: String(error) });
   }
@@ -103,7 +103,7 @@ export function createPlugin({ adminEntry } = {}) {
           let cursor;
           do {
             const page = await ctx.content.list(collection, { limit: 100, cursor, where: { status: 'published' } });
-            for (const item of page.items) if (item.slug && !item.seo?.noIndex) urls.push(ctx.url(pathFor(collection, item.slug)));
+            for (const item of page.items) if (item.slug && !item.seo?.noIndex) urls.push(ctx.url(pathFor(collection, item.slug, item.data?.path)));
             cursor = page.cursor;
           } while (cursor);
         }

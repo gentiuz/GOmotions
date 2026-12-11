@@ -2,9 +2,12 @@
 import * as React from 'react';
 import { CHOICES, COLOURS, PAIRS, PRESETS, cleanTheme, contrast, isHex, readable, themeCss, type ChoiceName, type ColourName, type Mode, type Theme } from '../../kit/theme';
 import { faces } from '../../kit/fonts';
+import { apiFetch } from 'emdash/plugin-utils';
 import { Card, call, message, Page } from '../ui';
 
 type Saved = { name: string; theme: Theme };
+import { BUSINESS } from '../../site/business';
+
 type State = { published: Theme; draft: Theme; presets: Saved[]; history: { at: string; theme: Theme }[] };
 
 const LABELS: Record<ColourName, string> = { bg: 'Background', surface: 'Panels', text: 'Text', muted: 'Quiet text', line: 'Lines', accent: 'Accent', on_accent: 'Text on accent' };
@@ -178,4 +181,40 @@ function Studio() {
   );
 }
 
-export const pages = { '/': Studio };
+function Structure() {
+  const [note, setNote] = React.useState('');
+  const [busy, setBusy] = React.useState(false);
+  const load = async () => {
+    setBusy(true);
+    setNote('Working. Downloading the photos can take a minute.');
+    try {
+      const response = await apiFetch('/api/load-structure', { method: 'POST' });
+      const r = await parseResult(response);
+      // Fill the business profile once, so structured data and llms.txt have the facts.
+      const { settings } = await call<{ settings: any }>('visibility', 'get');
+      if (!settings.business.name) await call('visibility', 'save', { settings: { business: BUSINESS } });
+      setNote(`Done. ${r.pages} pages added, ${r.alreadyThere} already there, ${r.images} photos stored.${r.missing ? ` ${r.missing} photos could not be fetched: press again.` : ''}`);
+    } catch (e) {
+      setNote(message(e));
+    }
+    setBusy(false);
+  };
+  return (
+    <Page title="Site structure" intro="Adds the pages, menus and building blocks from the project. Nothing you have written is overwritten.">
+      <Card title="Load pages and menus" note="Safe to press again after an update.">
+        <div className="row">
+          <button className="main" disabled={busy} onClick={load}>Load structure</button>
+          <span role="status">{note}</span>
+        </div>
+      </Card>
+    </Page>
+  );
+}
+
+async function parseResult(response: Response) {
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(body.error ?? `Failed (${response.status}).`);
+  return body as { pages: number; alreadyThere: number; images: number; missing: number };
+}
+
+export const pages = { '/': Studio, '/structure': Structure };

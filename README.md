@@ -28,8 +28,14 @@ until then anyone who finds the address can claim it.
 
 Per page and post, use the SEO panel in the editor.
 
+## Content and addresses
+Public addresses match the previous WordPress site, with a trailing slash. A page under another page
+has its address in the field "Web address". Old shop and archive addresses answer with a 301.
+`seed/seed.json` is built by `python3 scripts/make-seed.py`. On a site that is already set up, open
+**Site structure** in the admin and press **Load structure**.
+
 ## Going live
 The site stays hidden from search until Settings > General > Go live.
 
 ## Not set up yet
-Content, design, contact form, outgoing email, WordPress import, custom domain.
+Original texts and blog posts (import from WordPress), full design, shop and payments, contact form, outgoing email, custom domain.

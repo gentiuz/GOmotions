@@ -9,5 +9,5 @@ export const studioPlugin = () => ({
   entrypoint: here('./plugin.mjs'),
   adminEntry: here('./admin.tsx'),
   options: { adminEntry: here('./admin.tsx') },
-  adminPages: [{ path: '/', label: 'Theme Studio', icon: 'palette' }],
+  adminPages: [{ path: '/', label: 'Theme Studio', icon: 'palette' }, { path: '/structure', label: 'Site structure', icon: 'tree-structure' }],
 });

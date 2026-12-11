@@ -1,11 +1,14 @@
 ---
 import { Image } from 'emdash/ui';
+import Button from '../Button.astro';
 
 const { value } = Astro.props as { value: Record<string, any> };
 ---
-<section id={value.anchor_id || undefined} class="section container">
-  <h1>{value.headline}</h1>
-  {value.intro && <p class="lead">{value.intro}</p>}
-  {value.button_label && value.button_url && <a class="button" href={value.button_url}>{value.button_label}</a>}
+<section id={value.anchor_id || undefined} class:list={['section', 'container', value.image && 'two']}>
+  <div>
+    <h1>{value.headline}</h1>
+    {value.intro && <p class="lead">{value.intro}</p>}
+    <Button label={value.button_label} url={value.button_url} />
+  </div>
   {value.image && <Image image={value.image} priority />}
 </section>

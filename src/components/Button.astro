@@ -1,0 +1,6 @@
+---
+import { sanitizeHref } from 'emdash';
+interface Props { label?: string; url?: string }
+const { label, url } = Astro.props;
+---
+{label && url && <a class="button" href={sanitizeHref(url)}>{label}</a>}
