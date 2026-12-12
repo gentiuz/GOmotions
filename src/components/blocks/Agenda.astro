@@ -7,4 +7,4 @@ import { editions } from '../../site/content';
 const { value } = Astro.props as { value: Record<string, any> };
 const list = await editions();
 ---
-{list.length > 0 && <Section value={value}>{value.headline && <Title text={value.headline} />}<EditionList list={list} /></Section>}
+{list.length > 0 && <Section value={value} class="prose"><header class="section-head">{value.headline && <Title text={value.headline} />}</header><EditionList list={list} /></Section>}

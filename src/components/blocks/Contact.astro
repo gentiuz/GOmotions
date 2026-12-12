@@ -1,7 +1,8 @@
 ---
 import Title from '../Title.astro';
-import { business } from '../../site/content';
 import Section from '../Section.astro';
+import Button from '../Button.astro';
+import { business } from '../../site/content';
 
 const { value } = Astro.props as { value: Record<string, any> };
 const company = await business();
@@ -13,10 +14,7 @@ const number = phone.replace(/\D/g, '');
 <Section value={value} class="prose" reveal={false}>
   {value.headline && <Title as="h1" text={value.headline} />}
   {value.intro && <p class="lead">{value.intro}</p>}
-  <p class="actions">
-    {number && <a class="button" href={`https://wa.me/${number}`}>WhatsApp</a>}
-    {email && <a class="button ghost" href={`mailto:${email}`}>E-mail</a>}
-  </p>
+  <p class="actions"><Button action={value.action || 'whatsapp'} /><Button action={value.action_2 || 'mail'} /></p>
   <p>
     {number && <><a href={`tel:+${number}`}>{phone}</a><br /></>}
     {email && <a href={`mailto:${email}`}>{email}</a>}

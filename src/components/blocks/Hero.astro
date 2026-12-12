@@ -1,6 +1,6 @@
 ---
 import Title from '../Title.astro';
-import { Image } from 'emdash/ui';
+import Photo from '../Photo.astro';
 import Button from '../Button.astro';
 import Section from '../Section.astro';
 
@@ -8,17 +8,21 @@ const { value } = Astro.props as { value: Record<string, any> };
 const layout = value.layout || 'Split';
 ---
 {layout === 'Cover' && value.image ? (
-  <section id={value.anchor_id || undefined} class="cover-hero">
-    <Image image={value.image} priority />
-    <div class="container"><Title as="h1" text={value.headline} />{value.intro && <p class="lead">{value.intro}</p>}<p class="actions"><Button action={value.action} label={value.button_label} url={value.button_url} /><Button action={value.action_2} style="outline" /></p></div>
-  </section>
-) : (
-  <Section value={value} class={value.image && layout === 'Split' ? 'two hero' : 'hero center'} reveal={false}>
-    <div>
+  <section id={value.anchor_id || undefined} class="hero-cover">
+    <Photo image={value.image} priority sizes="100vw" />
+    <div class="container hero-copy">
       <Title as="h1" text={value.headline} />
       {value.intro && <p class="lead">{value.intro}</p>}
       <p class="actions"><Button action={value.action} label={value.button_label} url={value.button_url} /><Button action={value.action_2} style="outline" /></p>
     </div>
-    {value.image && <Image image={value.image} priority />}
+  </section>
+) : (
+  <Section value={value} class={(!value.image || layout === "Centered") ? "hero-grid is-center" : "hero-grid"} reveal={false}>
+    <div class="hero-copy">
+      <Title as="h1" text={value.headline} />
+      {value.intro && <p class="lead">{value.intro}</p>}
+      <p class="actions"><Button action={value.action} label={value.button_label} url={value.button_url} /><Button action={value.action_2} style="outline" /></p>
+    </div>
+    {value.image && <figure class="hero-media"><Photo image={value.image} priority sizes="(min-width: 64rem) 46vw, 100vw" /></figure>}
   </Section>
 )}

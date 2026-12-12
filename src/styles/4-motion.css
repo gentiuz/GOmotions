@@ -1,0 +1,54 @@
+/* 4. Motion: CSS only. Delete or replace this file and the site still works. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; }
+
+@keyframes rise { from { opacity: 0; translate: 0 1.6rem; filter: blur(4px); } to { opacity: 1; translate: 0; filter: none; } }
+@keyframes arch { from { clip-path: circle(22% at 50% 60%); opacity: 0.4; } to { clip-path: circle(80% at 50% 50%); opacity: 1; } }
+@keyframes drift { from { translate: 0 0; } to { translate: 0 -0.6rem; } }
+@keyframes march { to { translate: -50% 0; } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--shade-1) 55%, transparent), 0 1rem 2rem -0.8rem rgb(0 0 0 / 0.55); } 100% { box-shadow: 0 0 0 1.1rem transparent, 0 1rem 2rem -0.8rem rgb(0 0 0 / 0.55); } }
+@keyframes bar { from { box-shadow: none; } to { box-shadow: 0 1.5rem 2.5rem -2rem rgb(0 0 0 / 0.35); } }
+@keyframes slide { from { opacity: 0; translate: 0 0.6rem; scale: 0.98; } }
+
+/* Scroll reveal for sections and cards */
+@supports (animation-timeline: view()) {
+  .section:not(.hero-grid) > .container > *, .cards > .card, .quotes > .quote, .events > .event, .steps > .step { animation: rise both var(--ease); animation-timeline: view(); animation-range: entry 0% entry 40%; }
+}
+.hero-copy > * { animation: rise 0.9s var(--ease) both; } .hero-copy > :nth-child(2) { animation-delay: 0.1s; } .hero-copy > :nth-child(3) { animation-delay: 0.2s; }
+.hero-media { animation: arch 1.2s var(--ease) both; }
+.hero-media::after { animation: drift 4s ease-in-out infinite alternate; }
+.mark::before { animation: drift 3s ease-in-out infinite alternate; } .mark::after { animation: drift 3s ease-in-out infinite alternate-reverse; }
+.ticker-track { animation: march 40s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.chat-fab { animation: pulse 2.6s ease-out infinite; }
+.chat-fab:hover, .chat-fab:focus-visible, .chat-fab[aria-expanded="true"] { animation: none; }
+@supports (animation-timeline: scroll()) { .bar { animation: bar linear both; animation-timeline: scroll(); animation-range: 0 3rem; } }
+
+/* Buttons: a fill sweeps in, the arrow slides */
+.button { transition: color 0.35s var(--ease), border-color 0.35s var(--ease), translate 0.35s var(--ease); }
+.button:not(.link)::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--shade-0); translate: 0 101%; border-radius: 50% 50% 0 0 / 40% 40% 0 0; transition: translate 0.5s var(--ease), border-radius 0.5s var(--ease); }
+.button:not(.link):hover::before, .button:not(.link):focus-visible::before { translate: 0; border-radius: 0; }
+.button:not(.link):hover { color: #fff; border-color: var(--shade-0); translate: 0 -2px; }
+.button.link::after { transition: translate 0.3s var(--ease); } .button.link:hover::after { translate: 0.3rem 0; }
+.card, .event { transition: translate 0.4s var(--ease), border-color 0.3s; } .card:hover, .event:hover { translate: 0 -4px; }
+.card-media img { transition: scale 0.8s var(--ease); } .card:hover .card-media img { scale: 1.05; }
+.sub a, #menu a { transition: background-color 0.25s, color 0.25s; }
+
+/* Pop-outs enter and leave */
+#chat { transition: opacity 0.3s, translate 0.4s var(--ease), overlay 0.4s allow-discrete, display 0.4s allow-discrete; }
+@media (max-width: 65.99rem) { #menu { transition: opacity 0.3s, translate 0.4s var(--ease), overlay 0.4s allow-discrete, display 0.4s allow-discrete; } }
+#chat:not(:popover-open) { opacity: 0; translate: 0 1rem; scale: 0.96; transform-origin: bottom right; }
+@media (max-width: 65.99rem) { #menu:not(:popover-open) { opacity: 0; translate: 0 -1rem; } }
+@starting-style { #chat:popover-open { opacity: 0; translate: 0 1rem; scale: 0.96; } #menu:popover-open { opacity: 0; translate: 0 -1rem; } }
+#chat:popover-open li { animation: slide 0.5s var(--ease) both; } #chat:popover-open li:nth-child(2) { animation-delay: 0.05s; } #chat:popover-open li:nth-child(3) { animation-delay: 0.1s; } #chat:popover-open li:nth-child(4) { animation-delay: 0.15s; }
+::backdrop { background: rgb(0 0 0 / 0.35); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+html[data-motion="Off"] *, html[data-motion="Off"] *::before, html[data-motion="Off"] *::after { animation: none !important; transition: none !important; }
+
+/* Statement: words light up while the sentence crosses the screen */
+@keyframes lit { from { opacity: 0.22; } to { opacity: 1; } }
+@supports (animation-timeline: view()) {
+  .statement .word { animation: lit linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+  .statement .word:nth-child(3n) { animation-range: entry 30% cover 50%; } .statement .word:nth-child(3n+1) { animation-range: entry 25% cover 48%; }
+}

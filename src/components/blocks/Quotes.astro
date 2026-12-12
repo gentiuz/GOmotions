@@ -7,12 +7,12 @@ const quotes = value.quotes ?? [];
 ---
 {quotes.length > 0 && (
   <Section value={value}>
-    {value.headline && <Title as="h2" text={value.headline} />}
-    <div class="grid">
+    <header class="section-head">{value.headline && <Title as="h2" text={value.headline} />}</header>
+    <div class="grid quotes">
       {quotes.map((q: any) => (
-        <figure class="card">
+        <figure class="card quote">
           <blockquote><p>{q.quote}</p></blockquote>
-          <figcaption>{q.name}{q.role && `, ${q.role}`}</figcaption>
+          <figcaption><b>{q.name}</b>{q.role && <span>{q.role}</span>}</figcaption>
         </figure>
       ))}
     </div>

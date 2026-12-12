@@ -1,0 +1,19 @@
+---
+import { Image } from 'emdash/ui';
+// One place that knows how to show a photo. Photos picked from the media library go through EmDash;
+// a photo given as an address (such as an Unsplash placeholder) gets a responsive set of sizes.
+interface Props { image: any; sizes?: string; priority?: boolean; class?: string }
+const { image, sizes = '(min-width: 64rem) 50vw, 100vw', priority = false, class: extra } = Astro.props;
+const src: string = typeof image?.src === 'string' ? image.src : '';
+const unsplash = /^https:\/\/images\.unsplash\.com\//.test(src);
+const at = (w: number) => `${src.split('?')[0]}?auto=format&fit=crop&q=72&w=${w}`;
+---
+{image && (unsplash ? (
+  <img class={extra} src={at(1200)} srcset={[480, 800, 1200, 1600, 2000].map((w) => `${at(w)} ${w}w`).join(', ')} sizes={sizes}
+    alt={image.alt ?? ''} width={image.width ?? 1600} height={image.height ?? 1067} loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined} decoding="async" />
+) : src ? (
+  <img class={extra} src={src} alt={image.alt ?? ''} width={image.width} height={image.height} loading={priority ? 'eager' : 'lazy'} decoding="async" />
+) : (
+  <Image image={image} priority={priority} />
+))}

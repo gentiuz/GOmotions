@@ -1,0 +1,13 @@
+---
+// A slow band of words. Pure decoration for the eye, hidden from screen readers.
+const { value } = Astro.props as { value: Record<string, any> };
+const words = String(value.words ?? '').split('\n').map((w) => w.trim()).filter(Boolean);
+---
+{words.length > 0 && (
+  <section id={value.anchor_id || undefined} class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <ul>{words.map((w) => <li>{w}</li>)}</ul>
+      <ul>{words.map((w) => <li>{w}</li>)}</ul>
+    </div>
+  </section>
+)}
