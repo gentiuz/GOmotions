@@ -3,16 +3,17 @@ import { sanitizeHref } from 'emdash';
 import { action as lookup } from '../site/content';
 // One button. Point it at an action (defined once under Acties) or give it a label and link.
 // WhatsApp actions open the message pop-out instead of leaving the page.
-interface Props { action?: string; label?: string; url?: string; style?: 'solid' | 'outline' | 'link' }
+interface Props { topic?: string; action?: string; label?: string; url?: string; style?: 'solid' | 'outline' | 'link' }
 const { action, label, url, style } = Astro.props;
 const found = await lookup(action);
 const text = found?.label ?? label;
 const href = found?.href ?? (url ? sanitizeHref(url) : '');
 const kind = style ?? found?.style ?? 'solid';
+const topic = Astro.props.topic;
 const classes = ['button', kind === 'outline' && 'ghost', kind === 'link' && 'link'];
 ---
-{text && found?.kind === 'WhatsApp' ? (
-  <button type="button" class:list={[...classes, 'chat-open']} popovertarget="chat">{text}</button>
+{text && (found?.kind === 'WhatsApp' || href === '/contact/') ? (
+  <button type="button" class:list={[...classes, 'chat-open']} popovertarget="chat" data-topic={topic}>{text}</button>
 ) : text && href ? (
   <a class:list={classes} href={href} rel={found?.external ? 'noopener' : undefined}>{text}</a>
 ) : null}

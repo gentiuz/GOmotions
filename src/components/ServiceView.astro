@@ -17,7 +17,7 @@ const facts = [['Locatie', d.locatie], ['Duur', d.duur], ['Investering', euro(d.
       <span class="eyebrow">{d.categorie}</span>
       <h1 {...service.edit.title}>{d.title}</h1>
       {d.samenvatting && <p class="lead">{d.samenvatting}</p>}
-      <p class="actions"><Button action="kennismaken" label={d.knoptekst || 'Plan een kennismaking'} /><Button action="whatsapp" style="outline" /></p>
+      <p class="actions"><Button action="kennismaken" label={d.knoptekst || 'Plan een kennismaking'} topic={d.categorie} /><Button action="whatsapp" style="outline" topic={d.categorie} /></p>
     </div>
     {d.foto && <figure class="hero-media"><Photo image={d.foto} priority sizes="(min-width: 64rem) 46vw, 100vw" /></figure>}
   </div>
