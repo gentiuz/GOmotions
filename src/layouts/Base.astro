@@ -3,7 +3,7 @@ import { getMenu, getSiteSettings } from 'emdash';
 import { createPublicPageContext } from 'emdash/page';
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from 'emdash/ui';
 import { FILES, faces } from '../kit/fonts';
-import { action, business, CATEGORIES, services, serviceUrl, templates } from '../site/content';
+import { action, business, CATEGORIES, services, serviceUrl } from '../site/content';
 import { getTheme, getVisibility } from '../kit/settings';
 import { themeCss } from '../kit/theme';
 import { SITE } from '../site/config';
@@ -30,7 +30,7 @@ const [settings, header, footer, theme, visibility] = await Promise.all([
 
 // A category's submenu is always its published services.
 const [company, offered] = await Promise.all([business(), services()]);
-const [cta, footCta, chat] = await Promise.all([action(company.header_knop), action('kennismaken'), templates()]);
+const [cta, footCta] = await Promise.all([action(company.header_knop), action('kennismaken')]);
 const menu = (header?.items ?? []).map((item) => {
   const group = CATEGORIES.find((c) => c.path === item.url);
   const own = group ? offered.filter((s) => s.data.categorie === group.name).map((s) => ({ url: serviceUrl(s), label: s.data.title })) : [];
@@ -96,13 +96,15 @@ const markdownUrl = visibility.markdown && content ? markdownPath(Astro.url.path
             ))}
           </ul>
           <div class="menu-foot">
-            {cta && (cta.kind === 'WhatsApp' ? <button class="button chat-open" type="button" popovertarget="chat">{cta.label}</button> : <a class="button" href={cta.href}>{cta.label}</a>)}
+            {cta && <button class="button chat-open" type="button" popovertarget="chat">{cta.label}</button>}
             <p><a href={`tel:${phoneHref}`}>{company.phone}</a><a href={`mailto:${company.email}`}>{company.email}</a></p>
           </div>
         </nav>
         <div class="tools">
-          {cta && (cta.kind === 'WhatsApp' ? <button class="button chat-open" type="button" popovertarget="chat">{cta.label}</button> : <a class="button" href={cta.href}>{cta.label}</a>)}
-          <button class="icon-button mode-toggle" type="button" hidden></button>
+          {cta && <button class="button chat-open" type="button" popovertarget="chat">{cta.label}</button>}
+          <button class="icon-button mode-toggle" type="button" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><mask id="bite"><rect width="24" height="24" fill="#fff" /><circle class="bite" cx="24" cy="0" r="8" fill="#000" /></mask><g mask="url(#bite)"><circle class="core" cx="12" cy="12" r="5" fill="currentColor" /></g><g class="rays" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" /></g><g class="stars" fill="currentColor"><circle cx="18.5" cy="5" r="1" /><circle cx="21" cy="9.5" r="0.7" /><circle cx="15.5" cy="2.8" r="0.6" /></g></svg>
+          </button>
           <button class="icon-button menu-toggle" type="button" popovertarget="menu" aria-label="Menu"><i></i></button>
         </div>
       </div>
@@ -139,34 +141,69 @@ const markdownUrl = visibility.markdown && content ? markdownPath(Astro.url.path
         </div>
       </div>
     </footer>
-    {chat.length > 0 && (
-      <>
-        <button class="chat-fab" type="button" popovertarget="chat"><i aria-hidden="true"></i><span>Stuur een bericht</span></button>
-        <div id="chat" class="chat" popover aria-label="Stuur een bericht">
-          <header>
-            <div><strong>{company.person}</strong><span>Kies een bericht. WhatsApp opent met de tekst al ingevuld.</span></div>
-            <button class="icon-button close-toggle" type="button" popovertarget="chat" popovertargetaction="hide" aria-label="Sluit"><i></i></button>
-          </header>
-          <ul>{chat.map((t) => <li><a href={t.href} rel="noopener"><b>{t.label}</b><span>{t.text}</span></a></li>)}</ul>
-          <footer><a href={`mailto:${company.email}`}>E-mail</a><a href={`tel:${phoneHref}`}>Bel {company.phone}</a></footer>
+    <button class="chat-fab" type="button" popovertarget="chat"><i aria-hidden="true"></i><span>Stuur een bericht</span></button>
+    <div id="chat" class="chat" popover aria-label="Stuur een bericht">
+      <header>
+        <div><strong>Stuur {company.person.split(" ")[0]} een bericht</strong><span>Drie keuzes, dan opent je bericht al ingevuld.</span></div>
+        <button class="icon-button close-toggle" type="button" popovertarget="chat" popovertargetaction="hide" aria-label="Sluit"><i></i></button>
+      </header>
+      <form class="chat-form" data-phone={phoneHref.replace(/\D/g, '')} data-email={company.email} data-name={company.person} onsubmit="return false">
+        <label class="field"><span>Je naam</span><input name="name" autocomplete="given-name" required placeholder="Voornaam" /></label>
+        <fieldset class="field">
+          <legend>Waar gaat het over?</legend>
+          <div class="chips">
+            {[...CATEGORIES.map((c) => c.name), 'Organisaties', 'Iets anders'].map((topic, i) => (
+              <label class="chip"><input type="radio" name="topic" value={topic} required checked={i === 0 ? undefined : undefined} /><span>{topic}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="send">
+          <button type="submit" class="button" data-via="wa">Stuur via WhatsApp</button>
+          <button type="submit" class="button ghost" data-via="mail">Stuur via e-mail</button>
         </div>
-      </>
-    )}
+        <p class="note">Of bel <a href={`tel:${phoneHref}`}>{company.phone}</a></p>
+      </form>
+    </div>
     <script is:inline>
-      // The only script on the site: it remembers light or dark. Everything that moves is CSS.
+      // The only script: light/dark memory with a circle wipe, and the message form. Everything else that moves is CSS.
       (function () {
         var root = document.documentElement, button = document.querySelector('.mode-toggle');
-        var names = { auto: 'Auto', light: 'Licht', dark: 'Donker' };
-        var now = function () { return root.classList.contains('light') ? 'light' : root.classList.contains('dark') ? 'dark' : 'auto'; };
-        var show = function () { button.dataset.mode = now(); button.setAttribute('aria-label', 'Weergave: ' + names[now()]); };
-        button.hidden = false; show();
-        button.addEventListener('click', function () {
-          var next = { auto: 'light', light: 'dark', dark: 'auto' }[now()];
-          root.classList.remove('light', 'dark');
-          if (next !== 'auto') root.classList.add(next);
-          try { localStorage.setItem('mode', next); } catch (e) {}
-          show();
-        });
+        var query = matchMedia('(prefers-color-scheme: dark)');
+        var now = function () { return root.classList.contains('dark') ? 'dark' : root.classList.contains('light') ? 'light' : (query.matches ? 'dark' : 'light'); };
+        var show = function () { var m = now(); button.dataset.mode = m; button.setAttribute('aria-label', m === 'dark' ? 'Schakel naar licht' : 'Schakel naar donker'); };
+        if (button) {
+          button.hidden = false; show();
+          query.addEventListener('change', show);
+          button.addEventListener('click', function (event) {
+            var next = now() === 'dark' ? 'light' : 'dark';
+            var apply = function () { root.classList.remove('light', 'dark'); root.classList.add(next); try { localStorage.setItem('mode', next); } catch (e) {} show(); };
+            var box = button.getBoundingClientRect();
+            root.style.setProperty('--wipe-x', box.left + box.width / 2 + 'px');
+            root.style.setProperty('--wipe-y', box.top + box.height / 2 + 'px');
+            if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.add('wipe'); document.startViewTransition(apply).finished.finally(function () { root.classList.remove('wipe'); }); }
+            else apply();
+          });
+        }
+        var form = document.querySelector('.chat-form');
+        if (form) {
+          form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            if (!form.reportValidity()) return;
+            var via = event.submitter && event.submitter.dataset.via;
+            var name = form.elements.name.value.trim(), topic = form.elements.topic.value;
+            var text = 'Hoi ' + form.dataset.name.split(' ')[0] + ', ik ben ' + name + '. Ik heb een vraag over: ' + topic.toLowerCase() + '.';
+            var url = via === 'mail'
+              ? 'mailto:' + form.dataset.email + '?subject=' + encodeURIComponent('Vraag over ' + topic.toLowerCase()) + '&body=' + encodeURIComponent(text)
+              : 'https://wa.me/' + form.dataset.phone + '?text=' + encodeURIComponent(text);
+            window.open(url, via === 'mail' ? '_self' : '_blank', 'noopener');
+          });
+          document.addEventListener('click', function (event) {
+            var opener = event.target.closest && event.target.closest('[data-topic]');
+            if (!opener) return;
+            var radio = form.querySelector('input[name=topic][value="' + opener.dataset.topic + '"]');
+            if (radio) radio.checked = true;
+          });
+        }
       })();
     </script>
     <EmDashBodyEnd page={page} />

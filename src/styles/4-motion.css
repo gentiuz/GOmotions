@@ -3,7 +3,6 @@
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; }
 
 @keyframes rise { from { opacity: 0; translate: 0 1.6rem; filter: blur(4px); } to { opacity: 1; translate: 0; filter: none; } }
-@keyframes arch { from { clip-path: circle(22% at 50% 60%); opacity: 0.4; } to { clip-path: circle(80% at 50% 50%); opacity: 1; } }
 @keyframes drift { from { translate: 0 0; } to { translate: 0 -0.6rem; } }
 @keyframes march { to { translate: -50% 0; } }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--shade-1) 55%, transparent), 0 1rem 2rem -0.8rem rgb(0 0 0 / 0.55); } 100% { box-shadow: 0 0 0 1.1rem transparent, 0 1rem 2rem -0.8rem rgb(0 0 0 / 0.55); } }
@@ -15,8 +14,7 @@
   .section:not(.hero-grid) > .container > *, .cards > .card, .quotes > .quote, .events > .event, .steps > .step { animation: rise both var(--ease); animation-timeline: view(); animation-range: entry 0% entry 40%; }
 }
 .hero-copy > * { animation: rise 0.9s var(--ease) both; } .hero-copy > :nth-child(2) { animation-delay: 0.1s; } .hero-copy > :nth-child(3) { animation-delay: 0.2s; }
-.hero-media { animation: arch 1.2s var(--ease) both; }
-.hero-media::after { animation: drift 4s ease-in-out infinite alternate; }
+.hero-media { animation: rise 0.9s var(--ease) both; }
 .mark::before { animation: drift 3s ease-in-out infinite alternate; } .mark::after { animation: drift 3s ease-in-out infinite alternate-reverse; }
 .ticker-track { animation: march 40s linear infinite; }
 .ticker:hover .ticker-track { animation-play-state: paused; }
@@ -52,3 +50,16 @@ html[data-motion="Off"] *, html[data-motion="Off"] *::before, html[data-motion="
   .statement .word { animation: lit linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
   .statement .word:nth-child(3n) { animation-range: entry 30% cover 50%; } .statement .word:nth-child(3n+1) { animation-range: entry 25% cover 48%; }
 }
+
+/* Light and dark cross-fade */
+body, .section, .card, .bar, .site-footer, .event, .quote, .chat, #menu, .icon-button { transition: background-color 0.4s, color 0.4s, border-color 0.4s; }
+@supports (animation-timeline: view()) {
+  @keyframes shift { from { translate: 0 -4%; } to { translate: 0 4%; } }
+  .banner > img { height: 116%; top: -8%; animation: shift linear both; animation-timeline: view(); }
+}
+
+/* Circle wipe from the toggle */
+::view-transition-group(root) { animation-duration: 0.7s; }
+html.wipe::view-transition-old(root), html.wipe::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.wipe::view-transition-new(root) { animation: wipe 0.7s var(--ease) both; }
+@keyframes wipe { from { clip-path: circle(0 at var(--wipe-x) var(--wipe-y)); } to { clip-path: circle(150vmax at var(--wipe-x) var(--wipe-y)); } }

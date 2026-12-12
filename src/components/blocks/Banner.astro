@@ -1,11 +1,12 @@
 ---
+// A full-bleed photo with one large sentence on it.
 import Photo from '../Photo.astro';
-import Section from '../Section.astro';
 
 const { value } = Astro.props as { value: Record<string, any> };
 ---
 {value.image && (
-  <Section value={value} class="banner">
-    <figure><Photo image={value.image} />{value.caption && <figcaption>{value.caption}</figcaption>}</figure>
-  </Section>
+  <section id={value.anchor_id || undefined} class="banner">
+    <Photo image={value.image} sizes="100vw" />
+    <div class="container">{value.caption && <p class="banner-text">{value.caption}</p>}</div>
+  </section>
 )}
