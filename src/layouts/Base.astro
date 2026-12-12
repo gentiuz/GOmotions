@@ -156,14 +156,15 @@ const markdownUrl = visibility.markdown && content ? markdownPath(Astro.url.path
       // The only script on the site: it remembers light or dark. Everything that moves is CSS.
       (function () {
         var root = document.documentElement, button = document.querySelector('.mode-toggle');
-        var names = { auto: 'Auto', light: 'Licht', dark: 'Donker' };
-        var now = function () { return root.classList.contains('light') ? 'light' : root.classList.contains('dark') ? 'dark' : 'auto'; };
-        var show = function () { button.dataset.mode = now(); button.setAttribute('aria-label', 'Weergave: ' + names[now()]); };
+        if (!button) return;
+        var query = matchMedia('(prefers-color-scheme: dark)');
+        var now = function () { return root.classList.contains('dark') ? 'dark' : root.classList.contains('light') ? 'light' : (query.matches ? 'dark' : 'light'); };
+        var show = function () { var m = now(); button.dataset.mode = m; button.setAttribute('aria-label', m === 'dark' ? 'Schakel naar licht' : 'Schakel naar donker'); };
         button.hidden = false; show();
+        query.addEventListener('change', show);
         button.addEventListener('click', function () {
-          var next = { auto: 'light', light: 'dark', dark: 'auto' }[now()];
-          root.classList.remove('light', 'dark');
-          if (next !== 'auto') root.classList.add(next);
+          var next = now() === 'dark' ? 'light' : 'dark';
+          root.classList.remove('light', 'dark'); root.classList.add(next);
           try { localStorage.setItem('mode', next); } catch (e) {}
           show();
         });

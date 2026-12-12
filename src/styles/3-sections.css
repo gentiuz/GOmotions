@@ -18,10 +18,21 @@
 .split-media { aspect-ratio: 1; border-radius: var(--radius) 999px 999px var(--radius); }
 .split.is-flipped .split-media { border-radius: 999px var(--radius) var(--radius) 999px; }
 .hero-media img, .split-media img, .card-media img { width: 100%; height: 100%; object-fit: cover; }
-.hero-cover { position: relative; display: grid; align-items: end; min-height: min(88svh, 52rem); color: #fff; background: var(--shade-1); }
-.hero-cover > img, .hero-cover > picture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero-cover::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgb(0 0 0 / 0.65), transparent 70%); }
-.hero-cover .hero-copy { position: relative; z-index: 2; padding-block: 5rem 4rem; }
+.hero-cover { position: relative; isolation: isolate; display: grid; align-items: end; min-height: 100svh; color: #fff; background: var(--shade-1); }
+.hero-cover > img, .hero-cover > picture { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.hero-cover::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(10 18 30 / 0.78), rgb(10 18 30 / 0.15) 60%, rgb(10 18 30 / 0.35)); }
+.hero-cover .hero-copy { max-width: 56rem; padding-block: 8rem clamp(5rem, 10vw, 8rem); }
+.hero-cover h1 { font-size: clamp(3rem, 1.2rem + 7.5vw, 8rem); }
+.hero-cover h1, .hero-cover .lead { color: #fff; } .hero-cover .lead { opacity: 0.92; }
+.hero-cover .button.ghost { color: #fff; }
+.banner { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(26rem, 80svh, 48rem); overflow: clip; color: #fff; background: var(--shade-1); }
+.banner > img, .banner > picture { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(10 18 30 / 0.6), rgb(10 18 30 / 0.05) 70%); }
+.banner-text { max-width: 20ch; margin: 0; font: 500 clamp(2.4rem, 1.2rem + 5vw, 5.5rem) / 1.02 var(--font-head); letter-spacing: -0.02em; text-wrap: balance; }
+.banner + .section { margin-top: calc(var(--sheet) * -1); border-radius: var(--sheet) var(--sheet) 0 0; padding-top: calc(var(--pad) + var(--sheet) * 0.6); }
+.hero-media { aspect-ratio: 4 / 5; }
+.hero-media, .split-media, .card-media { position: relative; margin: 0; overflow: hidden; background: var(--surface); }
+.section.hero-grid > .container { padding-top: 1rem; }
 
 /* Cards: bright, with a photo on top. The accent cycles through the six palette hues. */
 .card { --accent: var(--shade-0); position: relative; display: flex; flex-direction: column; overflow: hidden; background: color-mix(in srgb, var(--accent) 14%, var(--bg)); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-radius: var(--radius); }
@@ -77,7 +88,7 @@ details[open]::details-content { block-size: auto; }
 .ticker ul { display: flex; flex: none; gap: 2.5rem; padding: 0 1.25rem; margin: 0; list-style: none; }
 .ticker li { display: flex; align-items: center; gap: 2.5rem; font: 600 clamp(1.4rem, 1rem + 1.5vw, 2.1rem) / 1 var(--font-head); white-space: nowrap; }
 .ticker li::after { content: ""; width: 0.55em; height: 0.55em; border-radius: 50%; background: currentColor; opacity: 0.55; }
-.banner figure, .story figure { margin: 0; overflow: hidden; border-radius: var(--radius); }
+.story figure { margin: 0; overflow: hidden; border-radius: var(--radius); }
 .gallery { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); list-style: none; margin: 1.5rem 0 0; padding: 0; }
 .gallery li { overflow: hidden; border-radius: var(--radius); aspect-ratio: 4 / 3; } .gallery img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -103,7 +114,6 @@ details[open]::details-content { block-size: auto; }
 .story h3 { font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem); } .story p { color: var(--muted); max-width: 40ch; }
 .story img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius); }
 @media (min-width: 52rem) { .story > li { grid-template-columns: 1fr 1.2fr; } }
-.banner { padding-block: 0; background: transparent; } .banner img { width: 100%; max-height: 34rem; object-fit: cover; }
 .banner + .section, .section + .banner { margin-top: 0; }
 .quotes .quote { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); background: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
 .hero-cover .lead, .hero-cover h1 { color: #fff; } .hero-cover .lead { opacity: 0.9; }

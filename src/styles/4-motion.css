@@ -52,3 +52,10 @@ html[data-motion="Off"] *, html[data-motion="Off"] *::before, html[data-motion="
   .statement .word { animation: lit linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
   .statement .word:nth-child(3n) { animation-range: entry 30% cover 50%; } .statement .word:nth-child(3n+1) { animation-range: entry 25% cover 48%; }
 }
+
+/* Light and dark cross-fade */
+body, .section, .card, .bar, .site-footer, .event, .quote, .chat, #menu, .icon-button { transition: background-color 0.4s, color 0.4s, border-color 0.4s; }
+@supports (animation-timeline: view()) {
+  @keyframes shift { from { translate: 0 -4%; } to { translate: 0 4%; } }
+  .banner > img { height: 116%; top: -8%; animation: shift linear both; animation-timeline: view(); }
+}

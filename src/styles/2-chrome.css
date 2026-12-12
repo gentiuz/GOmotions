@@ -9,8 +9,11 @@
 .tools .button { min-height: 2.6rem; padding: 0.55em 1.3em; font-size: 0.9rem; }
 .icon-button { position: relative; display: inline-grid; place-items: center; flex: none; width: 2.6rem; height: 2.6rem; padding: 0; color: inherit; background: none; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
 .icon-button[hidden] { display: none; }
-.mode-toggle::before { content: ""; width: 1.1rem; height: 1.1rem; border: 2px solid currentColor; border-radius: 50%; background: conic-gradient(currentColor 0 50%, transparent 0); rotate: 45deg; }
-.mode-toggle[data-mode="light"]::before { background: none; } .mode-toggle[data-mode="dark"]::before { background: currentColor; rotate: 225deg; }
+.mode-toggle { background: var(--bg); overflow: hidden; }
+.mode-toggle::before { content: ""; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: currentColor; outline: 2px dotted currentColor; outline-offset: 3px; transition: scale 0.4s var(--ease), outline-color 0.4s, outline-offset 0.4s; }
+.mode-toggle::after { content: ""; position: absolute; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--bg); translate: 0.9rem -0.9rem; transition: translate 0.5s var(--ease); }
+.mode-toggle[data-mode="dark"]::before { scale: 1.25; outline-color: transparent; outline-offset: 0; }
+.mode-toggle[data-mode="dark"]::after { translate: 0.28rem -0.28rem; }
 .menu-toggle i, .menu-toggle i::before, .close-toggle i, .close-toggle i::before { position: absolute; left: 50%; top: 50%; width: 1rem; height: 2px; margin: -1px 0 0 -0.5rem; background: currentColor; border-radius: 2px; }
 .menu-toggle i { translate: 0 -0.2rem; } .menu-toggle i::before { content: ""; left: 0; top: 0; margin: 0; translate: 0 0.4rem; }
 .close-toggle i { rotate: 45deg; } .close-toggle i::before { content: ""; left: 0; top: 0; margin: 0; rotate: 90deg; }
@@ -81,3 +84,6 @@
 .chat li a:hover { border-color: var(--shade-0); }
 .chat li b { display: block; font-size: 0.95rem; } .chat li span { display: block; margin-top: 0.2rem; font-size: 0.85rem; color: var(--muted); }
 .chat footer { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; padding: 0 1.25rem 1.1rem; font-size: 0.85rem; } .chat footer a { color: var(--muted); }
+
+/* A cover hero slides under the floating header */
+main:has(> .hero-cover:first-child) { margin-top: -4.4rem; }
