@@ -5,8 +5,8 @@ import Section from '../Section.astro';
 const { value } = Astro.props as { value: Record<string, any> };
 ---
 <Section value={value}>
-  {value.headline && <Title as="h2" text={value.headline} />}
-  <ol class="grid">
+  <header class="section-head">{value.headline && <Title as="h2" text={value.headline} />}</header>
+  <ol class="grid steps">
     {(value.steps ?? []).map((step: any) => (
       <li class="step"><h3>{step.title}</h3>{step.text && <p>{step.text}</p>}</li>
     ))}

@@ -84,19 +84,22 @@ export async function business() {
 const digits = (value: string) => value.replace(/\D/g, '');
 
 /** One button, defined once under Acties. Blocks, header and footer all point at its slug. */
-export interface Action { label: string; href: string; style: 'solid' | 'outline' | 'link'; external: boolean }
+export interface Action { label: string; href: string; style: 'solid' | 'outline' | 'link'; external: boolean; kind: string; text: string }
 export async function actions(): Promise<Record<string, Action>> {
   const [list, company] = await Promise.all([all('acties'), business()]);
   const out: Record<string, Action> = {};
   for (const { id, data: d } of list) {
     const kind = String(d.soort || 'Pagina of link');
+    const text = String(d.bericht || '');
     const href =
-      kind === 'WhatsApp' ? `https://wa.me/${digits(company.phone)}${d.bericht ? `?text=${encodeURIComponent(d.bericht)}` : ''}`
+      kind === 'WhatsApp' ? `https://wa.me/${digits(company.phone)}${text ? `?text=${encodeURIComponent(text)}` : ''}`
       : kind === 'E-mail' ? `mailto:${company.email}`
       : kind === 'Telefoon' ? `tel:+${digits(company.phone)}`
       : String(d.bestemming || '/contact/');
-    out[id] = { label: d.knoptekst || d.title, href, style: d.stijl === 'Omlijnd' ? 'outline' : d.stijl === 'Geschreven' ? 'link' : 'solid', external: /^https?:/.test(href) };
+    out[id] = { label: d.knoptekst || d.title, href, style: d.stijl === 'Omlijnd' ? 'outline' : d.stijl === 'Geschreven' ? 'link' : 'solid', external: /^https?:/.test(href), kind, text };
   }
   return out;
 }
 export const action = async (slug?: string) => (slug ? (await actions())[slug] : undefined);
+/** The message templates behind the WhatsApp pop-out: every action of the kind WhatsApp. */
+export const templates = async () => Object.values(await actions()).filter((a) => a.kind === 'WhatsApp');

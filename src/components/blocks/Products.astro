@@ -1,7 +1,7 @@
 ---
 import Section from '../Section.astro';
 import Title from '../Title.astro';
-import { Image } from 'emdash/ui';
+import Photo from '../Photo.astro';
 import { sanitizeHref } from 'emdash';
 import { all, euro } from '../../site/content';
 
@@ -14,7 +14,7 @@ const list = (await all('producten')).sort((a, b) => (a.data.volgorde ?? 99) - (
     <ul class="grid">
       {list.map((p) => (
         <li class="card">
-          {p.data.foto && <Image image={p.data.foto} />}
+          {p.data.foto && <Photo image={p.data.foto} />}
           <h3>{p.data.title}</h3>
           {p.data.tekst && <p>{p.data.tekst}</p>}
           <p class="eyebrow">{euro(p.data.prijs)}</p>

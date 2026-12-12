@@ -1,16 +1,16 @@
 ---
 import Title from '../Title.astro';
-import { Image } from 'emdash/ui';
+import Photo from '../Photo.astro';
 import Button from '../Button.astro';
 import Section from '../Section.astro';
 
 const { value } = Astro.props as { value: Record<string, any> };
 ---
-<Section value={value} class={value.image ? (value.image_side === 'Right' ? 'two flip' : 'two') : 'prose'}>
-  {value.image && <Image image={value.image} />}
-  <div>
+<Section value={value} class={value.image ? (value.image_side === 'Right' ? 'split is-flipped' : 'split') : 'prose'}>
+  {value.image && <figure class="split-media"><Photo image={value.image} sizes="(min-width: 52rem) 45vw, 100vw" /></figure>}
+  <div class="split-copy">
     <Title as="h2" text={value.headline} />
     {value.body && <p class="lines">{value.body}</p>}
-    <Button action={value.action} label={value.button_label} url={value.button_url} />
+    <p class="actions"><Button action={value.action} label={value.button_label} url={value.button_url} /></p>
   </div>
 </Section>

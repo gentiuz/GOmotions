@@ -2,13 +2,17 @@
 import { day, euro, serviceUrl } from '../site/content';
 
 const { list } = Astro.props as { list: any[] };
+const part = (value: unknown, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('nl-NL', { ...options, timeZone: 'Europe/Amsterdam' }).format(new Date(value as string));
 ---
-<ul class="grid">
+<ul class="events">
   {list.map((e) => (
-    <li class="card">
-      <span class="eyebrow">{day(e.data.startdatum)}{e.data.einddatum && ` tot ${day(e.data.einddatum)}`}</span>
-      <h3>{e.service ? <a class="cover" href={serviceUrl(e.service)}>{e.data.title}</a> : e.data.title}</h3>
-      <p>{[e.data.plaats, e.data.beschikbaarheid, euro(e.data.prijs ?? e.service?.data.prijs, e.service?.data.prijs_eenheid)].filter(Boolean).join(' · ')}</p>
+    <li class="event">
+      <time class="event-date" datetime={String(e.data.startdatum).slice(0, 10)}><b>{part(e.data.startdatum, { day: 'numeric' })}</b><span>{part(e.data.startdatum, { month: 'short' })}</span></time>
+      <div class="event-body">
+        <h3>{e.service ? <a class="card-link" href={serviceUrl(e.service)}>{e.data.title}</a> : e.data.title}</h3>
+        <p>{[e.data.einddatum && `tot ${day(e.data.einddatum)}`, e.data.plaats, e.data.beschikbaarheid].filter(Boolean).join(' · ')}</p>
+      </div>
+      <span class="event-price">{euro(e.data.prijs ?? e.service?.data.prijs, e.service?.data.prijs_eenheid)}</span>
     </li>
   ))}
 </ul>

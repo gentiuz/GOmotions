@@ -16,6 +16,7 @@ NEW = [
     ("story", "Story in chapters", "list-numbers", [f("headline", "Headline"), f("chapters", "Chapters", "repeater", validation={"subFields": [{"slug": "title", "type": "string", "label": "Title"}, {"slug": "text", "type": "text", "label": "Text"}, {"slug": "image", "type": "image", "label": "Photo"}]})]),
     ("banner", "Wide photo", "image", [f("image", "Image", "image"), f("caption", "Caption")]),
     ("gallery", "Photo gallery", "images", [f("headline", "Headline"), f("images", "Photos", "repeater", validation={"subFields": [{"slug": "image", "type": "image", "label": "Image"}]})]),
+    ("ticker", "Word band", "text", [f("words", "Words (one per line)", "text")]),
     ("video", "Video", "play", [f("headline", "Headline"), f("url", "YouTube or Vimeo address")]),
 ]
 

@@ -1,16 +1,19 @@
 ---
-import { Image } from 'emdash/ui';
+import Photo from './Photo.astro';
 import { euro, serviceUrl } from '../site/content';
 
 const { list } = Astro.props as { list: any[] };
 ---
-<ul class="grid">
+<ul class="grid cards">
   {list.map((s) => (
     <li class="card">
-      {s.data.foto && <Image image={s.data.foto} />}
-      <h3><a class="cover" href={serviceUrl(s)}>{s.data.title}</a></h3>
-      {s.data.samenvatting && <p>{s.data.samenvatting}</p>}
-      <p class="eyebrow">{euro(s.data.prijs, s.data.prijs_eenheid)}</p>
+      {s.data.foto && <figure class="card-media"><Photo image={s.data.foto} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 100vw" /></figure>}
+      <div class="card-body">
+        <span class="eyebrow">{s.data.categorie}</span>
+        <h3><a class="card-link" href={serviceUrl(s)}>{s.data.title}</a></h3>
+        {s.data.samenvatting && <p>{s.data.samenvatting}</p>}
+        <p class="card-meta">{euro(s.data.prijs, s.data.prijs_eenheid)}</p>
+      </div>
     </li>
   ))}
 </ul>

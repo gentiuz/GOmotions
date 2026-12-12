@@ -1,6 +1,6 @@
 ---
 import Title from '../Title.astro';
-import { Image } from 'emdash/ui';
+import Photo from '../Photo.astro';
 import Section from '../Section.astro';
 
 const { value } = Astro.props as { value: Record<string, any> };
@@ -8,6 +8,6 @@ const { value } = Astro.props as { value: Record<string, any> };
 <Section value={value}>
   {value.headline && <Title as="h2" text={value.headline} />}
   <ul class="gallery">
-    {(value.images ?? []).filter((i: any) => i.image).map((item: any) => <li><Image image={item.image} /></li>)}
+    {(value.images ?? []).filter((i: any) => i.image).map((item: any) => <li><Photo image={item.image} /></li>)}
   </ul>
 </Section>

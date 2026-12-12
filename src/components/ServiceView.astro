@@ -1,5 +1,7 @@
 ---
-import { Image, PortableText } from 'emdash/ui';
+import { PortableText } from 'emdash/ui';
+import Photo from './Photo.astro';
+import Button from './Button.astro';
 import EditionList from './EditionList.astro';
 import ReviewList from './ReviewList.astro';
 import { editions, euro, reviews } from '../site/content';
@@ -9,16 +11,18 @@ const d = service.data;
 const [dates, quotes] = await Promise.all([editions(service.id), reviews({ service: service.id })]);
 const facts = [['Locatie', d.locatie], ['Duur', d.duur], ['Investering', euro(d.prijs, d.prijs_eenheid)]].filter(([, v]) => v);
 ---
-<section class:list={['section', 'hero', d.foto ? 'two' : 'center']}>
-  <div class:list={{ container: !d.foto }}>
-    <span class="eyebrow">{d.categorie}</span>
-    <h1 {...service.edit.title}>{d.title}</h1>
-    {d.samenvatting && <p class="lead">{d.samenvatting}</p>}
-    <a class="button" href="/contact/">{d.knoptekst || 'Plan een kennismaking'}</a>
+<section class:list={['section', 'tone-tint-main', 'hero-grid', !d.foto && 'is-center']}>
+  <div class="container">
+    <div class="hero-copy">
+      <span class="eyebrow">{d.categorie}</span>
+      <h1 {...service.edit.title}>{d.title}</h1>
+      {d.samenvatting && <p class="lead">{d.samenvatting}</p>}
+      <p class="actions"><Button action="kennismaken" label={d.knoptekst || 'Plan een kennismaking'} /><Button action="whatsapp" style="outline" /></p>
+    </div>
+    {d.foto && <figure class="hero-media"><Photo image={d.foto} priority sizes="(min-width: 64rem) 46vw, 100vw" /></figure>}
   </div>
-  {d.foto && <Image image={d.foto} priority />}
 </section>
-<section class="section tone-paper"><div class="container prose">
+<section class="section tone-paper prose"><div class="container">
   {d.voor_wie && <><h2>Voor wie</h2><p class="lines">{d.voor_wie}</p></>}
   {d.inhoud && <div {...service.edit.inhoud}><PortableText value={d.inhoud} /></div>}
   <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>

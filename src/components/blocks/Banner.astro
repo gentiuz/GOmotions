@@ -1,11 +1,11 @@
 ---
-import { Image } from 'emdash/ui';
+import Photo from '../Photo.astro';
 import Section from '../Section.astro';
 
 const { value } = Astro.props as { value: Record<string, any> };
 ---
 {value.image && (
   <Section value={value} class="banner">
-    <figure><Image image={value.image} />{value.caption && <figcaption>{value.caption}</figcaption>}</figure>
+    <figure><Photo image={value.image} />{value.caption && <figcaption>{value.caption}</figcaption>}</figure>
   </Section>
 )}

@@ -18,8 +18,9 @@ import Agenda from './blocks/Agenda.astro';
 import Products from './blocks/Products.astro';
 import Statement from './blocks/Statement.astro';
 import Story from './blocks/Story.astro';
+import Ticker from './blocks/Ticker.astro';
 
 const { value } = Astro.props;
-const components = defineBlockComponents({ hero: Hero, text: Text, split: Split, cards: Cards, steps: Steps, quotes: Quotes, faq: FAQ, cta: CTA, contact: Contact, banner: Banner, gallery: Gallery, video: Video, statement: Statement, story: Story, services: Services, reviews: Reviews, agenda: Agenda, products: Products });
+const components = defineBlockComponents({ hero: Hero, text: Text, split: Split, cards: Cards, steps: Steps, quotes: Quotes, faq: FAQ, cta: CTA, contact: Contact, banner: Banner, gallery: Gallery, video: Video, statement: Statement, story: Story, ticker: Ticker, services: Services, reviews: Reviews, agenda: Agenda, products: Products });
 ---
 <Blocks {value} {components} />

@@ -3,14 +3,15 @@ import { getMenu, getSiteSettings } from 'emdash';
 import { createPublicPageContext } from 'emdash/page';
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from 'emdash/ui';
 import { FILES, faces } from '../kit/fonts';
-import { action, business, CATEGORIES, services, serviceUrl } from '../site/content';
+import { action, business, CATEGORIES, services, serviceUrl, templates } from '../site/content';
 import { getTheme, getVisibility } from '../kit/settings';
 import { themeCss } from '../kit/theme';
 import { SITE } from '../site/config';
 import { markdownPath } from '../site/machine';
-import '../styles/base.css';
-import '../styles/motion.css';
-import '../styles/chrome.css';
+import '../styles/1-base.css';
+import '../styles/2-chrome.css';
+import '../styles/3-sections.css';
+import '../styles/4-motion.css';
 
 interface Props {
   title?: string;
@@ -29,7 +30,7 @@ const [settings, header, footer, theme, visibility] = await Promise.all([
 
 // A category's submenu is always its published services.
 const [company, offered] = await Promise.all([business(), services()]);
-const [cta, footCta] = await Promise.all([action(company.header_knop), action('kennismaken')]);
+const [cta, footCta, chat] = await Promise.all([action(company.header_knop), action('kennismaken'), templates()]);
 const menu = (header?.items ?? []).map((item) => {
   const group = CATEGORIES.find((c) => c.path === item.url);
   const own = group ? offered.filter((s) => s.data.categorie === group.name).map((s) => ({ url: serviceUrl(s), label: s.data.title })) : [];
@@ -59,7 +60,7 @@ const here = (href: string) => (href.replace(/\/?$/, '/') === Astro.url.pathname
 const markdownUrl = visibility.markdown && content ? markdownPath(Astro.url.pathname) : null;
 ---
 <!doctype html>
-<html lang={SITE.lang}>
+<html lang={SITE.lang} data-motion={theme.motion}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -79,29 +80,30 @@ const markdownUrl = visibility.markdown && content ? markdownPath(Astro.url.path
     <header class="site-header">
       <div class="bar">
         <a class="brand" href="/" aria-label={`${siteName}, naar de homepage`}><i class="mark" aria-hidden="true"></i>{siteName}</a>
-        <nav id="menu" aria-label="Hoofdmenu">
-          <ul>
-            {menu.map((item, n) => (
-              <li class={item.children.length ? 'has-sub' : undefined} style={`--n:${n}`}>
+        <nav id="menu" popover aria-label="Hoofdmenu">
+          <div class="sheet-top">
+            <a class="brand" href="/"><i class="mark" aria-hidden="true"></i>{siteName}</a>
+            <button class="icon-button close-toggle" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Sluit menu"><i></i></button>
+          </div>
+          <ul class="menu-list">
+            {menu.map((item) => (
+              <li>
                 <a href={item.url} aria-current={here(item.url)}>{item.label}</a>
                 {item.children.length > 0 && (
-                  <>
-                    <button class="sub-toggle" type="button" aria-expanded="false" aria-label={`Submenu ${item.label}`}></button>
-                    <ul class="sub">{item.children.map((child) => <li><a href={child.url} aria-current={here(child.url)}>{child.label}</a></li>)}</ul>
-                  </>
+                  <ul class="sub">{item.children.map((child) => <li><a href={child.url} aria-current={here(child.url)}>{child.label}</a></li>)}</ul>
                 )}
               </li>
             ))}
           </ul>
           <div class="menu-foot">
-            {cta && <a class="button" href={cta.href}>{cta.label}</a>}
-            <p><a href={`tel:${phoneHref}`}>{company.phone}</a><br /><a href={`mailto:${company.email}`}>{company.email}</a></p>
+            {cta && (cta.kind === 'WhatsApp' ? <button class="button chat-open" type="button" popovertarget="chat">{cta.label}</button> : <a class="button" href={cta.href}>{cta.label}</a>)}
+            <p><a href={`tel:${phoneHref}`}>{company.phone}</a><a href={`mailto:${company.email}`}>{company.email}</a></p>
           </div>
         </nav>
         <div class="tools">
-          {cta && <a class="button" href={cta.href}>{cta.label}</a>}
+          {cta && (cta.kind === 'WhatsApp' ? <button class="button chat-open" type="button" popovertarget="chat">{cta.label}</button> : <a class="button" href={cta.href}>{cta.label}</a>)}
           <button class="icon-button mode-toggle" type="button" hidden></button>
-          <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i></button>
+          <button class="icon-button menu-toggle" type="button" popovertarget="menu" aria-label="Menu"><i></i></button>
         </div>
       </div>
     </header>
@@ -137,41 +139,35 @@ const markdownUrl = visibility.markdown && content ? markdownPath(Astro.url.path
         </div>
       </div>
     </footer>
-    <script>
-      import '../scripts/motion';
-      const root = document.documentElement;
-      const mode = document.querySelector<HTMLButtonElement>('.mode-toggle')!;
-      const names: Record<string, string> = { auto: 'Auto', light: 'Licht', dark: 'Donker' };
-      const current = () => (root.classList.contains('light') ? 'light' : root.classList.contains('dark') ? 'dark' : 'auto');
-      const label = () => { mode.dataset.mode = current(); mode.setAttribute('aria-label', `Weergave: ${names[current()]}`); };
-      mode.hidden = false;
-      label();
-      mode.addEventListener('click', () => {
-        const next = { auto: 'light', light: 'dark', dark: 'auto' }[current()]!;
-        const apply = () => {
+    {chat.length > 0 && (
+      <>
+        <button class="chat-fab" type="button" popovertarget="chat"><i aria-hidden="true"></i><span>Stuur een bericht</span></button>
+        <div id="chat" class="chat" popover aria-label="Stuur een bericht">
+          <header>
+            <div><strong>{company.person}</strong><span>Kies een bericht. WhatsApp opent met de tekst al ingevuld.</span></div>
+            <button class="icon-button close-toggle" type="button" popovertarget="chat" popovertargetaction="hide" aria-label="Sluit"><i></i></button>
+          </header>
+          <ul>{chat.map((t) => <li><a href={t.href} rel="noopener"><b>{t.label}</b><span>{t.text}</span></a></li>)}</ul>
+          <footer><a href={`mailto:${company.email}`}>E-mail</a><a href={`tel:${phoneHref}`}>Bel {company.phone}</a></footer>
+        </div>
+      </>
+    )}
+    <script is:inline>
+      // The only script on the site: it remembers light or dark. Everything that moves is CSS.
+      (function () {
+        var root = document.documentElement, button = document.querySelector('.mode-toggle');
+        var names = { auto: 'Auto', light: 'Licht', dark: 'Donker' };
+        var now = function () { return root.classList.contains('light') ? 'light' : root.classList.contains('dark') ? 'dark' : 'auto'; };
+        var show = function () { button.dataset.mode = now(); button.setAttribute('aria-label', 'Weergave: ' + names[now()]); };
+        button.hidden = false; show();
+        button.addEventListener('click', function () {
+          var next = { auto: 'light', light: 'dark', dark: 'auto' }[now()];
           root.classList.remove('light', 'dark');
           if (next !== 'auto') root.classList.add(next);
-          label();
-        };
-        try { localStorage.setItem('mode', next); } catch {}
-        if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply();
-        const box = mode.getBoundingClientRect();
-        const x = box.left + box.width / 2, y = box.top + box.height / 2;
-        root.style.setProperty('--x', `${x}px`);
-        root.style.setProperty('--y', `${y}px`);
-        root.style.setProperty('--r', `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
-        root.classList.add('ripple');
-        document.startViewTransition(apply).finished.finally(() => root.classList.remove('ripple'));
-      });
-      const menu = document.getElementById('menu')!;
-      const burger = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
-      const subs = document.querySelectorAll<HTMLButtonElement>('.sub-toggle');
-      const shut = () => { burger.setAttribute('aria-expanded', 'false'); menu.removeAttribute('data-open'); subs.forEach((b) => b.setAttribute('aria-expanded', 'false')); };
-      burger.addEventListener('click', () => { const open = burger.getAttribute('aria-expanded') !== 'true'; burger.setAttribute('aria-expanded', String(open)); menu.toggleAttribute('data-open', open); });
-      subs.forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'))));
-      menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) shut(); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
-      document.addEventListener('click', (e) => subs.forEach((b) => { if (!b.parentElement?.contains(e.target as Node)) b.setAttribute('aria-expanded', 'false'); }));
+          try { localStorage.setItem('mode', next); } catch (e) {}
+          show();
+        });
+      })();
     </script>
     <EmDashBodyEnd page={page} />
   </body>
